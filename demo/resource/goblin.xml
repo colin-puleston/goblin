@@ -25,6 +25,6 @@
                 linksOption="SINGLE_SUPER_CLASSES" rootTargetConcept="http://goblin/demo-core.owl#VenueByLocation"/>
         </Hierarchy>
         <Hierarchy dynamicAttributeConstraints="NONE"
-            fixedStructure="true" label="Venue by location" rootConcept="http://goblin/demo-core.owl#VenueByLocation"/>
+            userExtensibile="false" label="Venue by location" rootConcept="http://goblin/demo-core.owl#VenueByLocation"/>
     </ModelSection>
 </GoblinConfiguration>
