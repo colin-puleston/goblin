@@ -266,7 +266,7 @@ class ModelConfigPanel extends JPanel {
 
 	private String checkInputInitialSectionLabel() {
 
-		return new LabelSelector(this, "initial section").getSelectionOrNull();
+		return new LabelInputter(this, "initial section").getInputOrNull();
 	}
 
 	private boolean singleSection() {

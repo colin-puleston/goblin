@@ -24,104 +24,40 @@
 
 package uk.ac.manchester.cs.goblin.gui.config;
 
-import java.awt.*;
+import java.awt.Dimension;
 import javax.swing.*;
-
-import uk.ac.manchester.cs.mekon_util.gui.*;
-
-import uk.ac.manchester.cs.goblin.model.*;
-import uk.ac.manchester.cs.goblin.gui.util.*;
 
 /**
  * @author Colin Puleston
  */
-class InitialValuesDialog extends GDialog {
+class InitialValuesDialog extends ValueSetsDialog {
 
 	static private final long serialVersionUID = -1;
 
 	static private final String TITLE_FORMAT = "Create %s configuration";
 
-	static private final String OK_LABEL = "Ok";
-	static private final String CANCEL_LABEL = "Cancel";
-
 	static private final Dimension WINDOW_SIZE = new Dimension(500, 600);
 
-	private ValuesPanel values;
-	private boolean okSelected = false;
+	private ValuesPanel valuesPanel;
 
-	private class OkButton extends GButton {
+	InitialValuesDialog(ValuesPanel valuesPanel, String editedEntity) {
 
-		static private final long serialVersionUID = -1;
+		super(String.format(TITLE_FORMAT, editedEntity));
 
-		private class Enabler extends ValuesPanelListener {
-
-			void onValueEdit() {
-
-				setEnabled(values.allValuesSet());
-			}
-		}
-
-		protected void doButtonThing() {
-
-			okSelected |= true;
-
-			dispose();
-		}
-
-		OkButton() {
-
-			super(OK_LABEL);
-
-			setEnabled(false);
-
-			values.addListener(new Enabler());
-		}
-	}
-
-	private class CancelButton extends GButton {
-
-		static private final long serialVersionUID = -1;
-
-		protected void doButtonThing() {
-
-			dispose();
-		}
-
-		CancelButton() {
-
-			super(CANCEL_LABEL);
-		}
-	}
-
-	InitialValuesDialog(ValuesPanel values, String editedEntity) {
-
-		super(String.format(TITLE_FORMAT, editedEntity), true);
-
-		this.values = values;
+		this.valuesPanel = valuesPanel;
 
 		setPreferredSize(WINDOW_SIZE);
-		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
-		display(createMainComponent());
+		displayValueSets(new JScrollPane(valuesPanel));
 	}
 
-	boolean okSelected() {
+	ValuesPanel[] getValuesPanels() {
 
-		return okSelected;
+		return new ValuesPanel[]{valuesPanel};
 	}
 
-	private JComponent createMainComponent() {
+	boolean allRequiredValuesPresent(ValuesPanel valuesPanel) {
 
-		JPanel panel = new JPanel(new BorderLayout());
-
-		panel.add(new JScrollPane(values), BorderLayout.CENTER);
-		panel.add(createButtonsPanel(), BorderLayout.SOUTH);
-
-		return panel;
-	}
-
-	private JComponent createButtonsPanel() {
-
-		return ControlsPanel.horizontal(new OkButton(), new CancelButton());
+		return valuesPanel.allValuesPresent();
 	}
 }

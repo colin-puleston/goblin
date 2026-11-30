@@ -34,13 +34,11 @@ import uk.ac.manchester.cs.goblin.gui.util.*;
 /**
  * @author Colin Puleston
  */
-class AttributeConfigValuesPanel extends ValuesPanel {
+class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 
 	static private final long serialVersionUID = -1;
 
-	private EditManager editManager;
 	private CoreHierarchyConfig sourceHierarchy;
-
 	private TypeValues values;
 
 	private abstract class TypeValues {
@@ -121,15 +119,14 @@ class AttributeConfigValuesPanel extends ValuesPanel {
 
 	private abstract class PropertyAttributeValues extends TypeValues {
 
+		private ConstraintsOptionValue constraintsOption;
+		private AutoGenSpecValue autoGenSpec;
+
 		abstract class TargetLinkPropertyId extends PropertyIdValue {
 
-			ConfigEntitySelectorDialog createSelectorDialog(ConfigOntology ontology) {
-
-				ConfigEntitySelectorDialog dialog = super.createSelectorDialog(ontology);
+			void configureSelectorDialog(ConfigEntitySelectorDialog dialog) {
 
 				dialog.setExclusionSeedEntityIds(getCurrentSiblingAttributeLinkProperties());
-
-				return dialog;
 			}
 
 			private List<EntityId> getCurrentSiblingAttributeLinkProperties() {
@@ -152,7 +149,7 @@ class AttributeConfigValuesPanel extends ValuesPanel {
 			}
 		}
 
-		class ConstraintsOptionValue extends EnumValue<ConstraintsOption> {
+		private class ConstraintsOptionValue extends EnumValue<ConstraintsOption> {
 
 			String getTitle() {
 
@@ -169,12 +166,82 @@ class AttributeConfigValuesPanel extends ValuesPanel {
 				return ConstraintsOption.coreAttributeOptions();
 			}
 		}
+
+		private class AutoGenSpecValue extends EditableValue<AutoGenSpec> {
+
+			String getTitle() {
+
+				return "Constraint generation";
+			}
+
+			void set(PropertyAttributeConfig attribute) {
+
+				set(attribute.getAutoGenSpec());
+			}
+
+			AutoGenSpec checkInput() {
+
+				AutoGenSpec spec = checkSpecInput();
+
+				return spec != null ? spec : null;
+			}
+
+			String valueToText(AutoGenSpec value) {
+
+				return value == AutoGenSpec.NO_AUTOGEN ? "MANUAL" : "AUTO...";
+			}
+
+			private AutoGenSpec checkSpecInput() {
+
+				return new AutoGenSpecEditDialog(get(), getAttributeLabel()).getInputSpecOrNull();
+			}
+
+			private String getAttributeLabel() {
+
+				return getLabelPropertyId().getLabel();
+			}
+		}
+
+		CoreAttributeConfig createAttribute(EntityId rootTargetConceptId) {
+
+			PropertyAttributeConfig attribute = createPropertyAttribute(rootTargetConceptId);
+
+			attribute.specifyAutoGen(autoGenSpec.get());
+
+			return attribute;
+		}
+
+		abstract EntityId getLabelPropertyId();
+
+		abstract PropertyAttributeConfig createPropertyAttribute(EntityId rootTargetConceptId);
+
+		void createCommonValues() {
+
+			autoGenSpec = new AutoGenSpecValue();
+			constraintsOption = new ConstraintsOptionValue();
+		}
+
+		void setCommonValues(PropertyAttributeConfig attribute) {
+
+			autoGenSpec.set(attribute);
+			constraintsOption.set(attribute);
+		}
+
+		void updateCommonValues(PropertyAttributeConfig attribute) {
+
+			attribute.specifyAutoGen(autoGenSpec.get());
+			attribute.resetConstraintsOption(constraintsOption.get());
+		}
+
+		ConstraintsOption getConstraintsOption() {
+
+			return constraintsOption.get();
+		}
 	}
 
 	private class SimpleAttributeValues extends PropertyAttributeValues {
 
 		private LinkingPropertyId linkingPropertyId;
-		private ConstraintsOptionValue constraintsOption;
 
 		private class LinkingPropertyId extends TargetLinkPropertyId {
 
@@ -192,7 +259,8 @@ class AttributeConfigValuesPanel extends ValuesPanel {
 		SimpleAttributeValues() {
 
 			linkingPropertyId = new LinkingPropertyId();
-			constraintsOption = new ConstraintsOptionValue();
+
+			createCommonValues();
 		}
 
 		void setAll(SimpleAttributeConfig attribute) {
@@ -200,16 +268,22 @@ class AttributeConfigValuesPanel extends ValuesPanel {
 			super.setAll(attribute);
 
 			linkingPropertyId.set(attribute);
-			constraintsOption.set(attribute);
+
+			setCommonValues(attribute);
 		}
 
-		CoreAttributeConfig createAttribute(EntityId rootTargetConceptId) {
+		EntityId getLabelPropertyId() {
+
+			return linkingPropertyId.get();
+		}
+
+		PropertyAttributeConfig createPropertyAttribute(EntityId rootTargetConceptId) {
 
 			return sourceHierarchy
 					.addSimpleAttribute(
 						linkingPropertyId.get(),
 						rootTargetConceptId,
-						constraintsOption.get());
+						getConstraintsOption());
 		}
 
 		void updateAttribute(CoreAttributeConfig config) {
@@ -219,7 +293,8 @@ class AttributeConfigValuesPanel extends ValuesPanel {
 			super.updateAttribute(saConfig);
 
 			saConfig.resetLinkingPropertyId(linkingPropertyId.get());
-			saConfig.resetConstraintsOption(constraintsOption.get());
+
+			updateCommonValues(saConfig);
 		}
 
 		AttributeType getAttributeType() {
@@ -233,7 +308,6 @@ class AttributeConfigValuesPanel extends ValuesPanel {
 		private AnchorConceptId anchorConceptId;
 		private SourcePropertyId sourcePropertyId;
 		private TargetPropertyId targetPropertyId;
-		private ConstraintsOptionValue constraintsOption;
 
 		private class AnchorConceptId extends ConceptIdValue {
 
@@ -279,7 +353,8 @@ class AttributeConfigValuesPanel extends ValuesPanel {
 			anchorConceptId = new AnchorConceptId();
 			sourcePropertyId = new SourcePropertyId();
 			targetPropertyId = new TargetPropertyId();
-			constraintsOption = new ConstraintsOptionValue();
+
+			createCommonValues();
 		}
 
 		void setAll(AnchoredAttributeConfig attribute) {
@@ -289,10 +364,16 @@ class AttributeConfigValuesPanel extends ValuesPanel {
 			anchorConceptId.set(attribute);
 			sourcePropertyId.set(attribute);
 			targetPropertyId.set(attribute);
-			constraintsOption.set(attribute);
+
+			setCommonValues(attribute);
 		}
 
-		CoreAttributeConfig createAttribute(EntityId rootTargetConceptId) {
+		EntityId getLabelPropertyId() {
+
+			return anchorConceptId.get();
+		}
+
+		PropertyAttributeConfig createPropertyAttribute(EntityId rootTargetConceptId) {
 
 			return sourceHierarchy
 					.addAnchoredAttribute(
@@ -300,7 +381,7 @@ class AttributeConfigValuesPanel extends ValuesPanel {
 						sourcePropertyId.get(),
 						targetPropertyId.get(),
 						rootTargetConceptId,
-						constraintsOption.get());
+						getConstraintsOption());
 		}
 
 		void updateAttribute(CoreAttributeConfig config) {
@@ -312,7 +393,8 @@ class AttributeConfigValuesPanel extends ValuesPanel {
 			aaConfig.resetAnchorConceptId(anchorConceptId.get());
 			aaConfig.resetSourcePropertyId(sourcePropertyId.get());
 			aaConfig.resetTargetPropertyId(targetPropertyId.get());
-			aaConfig.resetConstraintsOption(constraintsOption.get());
+
+			updateCommonValues(aaConfig);
 		}
 
 		AttributeType getAttributeType() {
@@ -406,7 +488,7 @@ class AttributeConfigValuesPanel extends ValuesPanel {
 		}
 	}
 
-	private class AttributeValuesInitialiser extends ValuesInitialiser<CoreAttributeConfig> {
+	private class AttributeValuesInitialiser extends ConfigObjectValuesInitialiser<CoreAttributeConfig> {
 
 		private class TypeValuesInitialiser extends CoreAttributeConfigVisitor {
 
@@ -495,7 +577,6 @@ class AttributeConfigValuesPanel extends ValuesPanel {
 
 		super(editManager);
 
-		this.editManager = editManager;
 		this.sourceHierarchy = sourceHierarchy;
 	}
 }

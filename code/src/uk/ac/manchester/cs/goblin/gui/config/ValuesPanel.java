@@ -34,8 +34,6 @@ import javax.swing.border.*;
 import uk.ac.manchester.cs.mekon_util.gui.*;
 
 import uk.ac.manchester.cs.goblin.model.*;
-import uk.ac.manchester.cs.goblin.config.*;
-import uk.ac.manchester.cs.goblin.io.config.*;
 import uk.ac.manchester.cs.goblin.gui.util.*;
 
 /**
@@ -52,12 +50,8 @@ abstract class ValuesPanel extends JPanel {
 	static private final Color EDIT_BACKGROUND_CLR = Color.WHITE;
 	static private final Color INFO_BACKGROUND_CLR = Color.LIGHT_GRAY;
 
-	private EditManager editManager;
-
 	private List<Value<?>> values = new ArrayList<Value<?>>();
 	private List<ValuesPanelListener> listeners = new ArrayList<ValuesPanelListener>();
-
-	private boolean reEditingValues = false;
 
 	abstract class Value<V> {
 
@@ -79,12 +73,12 @@ abstract class ValuesPanel extends JPanel {
 			return isSet() ? valueToText(get()) : "";
 		}
 
-		abstract Color getTextColour();
+		Color getTextColour() {
 
-		Color getBackgroundColour() {
-
-			return EDIT_BACKGROUND_CLR;
+			return ValueTextColour.GENRAL_VALUE;
 		}
+
+		abstract Color getBackgroundColour();
 
 		String valueToText(V value) {
 
@@ -102,11 +96,6 @@ abstract class ValuesPanel extends JPanel {
 		boolean isSet() {
 
 			return true;
-		}
-
-		Color getTextColour() {
-
-			return ValueTextColour.GENRAL_VALUE;
 		}
 
 		Color getBackgroundColour() {
@@ -136,7 +125,7 @@ abstract class ValuesPanel extends JPanel {
 
 		V get() {
 
-			if (!isSet()) {
+			if (value == null) {
 
 				throw new Error("Value not set!");
 			}
@@ -168,11 +157,6 @@ abstract class ValuesPanel extends JPanel {
 
 	abstract class EnumValue<E extends Enum<?>> extends EditableValue<E> {
 
-		Color getTextColour() {
-
-			return ValueTextColour.GENRAL_VALUE;
-		}
-
 		E checkInput() {
 
 			return createSelector().getSelectionOrNull();
@@ -184,114 +168,6 @@ abstract class ValuesPanel extends JPanel {
 
 			return new EnumValueSelector<E>(getOptions(), getTitle().toLowerCase());
 		}
-	}
-
-	abstract class HierarchyValue extends EditableValue<CoreHierarchyConfig> {
-
-		void set(EntityId rootConceptId) {
-
-			set(editManager.getModelConfig().getHierarchy(rootConceptId));
-		}
-
-		Color getTextColour() {
-
-			return ValueTextColour.CONCEPT_VALUE;
-		}
-
-		CoreHierarchyConfig checkInput() {
-
-			return createSelector().getSelectionOrNull();
-		}
-
-		String valueToText(CoreHierarchyConfig value) {
-
-			return value.getLabel();
-		}
-
-		List<CoreHierarchyConfig> getOptions() {
-
-			return editManager.getHierarchies();
-		}
-
-		private HierarchySelector createSelector() {
-
-			return new HierarchySelector(getOptions());
-		}
-	}
-
-	abstract class EntityIdValue extends EditableValue<EntityId> {
-
-		EntityId checkInput() {
-
-			ConfigOntology ontology = editManager.getOntology();
-			ConfigEntitySelectorDialog dialog = createSelectorDialog(ontology);
-
-			dialog.display();
-
-			return dialog.getSelectionIdOrNull();
-		}
-
-		abstract ConfigEntitySelectorDialog createSelectorDialog(ConfigOntology ontology);
-	}
-
-	abstract class ConceptIdValue extends EntityIdValue {
-
-		Color getTextColour() {
-
-			return ValueTextColour.CONCEPT_VALUE;
-		}
-
-		ConfigEntitySelectorDialog createSelectorDialog(ConfigOntology ontology) {
-
-			return new ConceptSelectorDialog(ValuesPanel.this, ontology);
-		}
-	}
-
-	abstract class PropertyIdValue extends EntityIdValue {
-
-		Color getTextColour() {
-
-			return ValueTextColour.PROPERTY_VALUE;
-		}
-
-		ConfigEntitySelectorDialog createSelectorDialog(ConfigOntology ontology) {
-
-			return new PropertySelectorDialog(ValuesPanel.this, ontology);
-		}
-	}
-
-	abstract class ValuesInitialiser<C extends ConfigObject<?>> {
-
-		private C valuesContainer;
-
-		private class ValuesUpdateListener implements ConfigUpdateListener {
-
-			public void onUpdate() {
-
-				initialiseValues(valuesContainer);
-
-				repopulate();
-			}
-
-			ValuesUpdateListener() {
-
-				valuesContainer.addDataFieldUpdateListener(this);
-			}
-		}
-
-		ValuesInitialiser(C valuesContainer) {
-
-			this.valuesContainer = valuesContainer;
-		}
-
-		void activate() {
-
-			initialiseValues(valuesContainer);
-
-			new ValuesUpdateListener();
-		}
-
-		abstract void initialiseValues(C valuesContainer);
 	}
 
 	private class EditInvokeButton extends GButton {
@@ -306,7 +182,7 @@ abstract class ValuesPanel extends JPanel {
 
 				onValueEdit();
 
-				if (!reEditingValues) {
+				if (repopulateOnValueEdits()) {
 
 					repopulate();
 				}
@@ -321,11 +197,9 @@ abstract class ValuesPanel extends JPanel {
 		}
 	}
 
-	ValuesPanel(EditManager editManager) {
+	ValuesPanel() {
 
 		super(new BorderLayout());
-
-		this.editManager = editManager;
 
 		setBorderGap(GAP_SIZE);
 	}
@@ -335,15 +209,6 @@ abstract class ValuesPanel extends JPanel {
 		add(createInnerPanel(), BorderLayout.NORTH);
 	}
 
-	void populate(ValuesInitialiser<?> valuesInitialiser) {
-
-		reEditingValues = true;
-
-		valuesInitialiser.activate();
-
-		populate();
-	}
-
 	void repopulate() {
 
 		removeAll();
@@ -351,22 +216,24 @@ abstract class ValuesPanel extends JPanel {
 		revalidate();
 	}
 
+	boolean repopulateOnValueEdits() {
+
+		return true;
+	}
+
 	void addListener(ValuesPanelListener listener) {
 
 		listeners.add(listener);
 	}
 
-	boolean allValuesSet() {
+	boolean allValuesPresent() {
 
-		for (Value<?> value : values) {
+		return allValuesHavePresenceStatus(true);
+	}
 
-			if (!value.isSet()) {
+	boolean noValuesPresent() {
 
-				return false;
-			}
-		}
-
-		return true;
+		return allValuesHavePresenceStatus(false);
 	}
 
 	private void setBorderGap(int size) {
@@ -452,5 +319,18 @@ abstract class ValuesPanel extends JPanel {
 
 			listener.onValueEdit();
 		}
+	}
+
+	private boolean allValuesHavePresenceStatus(boolean present) {
+
+		for (Value<?> value : values) {
+
+			if (value.isSet() != present) {
+
+				return false;
+			}
+		}
+
+		return true;
 	}
 }

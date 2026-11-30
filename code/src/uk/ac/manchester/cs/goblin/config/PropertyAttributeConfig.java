@@ -8,6 +8,8 @@ import uk.ac.manchester.cs.goblin.model.*;
 public abstract class PropertyAttributeConfig extends CoreAttributeConfig {
 
 	private DataField<ConstraintsOption> constraintsOption;
+	private DataField<AutoGenSpec> autoGenSpec
+		= new DataField<AutoGenSpec>(AutoGenSpec.NO_AUTOGEN);
 
 	public void resetConstraintsOption(ConstraintsOption option) {
 
@@ -16,9 +18,19 @@ public abstract class PropertyAttributeConfig extends CoreAttributeConfig {
 		constraintsOption.set(option);
 	}
 
+	public void specifyAutoGen(AutoGenSpec spec) {
+
+		autoGenSpec.set(spec);
+	}
+
 	public ConstraintsOption getConstraintsOption() {
 
 		return constraintsOption.get();
+	}
+
+	public AutoGenSpec getAutoGenSpec() {
+
+		return autoGenSpec.get();
 	}
 
 	PropertyAttributeConfig(

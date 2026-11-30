@@ -41,7 +41,7 @@ class HierarchyTreePanel extends JPanel {
 
 	static private final long serialVersionUID = -1;
 
-	static private final String NO_EDIT_MESSAGE_LABEL = "External hierarchy / non-editable";
+	static private final String NO_EDIT_MESSAGE_LABEL = "External hierarchy / Non-editable";
 
 	static private final String NO_CONSTRAINTS_LABEL = "Hide ALL constraints";
 	static private final String ALL_OUT_CONSTRAINTS_LABEL = "Show ALL => constraints";
@@ -441,9 +441,9 @@ class HierarchyTreePanel extends JPanel {
 
 	private JComponent createLowerComponent(Hierarchy hierarchy) {
 
-		return hierarchy.fixedStructure()
-					? createNoEditMessageLabel()
-					: createEditButtonsPanel();
+		return hierarchy.userExtensibile()
+					? createEditButtonsPanel()
+					: createNoEditMessageLabel();
 	}
 
 	private JComponent createEditButtonsPanel() {

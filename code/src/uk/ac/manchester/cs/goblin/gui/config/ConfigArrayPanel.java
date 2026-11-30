@@ -373,7 +373,7 @@ abstract class ConfigArrayPanel<S extends LabelledConfigObject<S>> extends Array
 
 	String checkInputSourceLabel() {
 
-		return new LabelSelector(this, getSourceTypeName()).getSelectionOrNull();
+		return new LabelInputter(this, getSourceTypeName()).getInputOrNull();
 	}
 
 	private JComponent createControlsComponent(S source) {

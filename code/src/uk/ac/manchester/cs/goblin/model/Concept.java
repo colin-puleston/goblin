@@ -658,12 +658,12 @@ public abstract class Concept {
 
 		if (id.dynamicId()) {
 
-			if (hierarchy.fixedStructure()) {
+			if (hierarchy.userExtensibile()) {
 
-				throw createInvalidOperationException();
+				return new NonRootDynamicConcept(hierarchy, id);
 			}
 
-			return new NonRootDynamicConcept(hierarchy, id);
+			throw createInvalidOperationException();
 		}
 
 		return new NonRootCoreConcept(hierarchy, id);

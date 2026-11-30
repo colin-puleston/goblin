@@ -51,7 +51,7 @@ abstract class DynamicIdSelector extends GDialog {
 
 	static private final Dimension WINDOW_SIZE = new Dimension(300, 220);
 
-	private EntityId currentId;
+	private EntityId initialId;
 	private EntityId selectedId = null;
 
 	private ControlButton okButton = new ControlButton(OK_BUTTON_LABEL);
@@ -145,7 +145,7 @@ abstract class DynamicIdSelector extends GDialog {
 
 			TitledPanels.setTitle(this, title);
 
-			initialValue = currentId != null ? extractValue(currentId) : "";
+			initialValue = initialId != null ? extractValue(initialId) : "";
 			currentValue = initialValue;
 		}
 
@@ -333,11 +333,11 @@ abstract class DynamicIdSelector extends GDialog {
 		}
 	}
 
-	DynamicIdSelector(JComponent parent, EntityId currentId, String entityType) {
+	DynamicIdSelector(JComponent parent, EntityId initialId, String entityType) {
 
 		super(parent, String.format(TITLE_FORMAT, entityType), true);
 
-		this.currentId = currentId;
+		this.initialId = initialId;
 
 		setPreferredSize(WINDOW_SIZE);
 

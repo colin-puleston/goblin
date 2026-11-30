@@ -21,6 +21,14 @@ public enum ConstraintsOption {
 		return Arrays.copyOfRange(all, 0, all.length - 1);
 	}
 
+	static public ConstraintsOption[] autoGenOptions() {
+
+		return new ConstraintsOption[]
+					{VALID_VALUES_ONLY,
+					SINGLE_IMPLIED_VALUES_ONLY,
+					VALID_AND_SINGLE_IMPLIED_VALUES};
+	}
+
 	private boolean validValues;
 	private boolean singleImpliedValues;
 	private boolean multiImpliedValues;

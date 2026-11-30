@@ -44,45 +44,44 @@ class ModelSectionPanel extends ArrayPanel<Hierarchy> {
 
 	private class LocationDisplay {
 
-		private Hierarchy coreHierarchy;
-		private Concept coreConcept;
-		private Attribute coreConceptAttribute;
+		private Hierarchy displayHierarchy;
+		private Concept displayConcept;
+		private Attribute displayAttribute;
 
 		LocationDisplay(ModelEditLocation location) {
 
-			coreHierarchy = location.getEditedHierarchy();
-			coreConcept = location.getEditedConceptOrNull();
-			coreConceptAttribute = location.getEditedAttributeOrNull();
+			displayHierarchy = location.getEditedHierarchy();
+			displayConcept = location.getEditedConceptOrNull();
+			displayAttribute = location.getEditedAttributeOrNull();
 		}
 
 		LocationDisplay(Hierarchy coreHierarchy, DynamicAttribute dynamicAttribute) {
 
-			this.coreHierarchy = coreHierarchy;
-
-			coreConcept = dynamicAttribute.getRootSourceConcept();
-			coreConceptAttribute = dynamicAttribute;
+			displayHierarchy = coreHierarchy;
+			displayConcept = dynamicAttribute.getRootSourceConcept();
+			displayAttribute = dynamicAttribute;
 		}
 
 		void displayLocation() {
 
-			makeSourceVisible(coreHierarchy);
+			makeSourceVisible(displayHierarchy);
 
 			CoreHierarchyPanel hierarchyPanel = getCoreHierarchyPanel();
 
-			if (coreConcept != null) {
+			if (displayConcept != null) {
 
-				hierarchyPanel.selectConcept(coreConcept);
+				hierarchyPanel.selectConcept(displayConcept);
 
-				if (coreConceptAttribute != null) {
+				if (displayAttribute != null) {
 
-					hierarchyPanel.selectAttribute(coreConceptAttribute);
+					hierarchyPanel.selectAttribute(displayAttribute);
 				}
 			}
 		}
 
 		private CoreHierarchyPanel getCoreHierarchyPanel() {
 
-			return coreHierarchyPanels.get(getSources().indexOf(coreHierarchy));
+			return coreHierarchyPanels.get(getSources().indexOf(displayHierarchy));
 		}
 	}
 

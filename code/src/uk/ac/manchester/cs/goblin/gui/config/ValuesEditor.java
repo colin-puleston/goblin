@@ -58,7 +58,7 @@ abstract class ValuesEditor<S extends LabelledConfigObject<S>, V extends ValuesP
 
 		V values = checkCreateEmptyValues();
 
-		if (values != null && checkNewValueSelection(values) && values.allValuesSet()) {
+		if (values != null && checkNewValueSelection(values) && values.allValuesPresent()) {
 
 			addNewSource(values);
 

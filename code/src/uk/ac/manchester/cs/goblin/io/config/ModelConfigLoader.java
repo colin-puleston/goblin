@@ -71,7 +71,111 @@ class ModelConfigLoader extends ConfigFileVocab {
 		}
 	}
 
-	private class SimpleAttributesLoader extends CoreAttributesLoader {
+	private abstract class PropertyAttributesLoader extends CoreAttributesLoader {
+
+		CoreAttributeConfig loadAttribute(
+								XNode node,
+								CoreHierarchyConfig hierarchy,
+								EntityId rootTgtId) {
+
+			ConstraintsOption constOpt = getConstraintsOption(node);
+			PropertyAttributeConfig attr = loadPropertyAttribute(node, hierarchy, rootTgtId, constOpt);
+			AutoGenSpec autoGenSpec = checkForAutoGenSpec(node);
+
+			if (autoGenSpec != AutoGenSpec.NO_AUTOGEN) {
+
+				attr.specifyAutoGen(autoGenSpec);
+			}
+
+			return attr;
+		}
+
+		abstract PropertyAttributeConfig loadPropertyAttribute(
+											XNode node,
+											CoreHierarchyConfig hierarchy,
+											EntityId rootTgtId,
+											ConstraintsOption constraintsOption);
+
+		private ConstraintsOption getConstraintsOption(XNode node) {
+
+			return node.getEnum(
+						PROPERTY_ATTR_CONSTRAINTS_OPT_ATTR,
+						ConstraintsOption.class);
+		}
+
+		private AutoGenSpec checkForAutoGenSpec(XNode attrNode) {
+
+			XNode specNode = attrNode.getChildOrNull(PROPERTY_ATTR_AUTOGEN_SPEC_TAG);
+
+			if (specNode != null) {
+
+				IdPatterns tgtPatterns = checkForTargetConceptIdPatterns(specNode);
+
+				if (!tgtPatterns.coreOnlyPatterns()) {
+
+					IdPatterns srcPatterns = checkForSourceConceptIdPatterns(specNode);
+
+					if (srcPatterns.coreOnlyPatterns()) {
+
+						return new AutoGenSpec(tgtPatterns);
+					}
+
+					return new AutoGenSpec(srcPatterns, tgtPatterns);
+				}
+			}
+
+			return AutoGenSpec.NO_AUTOGEN;
+		}
+
+		private IdPatterns checkForSourceConceptIdPatterns(XNode specNode) {
+
+			return checkForIdPatterns(specNode, SOURCE_CONCEPT_ID_PATTERNS_TAG);
+		}
+
+		private IdPatterns checkForTargetConceptIdPatterns(XNode specNode) {
+
+			return checkForIdPatterns(specNode, TARGET_CONCEPT_ID_PATTERNS_TAG);
+		}
+
+		private IdPatterns checkForIdPatterns(XNode parentNode, String tag) {
+
+			XNode patternsNode = parentNode.getChildOrNull(tag);
+
+			if (patternsNode != null) {
+
+				StringPattern name = checkForStringPattern(patternsNode, NAME_PATTERN_TAG);
+
+				if (!name.coreOnlyPattern()) {
+
+					StringPattern label = checkForStringPattern(patternsNode, LABEL_PATTERN_TAG);
+
+					if (!label.coreOnlyPattern()) {
+
+						return new IdPatterns(name, label);
+					}
+				}
+			}
+
+			return IdPatterns.CORE_ONLY_PATTERNS;
+		}
+
+		private StringPattern checkForStringPattern(XNode parentNode, String tag) {
+
+			XNode patternNode = parentNode.getChildOrNull(tag);
+
+			if (patternNode != null) {
+
+				String name = patternNode.getString(STRING_PREFIX_ATTR);
+				String label = patternNode.getString(STRING_SUFFIX_ATTR);
+
+				return new StringPattern(name, label);
+			}
+
+			return StringPattern.CORE_ONLY_PATTERN;
+		}
+	}
+
+	private class SimpleAttributesLoader extends PropertyAttributesLoader {
 
 		SimpleAttributesLoader(ModelSectionConfig section, XNode node) {
 
@@ -83,19 +187,19 @@ class ModelConfigLoader extends ConfigFileVocab {
 			return SIMPLE_ATTRIBUTE_TAG;
 		}
 
-		CoreAttributeConfig loadAttribute(
-								XNode node,
-								CoreHierarchyConfig hierarchy,
-								EntityId rootTgtId) {
+		PropertyAttributeConfig loadPropertyAttribute(
+									XNode node,
+									CoreHierarchyConfig hierarchy,
+									EntityId rootTgtId,
+									ConstraintsOption constraintsOption) {
 
 			EntityId linkProp = getPropertyId(node, LINKING_PROPERTY_ATTR);
-			ConstraintsOption constOpt = getPropertyAttributeConstraintsOption(node);
 
-			return hierarchy.addSimpleAttribute(linkProp, rootTgtId, constOpt);
+			return hierarchy.addSimpleAttribute(linkProp, rootTgtId, constraintsOption);
 		}
 	}
 
-	private class AnchoredAttributesLoader extends CoreAttributesLoader {
+	private class AnchoredAttributesLoader extends PropertyAttributesLoader {
 
 		AnchoredAttributesLoader(ModelSectionConfig section, XNode node) {
 
@@ -107,19 +211,23 @@ class ModelConfigLoader extends ConfigFileVocab {
 			return ANCHORED_ATTRIBUTE_TAG;
 		}
 
-		CoreAttributeConfig loadAttribute(
-								XNode node,
-								CoreHierarchyConfig hierarchy,
-								EntityId rootTgtId) {
+		PropertyAttributeConfig loadPropertyAttribute(
+									XNode node,
+									CoreHierarchyConfig hierarchy,
+									EntityId rootTgtId,
+									ConstraintsOption constraintsOption) {
 
 			EntityId anchor = getConceptId(node, ANCHOR_CONCEPT_ATTR);
 
 			EntityId srcProp = getPropertyId(node, SOURCE_PROPERTY_ATTR);
 			EntityId tgtProp = getPropertyId(node, TARGET_PROPERTY_ATTR);
 
-			ConstraintsOption constOpt = getPropertyAttributeConstraintsOption(node);
-
-			return hierarchy.addAnchoredAttribute(anchor, srcProp, tgtProp, rootTgtId, constOpt);
+			return hierarchy.addAnchoredAttribute(
+								anchor,
+								srcProp,
+								tgtProp,
+								rootTgtId,
+								constraintsOption);
 		}
 	}
 
@@ -330,7 +438,8 @@ class ModelConfigLoader extends ConfigFileVocab {
 
 		CoreHierarchyConfig hierarchy = section.addHierarchy(
 											getRootConceptId(node),
-											fixedHierarchyStructure(node),
+											userExtensibileHierarchy(node),
+											autoGeneratedHierarchy(node),
 											getDynamicAttributeConstraintsOption(node));
 
 		String label = getEntityLabelOrNull(node);
@@ -377,21 +486,19 @@ class ModelConfigLoader extends ConfigFileVocab {
 		return getPropertyId(node, ROOT_CONCEPT_ATTR);
 	}
 
-	private boolean fixedHierarchyStructure(XNode node) {
+	private boolean userExtensibileHierarchy(XNode node) {
 
-		return node.getBoolean(FIXED_HIERARCHY_STRUCTURE_ATTR, false);
+		return node.getBoolean(USER_EXTENSIBILE_HIERARCHY_ATTR, false);
+	}
+
+	private boolean autoGeneratedHierarchy(XNode node) {
+
+		return node.getBoolean(AUTO_GENERATED_HIERARCHY_ATTR, false);
 	}
 
 	private EntityId getRootTargetConceptId(XNode node) {
 
 		return getConceptId(node, ROOT_TARGET_CONCEPT_ATTR);
-	}
-
-	private ConstraintsOption getPropertyAttributeConstraintsOption(XNode node) {
-
-		return node.getEnum(
-					PROPERTY_ATTR_CONSTRAINTS_OPT_ATTR,
-					ConstraintsOption.class);
 	}
 
 	private ConstraintsOption getDynamicAttributeConstraintsOption(XNode node) {
