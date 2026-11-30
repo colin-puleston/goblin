@@ -31,17 +31,17 @@ import uk.ac.manchester.cs.goblin.model.*;
 /**
  * @author Colin Puleston
  */
-class ConceptIdSelector extends DynamicIdSelector {
+class AttributeIdInputter extends DynamicIdInputter {
 
 	static private final long serialVersionUID = -1;
 
-	ConceptIdSelector(JComponent parent, EntityId currentId) {
+	AttributeIdInputter(JComponent parent, EntityId currentId) {
 
-		super(parent, currentId, "Concept");
+		super(parent, currentId, "Attribute");
 	}
 
 	char toInitialCharRequiredCase(char c) {
 
-		return Character.toUpperCase(c);
+		return Character.toLowerCase(c);
 	}
 }

@@ -511,7 +511,7 @@ class HierarchyTreePanel extends JPanel {
 
 	private EntityId checkObtainConceptId(EntityId currentId) {
 
-		return new ConceptIdSelector(this, currentId).getSelectionOrNull();
+		return new ConceptIdInputter(this, currentId).getInputOrNull();
 	}
 
 	private void showConceptAlreadyExistsMessage(EntityId id) {

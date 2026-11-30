@@ -36,7 +36,7 @@ import uk.ac.manchester.cs.goblin.gui.util.*;
 /**
  * @author Colin Puleston
  */
-abstract class DynamicIdSelector extends GDialog {
+abstract class DynamicIdInputter extends GDialog {
 
 	static private final long serialVersionUID = -1;
 
@@ -52,7 +52,7 @@ abstract class DynamicIdSelector extends GDialog {
 	static private final Dimension WINDOW_SIZE = new Dimension(300, 220);
 
 	private EntityId initialId;
-	private EntityId selectedId = null;
+	private EntityId inputId = null;
 
 	private ControlButton okButton = new ControlButton(OK_BUTTON_LABEL);
 
@@ -108,9 +108,9 @@ abstract class DynamicIdSelector extends GDialog {
 				}
 
 				currentValue = value;
-				selectedId = resolveSelection();
+				inputId = resolveInput();
 
-				okButton.setEnabled(selectedId != null);
+				okButton.setEnabled(inputId != null);
 				otherInput.autoSetButton.setEnabling();
 			}
 		}
@@ -171,7 +171,7 @@ abstract class DynamicIdSelector extends GDialog {
 
 		abstract String createAutoValueOrNull(String otherValue);
 
-		abstract EntityId createSelection(String value, String otherValue);
+		abstract EntityId createInput(String value, String otherValue);
 
 		private boolean canSetAutoValue() {
 
@@ -187,19 +187,19 @@ abstract class DynamicIdSelector extends GDialog {
 			return autoValue != null && !autoValue.equals(currentValue);
 		}
 
-		private EntityId resolveSelection() {
+		private EntityId resolveInput() {
 
 			if (valueEdited() || otherInput.valueEdited()) {
 
-				return valuePresent() ? otherInput.resolveSelection(currentValue) : null;
+				return valuePresent() ? otherInput.resolveInput(currentValue) : null;
 			}
 
 			return null;
 		}
 
-		private EntityId resolveSelection(String otherValue) {
+		private EntityId resolveInput(String otherValue) {
 
-			return valuePresent() ? createSelection(currentValue, otherValue) : null;
+			return valuePresent() ? createInput(currentValue, otherValue) : null;
 		}
 
 		private boolean valuePresent() {
@@ -259,7 +259,7 @@ abstract class DynamicIdSelector extends GDialog {
 			return EntityId.labelToNameOrNull(otherValue);
 		}
 
-		EntityId createSelection(String value, String otherValue) {
+		EntityId createInput(String value, String otherValue) {
 
 			return new DynamicId(value, otherValue);
 		}
@@ -299,7 +299,7 @@ abstract class DynamicIdSelector extends GDialog {
 			return createAutoValue(otherValue);
 		}
 
-		EntityId createSelection(String value, String otherValue) {
+		EntityId createInput(String value, String otherValue) {
 
 			return new DynamicId(otherValue, value);
 		}
@@ -313,7 +313,7 @@ abstract class DynamicIdSelector extends GDialog {
 
 			if (getText().equals(CANCEL_BUTTON_LABEL)) {
 
-				selectedId = null;
+				inputId = null;
 			}
 
 			dispose();
@@ -329,11 +329,11 @@ abstract class DynamicIdSelector extends GDialog {
 
 		public void windowClosing(WindowEvent e) {
 
-			selectedId = null;
+			inputId = null;
 		}
 	}
 
-	DynamicIdSelector(JComponent parent, EntityId initialId, String entityType) {
+	DynamicIdInputter(JComponent parent, EntityId initialId, String entityType) {
 
 		super(parent, String.format(TITLE_FORMAT, entityType), true);
 
@@ -347,9 +347,9 @@ abstract class DynamicIdSelector extends GDialog {
 		display(createDisplay());
 	}
 
-	EntityId getSelectionOrNull() {
+	EntityId getInputOrNull() {
 
-		return selectedId;
+		return inputId;
 	}
 
 	abstract char toInitialCharRequiredCase(char c);

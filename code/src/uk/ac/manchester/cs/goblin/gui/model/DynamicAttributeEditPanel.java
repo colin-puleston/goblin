@@ -140,7 +140,7 @@ class DynamicAttributeEditPanel extends JPanel {
 
 	private EntityId checkObtainAttributeId() {
 
-		return new AttributeIdSelector(this, attribute.getAttributeId()).getSelectionOrNull();
+		return new AttributeIdInputter(this, attribute.getAttributeId()).getInputOrNull();
 	}
 
 	private void showAttributeAlreadyExistsMessage(Concept source) {
