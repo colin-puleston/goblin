@@ -3,7 +3,7 @@
     <ModelSection label="Hobby">
         <Hierarchy
             dynamicAttributeConstraints="VALID_AND_SINGLE_IMPLIED_VALUES"
-            fixedStructure="false" label="Activity" rootConcept="http://goblin/demo-core.owl#Activity">
+            userExtensibile="true" label="Activity" rootConcept="http://goblin/demo-core.owl#Activity">
             <SimpleAttribute
                 constraints="VALID_AND_SINGLE_IMPLIED_VALUES"
                 label="activity venue"
@@ -16,11 +16,11 @@
                 sourceProperty="http://goblin/demo-core.owl#involvesActivity" targetProperty="http://goblin/demo-core.owl#rolePerformed"/>
         </Hierarchy>
         <Hierarchy dynamicAttributeConstraints="NONE"
-            fixedStructure="false" label="Role" rootConcept="http://goblin/demo-core.owl#Role"/>
+            userExtensibile="true" label="Role" rootConcept="http://goblin/demo-core.owl#Role"/>
     </ModelSection>
     <ModelSection label="Venue">
         <Hierarchy dynamicAttributeConstraints="VALID_VALUES_ONLY"
-            fixedStructure="false" label="Venue by type" rootConcept="http://goblin/demo-core.owl#VenueByType">
+            userExtensibile="true" label="Venue by type" rootConcept="http://goblin/demo-core.owl#VenueByType">
             <HierarchicalAttribute label="venue location"
                 linksOption="SINGLE_SUPER_CLASSES" rootTargetConcept="http://goblin/demo-core.owl#VenueByLocation"/>
         </Hierarchy>
