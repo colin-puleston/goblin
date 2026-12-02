@@ -38,7 +38,7 @@ class EnumValueSelector<E extends Enum<?>> extends GDialog {
 
 	static private final long serialVersionUID = -1;
 
-	static private final String TITLE_FORMAT = "Select %s";
+	static private final String TITLE_FORMAT = "Select \"%s\"";
 
 	static private final int WINDOW_WIDTH = 400;
 	static private final int HEADER_HEIGHT = 40;

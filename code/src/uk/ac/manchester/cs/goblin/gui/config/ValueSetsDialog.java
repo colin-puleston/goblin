@@ -42,6 +42,7 @@ abstract class ValueSetsDialog extends GDialog {
 	static private final String OK_LABEL = "Ok";
 	static private final String CANCEL_LABEL = "Cancel";
 
+	private OkButton okButton = new OkButton();
 	private boolean okSelected = false;
 
 	private class OkButton extends GButton {
@@ -62,13 +63,13 @@ abstract class ValueSetsDialog extends GDialog {
 
 			void onValueEdit() {
 
-				setEnabled(enableOk());
+				updateEnabling();
 			}
 		}
 
 		protected void doButtonThing() {
 
-			okSelected |= true;
+			okSelected = true;
 
 			dispose();
 		}
@@ -76,8 +77,16 @@ abstract class ValueSetsDialog extends GDialog {
 		OkButton() {
 
 			super(OK_LABEL);
+		}
+
+		void initialise() {
 
 			new Enabler();
+		}
+
+		void updateEnabling() {
+
+			setEnabled(enableOk());
 		}
 	}
 
@@ -105,6 +114,8 @@ abstract class ValueSetsDialog extends GDialog {
 
 	void displayValueSets(JComponent valueSetsComponent) {
 
+		okButton.initialise();
+
 		display(createMainComponent(valueSetsComponent));
 	}
 
@@ -116,6 +127,11 @@ abstract class ValueSetsDialog extends GDialog {
 	boolean enableOk() {
 
 		return allRequiredValuesPresentInAllPanels();
+	}
+
+	void updateOkEnabling() {
+
+		okButton.updateEnabling();
 	}
 
 	abstract ValuesPanel[] getValuesPanels();
@@ -134,7 +150,7 @@ abstract class ValueSetsDialog extends GDialog {
 
 	private JComponent createButtonsPanel() {
 
-		return ControlsPanel.horizontal(new OkButton(), new CancelButton());
+		return ControlsPanel.horizontal(okButton, new CancelButton());
 	}
 
 	private boolean allRequiredValuesPresentInAllPanels() {

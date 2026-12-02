@@ -79,21 +79,16 @@ class ModelConfigLoader extends ConfigFileVocab {
 								EntityId rootTgtId) {
 
 			ConstraintsOption constOpt = getConstraintsOption(node);
-			PropertyAttributeConfig attr = loadPropertyAttribute(node, hierarchy, rootTgtId, constOpt);
-			AutoGenSpec autoGenSpec = checkForAutoGenSpec(node);
+			AutoGenSpec autoGen = checkForAutoGenSpec(node);
 
-			if (autoGenSpec != AutoGenSpec.NO_AUTOGEN) {
-
-				attr.specifyAutoGen(autoGenSpec);
-			}
-
-			return attr;
+			return loadPropertyAttribute(node, hierarchy, rootTgtId, autoGen, constOpt);
 		}
 
 		abstract PropertyAttributeConfig loadPropertyAttribute(
 											XNode node,
 											CoreHierarchyConfig hierarchy,
 											EntityId rootTgtId,
+											AutoGenSpec autoGenSpec,
 											ConstraintsOption constraintsOption);
 
 		private ConstraintsOption getConstraintsOption(XNode node) {
@@ -191,11 +186,16 @@ class ModelConfigLoader extends ConfigFileVocab {
 									XNode node,
 									CoreHierarchyConfig hierarchy,
 									EntityId rootTgtId,
+									AutoGenSpec autoGenSpec,
 									ConstraintsOption constraintsOption) {
 
 			EntityId linkProp = getPropertyId(node, LINKING_PROPERTY_ATTR);
 
-			return hierarchy.addSimpleAttribute(linkProp, rootTgtId, constraintsOption);
+			return hierarchy.addSimpleAttribute(
+								linkProp,
+								rootTgtId,
+								autoGenSpec,
+								constraintsOption);
 		}
 	}
 
@@ -215,6 +215,7 @@ class ModelConfigLoader extends ConfigFileVocab {
 									XNode node,
 									CoreHierarchyConfig hierarchy,
 									EntityId rootTgtId,
+									AutoGenSpec autoGenSpec,
 									ConstraintsOption constraintsOption) {
 
 			EntityId anchor = getConceptId(node, ANCHOR_CONCEPT_ATTR);
@@ -227,6 +228,7 @@ class ModelConfigLoader extends ConfigFileVocab {
 								srcProp,
 								tgtProp,
 								rootTgtId,
+								autoGenSpec,
 								constraintsOption);
 		}
 	}

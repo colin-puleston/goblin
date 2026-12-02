@@ -43,9 +43,9 @@ abstract class ConfigObjectValuesPanel extends ValuesPanel {
 
 	abstract class HierarchyValue extends EditableValue<CoreHierarchyConfig> {
 
-		void set(EntityId rootConceptId) {
+		void initialise(EntityId rootConceptId) {
 
-			set(editManager.getModelConfig().getHierarchy(rootConceptId));
+			initialise(editManager.getModelConfig().getHierarchy(rootConceptId));
 		}
 
 		Color getTextColour() {

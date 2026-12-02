@@ -47,12 +47,14 @@ public class AnchoredAttributeConfig extends PropertyAttributeConfig {
 		EntityId sourcePropertyId,
 		EntityId targetPropertyId,
 		EntityId rootTargetConceptId,
+		AutoGenSpec autoGenSpec,
 		ConstraintsOption constraintsOption) {
 
 		super(
 			targetPropertyId.getLabel(),
 			sourceHierarchy,
 			rootTargetConceptId,
+			autoGenSpec,
 			constraintsOption);
 
 		this.anchorConceptId = new DataField<EntityId>(anchorConceptId);

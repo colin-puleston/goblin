@@ -29,7 +29,6 @@ import java.awt.Color;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import javax.swing.*;
-import javax.swing.border.*;
 
 import uk.ac.manchester.cs.mekon_util.gui.*;
 
@@ -44,8 +43,6 @@ abstract class ValuesPanel extends JPanel {
 	static private final long serialVersionUID = -1;
 
 	static private final String EDIT_INVOKE_BUTTON_LABEL = "...";
-
-	static private final int GAP_SIZE = 10;
 
 	static private final Color EDIT_BACKGROUND_CLR = Color.WHITE;
 	static private final Color INFO_BACKGROUND_CLR = Color.LIGHT_GRAY;
@@ -118,9 +115,23 @@ abstract class ValuesPanel extends JPanel {
 			return value != null;
 		}
 
+		void initialise(V value) {
+
+			this.value = value;
+		}
+
 		void set(V value) {
 
 			this.value = value;
+
+			onValueEdit();
+		}
+
+		void clear() {
+
+			value = null;
+
+			onValueEdit();
 		}
 
 		V get() {
@@ -138,18 +149,14 @@ abstract class ValuesPanel extends JPanel {
 			return EDIT_BACKGROUND_CLR;
 		}
 
-		boolean perfomInputOp() {
+		void perfomInputOp() {
 
 			V value = checkInput();
 
 			if (value != null) {
 
 				set(value);
-
-				return true;
 			}
-
-			return false;
 		}
 
 		abstract V checkInput();
@@ -178,15 +185,7 @@ abstract class ValuesPanel extends JPanel {
 
 		protected void doButtonThing() {
 
-			if (value.perfomInputOp()) {
-
-				onValueEdit();
-
-				if (repopulateOnValueEdits()) {
-
-					repopulate();
-				}
-			}
+			value.perfomInputOp();
 		}
 
 		EditInvokeButton(EditableValue<?> value) {
@@ -201,7 +200,7 @@ abstract class ValuesPanel extends JPanel {
 
 		super(new BorderLayout());
 
-		setBorderGap(GAP_SIZE);
+		setBorder(GeneralUtils.createGapBorder());
 	}
 
 	void populate() {
@@ -236,11 +235,6 @@ abstract class ValuesPanel extends JPanel {
 		return allValuesHavePresenceStatus(false);
 	}
 
-	private void setBorderGap(int size) {
-
-		setBorder(new EmptyBorder(size, size, size, size));
-	}
-
 	private JPanel createInnerPanel() {
 
 		JPanel panel = new JPanel();
@@ -263,7 +257,7 @@ abstract class ValuesPanel extends JPanel {
 			}
 			else {
 
-				panel.add(Box.createVerticalStrut(GAP_SIZE));
+				panel.add(GeneralUtils.createVerticalStrut());
 			}
 
 			panel.add(createValuePanel(value));
@@ -318,6 +312,11 @@ abstract class ValuesPanel extends JPanel {
 		for (ValuesPanelListener listener : listeners) {
 
 			listener.onValueEdit();
+		}
+
+		if (repopulateOnValueEdits()) {
+
+			repopulate();
 		}
 	}
 

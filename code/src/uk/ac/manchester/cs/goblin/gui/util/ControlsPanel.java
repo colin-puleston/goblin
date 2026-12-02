@@ -34,8 +34,6 @@ public class ControlsPanel extends JPanel {
 
 	static private final long serialVersionUID = -1;
 
-	static private final int STRUT_SIZE = 10;
-
 	public static ControlsPanel horizontal(JComponent... control) {
 
 		return new ControlsPanel(true, control);
@@ -69,7 +67,7 @@ public class ControlsPanel extends JPanel {
 
 		if (getComponentCount() != 0) {
 
-			add(createStrut());
+			add(GeneralUtils.createStrut(horizontal));
 		}
 
 		add(createControlPanel(control));
@@ -78,13 +76,6 @@ public class ControlsPanel extends JPanel {
 	private int getAxis() {
 
 		return horizontal ? BoxLayout.X_AXIS : BoxLayout.Y_AXIS;
-	}
-
-	private Component createStrut() {
-
-		return horizontal
-				? Box.createHorizontalStrut(STRUT_SIZE)
-				: Box.createVerticalStrut(STRUT_SIZE);
 	}
 
 	private JComponent createControlPanel(JComponent control) {

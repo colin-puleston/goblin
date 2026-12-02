@@ -67,9 +67,9 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 			return "Root concept";
 		}
 
-		void set(CoreHierarchyConfig hierarchy) {
+		void initialise(CoreHierarchyConfig hierarchy) {
 
-			set(hierarchy.getRootConceptId());
+			initialise(hierarchy.getRootConceptId());
 		}
 
 		void configureSelectorDialog(ConfigEntitySelectorDialog dialog) {
@@ -97,9 +97,9 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 			return "Hierarchy user-extensibility";
 		}
 
-		void set(CoreHierarchyConfig hierarchy) {
+		void initialise(CoreHierarchyConfig hierarchy) {
 
-			set(UserExtensibility.get(hierarchy.userExtensibile()));
+			initialise(UserExtensibility.get(hierarchy.userExtensibile()));
 		}
 
 		UserExtensibility[] getOptions() {
@@ -115,9 +115,9 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 			return "Dynamic-attribute constraints option";
 		}
 
-		void set(CoreHierarchyConfig hierarchy) {
+		void initialise(CoreHierarchyConfig hierarchy) {
 
-			set(hierarchy.getDynamicAttributeConstraintsOption());
+			initialise(hierarchy.getDynamicAttributeConstraintsOption());
 		}
 
 		ConstraintsOption[] getOptions() {
@@ -135,9 +135,9 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 
 		void initialiseValues(CoreHierarchyConfig hierarchy) {
 
-			rootConceptId.set(hierarchy);
-			userExtensibilityOption.set(hierarchy);
-			dynamicAttrConstraintsOption.set(hierarchy);
+			rootConceptId.initialise(hierarchy);
+			userExtensibilityOption.initialise(hierarchy);
+			dynamicAttrConstraintsOption.initialise(hierarchy);
 		}
 	}
 

@@ -23,12 +23,14 @@ public class SimpleAttributeConfig extends PropertyAttributeConfig {
 		CoreHierarchyConfig sourceHierarchy,
 		EntityId linkingPropertyId,
 		EntityId rootTargetConceptId,
+		AutoGenSpec autoGenSpec,
 		ConstraintsOption constraintsOption) {
 
 		super(
 			linkingPropertyId.getLabel(),
 			sourceHierarchy,
 			rootTargetConceptId,
+			autoGenSpec,
 			constraintsOption);
 
 		this.linkingPropertyId = new DataField<EntityId>(linkingPropertyId);

@@ -23,10 +23,10 @@ public class AutoGenSpec {
 		this.targetConceptIdPatterns = targetConceptIdPatterns;
 	}
 
-	public boolean noAutoGen() {
+	public boolean autoGenEnabled() {
 
-		return sourceConceptIdPatterns.coreOnlyPatterns()
-				&& targetConceptIdPatterns.coreOnlyPatterns();
+		return !sourceConceptIdPatterns.coreOnlyPatterns()
+				|| !targetConceptIdPatterns.coreOnlyPatterns();
 	}
 
 	public IdPatterns getSourceConceptIdPatterns() {

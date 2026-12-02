@@ -36,6 +36,7 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 	public SimpleAttributeConfig addSimpleAttribute(
 									EntityId linkingPropertyId,
 									EntityId rootTargetConceptId,
+									AutoGenSpec autoGenSpec,
 									ConstraintsOption constraintsOption) {
 
 		return addCoreAttribute(
@@ -43,6 +44,7 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 							this,
 							linkingPropertyId,
 							rootTargetConceptId,
+							autoGenSpec,
 							constraintsOption));
 	}
 
@@ -51,6 +53,7 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 										EntityId sourcePropertyId,
 										EntityId targetPropertyId,
 										EntityId rootTargetConceptId,
+										AutoGenSpec autoGenSpec,
 										ConstraintsOption constraintsOption) {
 
 		return addCoreAttribute(
@@ -60,6 +63,7 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 							sourcePropertyId,
 							targetPropertyId,
 							rootTargetConceptId,
+							autoGenSpec,
 							constraintsOption));
 	}
 

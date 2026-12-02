@@ -37,7 +37,6 @@ public abstract class TreeNodeSelectorDialog<N> extends GDialog {
 
 	static private final long serialVersionUID = -1;
 
-	static private final String TITLE_FORMAT = "Select %s";
 	static private final String LIST_TITLE = "List";
 	static private final String TREE_TITLE = "Tree";
 

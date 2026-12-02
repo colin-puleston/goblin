@@ -44,8 +44,6 @@ abstract class StringValueInputter extends GDialog {
 	static private final String OK_BUTTON_LABEL = "Ok";
 	static private final String CANCEL_BUTTON_LABEL = "Cancel";
 
-	static private final int STRUT_SIZE = 10;
-
 	private ClearButton clearButton = new ClearButton();
 	private OkButton okButton = new OkButton();
 
@@ -242,16 +240,16 @@ abstract class StringValueInputter extends GDialog {
 
 		for (ValueField field : fields) {
 
-			panel.add(field.getDisplayComponent());
-
 			if (firstField) {
 
 				firstField = false;
 			}
 			else {
 
-				panel.add(Box.createVerticalStrut(STRUT_SIZE));
+				panel.add(GeneralUtils.createVerticalStrut());
 			}
+
+			panel.add(field.getDisplayComponent());
 		}
 
 		return panel;

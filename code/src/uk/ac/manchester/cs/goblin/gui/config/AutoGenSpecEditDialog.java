@@ -41,7 +41,9 @@ class AutoGenSpecEditDialog extends ValueSetsDialog {
 
 	static private final long serialVersionUID = -1;
 
-	static private final String TITLE_FORMAT = "Attibute %s auto-generation";
+	static private final String TITLE_FORMAT = "Attibute \"%s\" constraint generation";
+
+	static private final String GENERATION_TYPE_TITLE = "Constraint generation type";
 
 	static private final String SOURCE_CONCEPT_DESCRIPTOR = "Source";
 	static private final String TARGET_CONCEPT_DESCRIPTOR = "Target";
@@ -52,15 +54,73 @@ class AutoGenSpecEditDialog extends ValueSetsDialog {
 	static private final String STRING_PATTERN_TITLE_FORMAT = "%s pattern";
 	static private final String STRING_PATTERN_VALUE_FORMAT = "%s<CORE-%s>%s";
 
-	static private final Dimension WINDOW_SIZE = new Dimension(500, 400);
-	static private final int GAP_SIZE = 10;
+	static private final Dimension WINDOW_SIZE = new Dimension(500, 500);
 
 	private AutoGenSpec initialSpec;
 
-	private ConceptIdPatternsPanel sourceConceptIdPatterns
-										= new SourceConceptIdPatternsPanel();
-	private ConceptIdPatternsPanel targetConceptIdPatterns
-										= new TargetConceptIdPatternsPanel();
+	private GenerationTypePanel generationTypePanel;
+	private ConceptIdPatternsPanel sourceConceptIdPatterns;
+	private ConceptIdPatternsPanel targetConceptIdPatterns;
+
+	private boolean autoGenEnabled = false;
+
+	private enum GenerationType {
+
+		MANUAL,
+		AUTO;
+
+		static GenerationType get(AutoGenSpec spec) {
+
+			return spec.autoGenEnabled() ? AUTO : MANUAL;
+		}
+
+		boolean autoGen() {
+
+			return this == AUTO;
+		}
+	}
+
+	private class GenerationTypePanel extends ValuesPanel {
+
+		static private final long serialVersionUID = -1;
+
+		private class GenerationTypeOption extends EnumValue<GenerationType> {
+
+			String getTitle() {
+
+				return GENERATION_TYPE_TITLE;
+			}
+
+			GenerationType[] getOptions() {
+
+				return GenerationType.values();
+			}
+
+			void perfomInputOp() {
+
+				super.perfomInputOp();
+
+				boolean autoGen = get().autoGen();
+
+				if (!autoGen) {
+
+					sourceConceptIdPatterns.clearAll();
+					targetConceptIdPatterns.clearAll();
+				}
+
+				setAutoGenEnabling(autoGen);
+
+				updateOkEnabling();
+			}
+		}
+
+		GenerationTypePanel() {
+
+			new GenerationTypeOption().initialise(GenerationType.get(initialSpec));
+
+			populate();
+		}
+	}
 
 	private abstract class ConceptIdPatternsPanel extends ValuesPanel {
 
@@ -153,12 +213,23 @@ class AutoGenSpecEditDialog extends ValueSetsDialog {
 
 			TitledPanels.setTitle(this, createTitle(conceptRole));
 
-			IdPatterns idPatterns = getInitialOrCoreOnlyPatterns();
+			IdPatterns idPatterns = getInitialPatterns();
 
-			namePattern.set(idPatterns.getNamePattern());
-			labelPattern.set(idPatterns.getLabelPattern());
+			namePattern.initialise(idPatterns.getNamePattern());
+			labelPattern.initialise(idPatterns.getLabelPattern());
 
 			populate();
+		}
+
+		void setEnabling(boolean enable) {
+
+			GeneralUtils.setRecursiveEnabling(this, enable);
+		}
+
+		void clearAll() {
+
+			namePattern.clear();
+			labelPattern.clear();
 		}
 
 		IdPatterns getInputPatterns() {
@@ -183,13 +254,6 @@ class AutoGenSpecEditDialog extends ValueSetsDialog {
 		private String createTitle(String conceptRole) {
 
 			return String.format(CONCEPT_ID_PATTERNS_TITLE_FORMAT, conceptRole);
-		}
-
-		private IdPatterns getInitialOrCoreOnlyPatterns() {
-
-			return initialSpec != null
-					? getInitialPatterns()
-					: IdPatterns.CORE_ONLY_PATTERNS;
 		}
 	}
 
@@ -237,8 +301,13 @@ class AutoGenSpecEditDialog extends ValueSetsDialog {
 
 		super(String.format(TITLE_FORMAT, attributeLabel));
 
-		this.initialSpec = initialSpec;
+		this.initialSpec = resolveInitialSpec(initialSpec);
 
+		generationTypePanel = new GenerationTypePanel();
+		sourceConceptIdPatterns = new SourceConceptIdPatternsPanel();
+		targetConceptIdPatterns = new TargetConceptIdPatternsPanel();
+
+		setAutoGenEnabling(initialSpec.autoGenEnabled());
 		setPreferredSize(WINDOW_SIZE);
 
 		displayValueSets(createValueSetsComponent());
@@ -246,7 +315,40 @@ class AutoGenSpecEditDialog extends ValueSetsDialog {
 
 	AutoGenSpec getInputSpecOrNull() {
 
-		return okSelected() ? getInputSpec() : null;
+		if (okSelected()) {
+
+			return autoGenEnabled ? getInputSpec() : AutoGenSpec.NO_AUTOGEN;
+		}
+
+		return null;
+	}
+
+	boolean enableOk() {
+
+		if (autoGenEnabled) {
+
+			return super.enableOk() && !getInputSpec().equals(initialSpec);
+		}
+
+		return initialSpec.autoGenEnabled();
+	}
+
+	ValuesPanel[] getValuesPanels() {
+
+		return new ValuesPanel[]{
+					generationTypePanel,
+					sourceConceptIdPatterns,
+					targetConceptIdPatterns};
+	}
+
+	boolean allRequiredValuesPresent(ValuesPanel valuesPanel) {
+
+		if (autoGenEnabled && valuesPanel instanceof ConceptIdPatternsPanel) {
+
+			return ((ConceptIdPatternsPanel)valuesPanel).allRequiredValuesPresent();
+		}
+
+		return true;
 	}
 
 	private JComponent createValueSetsComponent() {
@@ -255,35 +357,18 @@ class AutoGenSpecEditDialog extends ValueSetsDialog {
 
 		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
+		panel.add(generationTypePanel);
+		panel.add(GeneralUtils.createVerticalStrut());
 		panel.add(sourceConceptIdPatterns);
+		panel.add(GeneralUtils.createVerticalStrut());
 		panel.add(targetConceptIdPatterns);
 
 		return panel;
 	}
 
-	boolean enableOk() {
+	private AutoGenSpec resolveInitialSpec(AutoGenSpec spec) {
 
-		if (super.enableOk()) {
-
-			if (initialSpec == null || !getInputSpec().equals(initialSpec)) {
-
-				return true;
-			}
-		}
-
-		return false;
-	}
-
-	ValuesPanel[] getValuesPanels() {
-
-		return new ValuesPanel[]{
-					sourceConceptIdPatterns,
-					targetConceptIdPatterns};
-	}
-
-	boolean allRequiredValuesPresent(ValuesPanel valuesPanel) {
-
-		return ((ConceptIdPatternsPanel)valuesPanel).allRequiredValuesPresent();
+		return spec != null ? spec : AutoGenSpec.NO_AUTOGEN;
 	}
 
 	private AutoGenSpec getInputSpec() {
@@ -292,5 +377,13 @@ class AutoGenSpecEditDialog extends ValueSetsDialog {
 		IdPatterns tgtIds = targetConceptIdPatterns.getInputPatterns();
 
 		return srcIds != null ? new AutoGenSpec(srcIds, tgtIds) : new AutoGenSpec(tgtIds);
+	}
+
+	private void setAutoGenEnabling(Boolean enable) {
+
+		autoGenEnabled = enable;
+
+		sourceConceptIdPatterns.setEnabling(enable);
+		targetConceptIdPatterns.setEnabling(enable);
 	}
 }

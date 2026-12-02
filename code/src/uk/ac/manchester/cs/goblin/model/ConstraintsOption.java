@@ -7,12 +7,73 @@ import java.util.*;
  */
 public enum ConstraintsOption {
 
-	VALID_VALUES_ONLY(true, false, false),
-	SINGLE_IMPLIED_VALUES_ONLY(false, true, false),
-	MULTI_IMPLIED_VALUES_ONLY(false, false, true),
-	VALID_AND_SINGLE_IMPLIED_VALUES(true, true, false),
-	VALID_AND_MULTI_IMPLIED_VALUES(true, false, true),
-	NONE(false, false, false);
+	VALID_VALUES_ONLY {
+
+		public boolean validValues() {
+
+			return true;
+		}
+	},
+
+	SINGLE_IMPLIED_VALUES_ONLY {
+
+		public boolean singleImpliedValues() {
+
+			return true;
+		}
+	},
+
+	MULTI_IMPLIED_VALUES_ONLY {
+
+		public ConstraintsOption toAutoGenOption() {
+
+			return SINGLE_IMPLIED_VALUES_ONLY;
+		}
+
+		public boolean multiImpliedValues() {
+
+			return true;
+		}
+	},
+
+	VALID_AND_SINGLE_IMPLIED_VALUES {
+
+		public boolean validValues() {
+
+			return true;
+		}
+
+		public boolean singleImpliedValues() {
+
+			return true;
+		}
+	},
+
+	VALID_AND_MULTI_IMPLIED_VALUES {
+
+		public ConstraintsOption toAutoGenOption() {
+
+			return VALID_AND_SINGLE_IMPLIED_VALUES;
+		}
+
+		public boolean validValues() {
+
+			return true;
+		}
+
+		public boolean multiImpliedValues() {
+
+			return true;
+		}
+	},
+
+	NONE {
+
+		public ConstraintsOption toAutoGenOption() {
+
+			throw new RuntimeException("Cannot convert NONE option to auto-gen option");
+		}
+	};
 
 	static public ConstraintsOption[] coreAttributeOptions() {
 
@@ -29,34 +90,33 @@ public enum ConstraintsOption {
 					VALID_AND_SINGLE_IMPLIED_VALUES};
 	}
 
-	private boolean validValues;
-	private boolean singleImpliedValues;
-	private boolean multiImpliedValues;
+	public boolean autoGenOption() {
+
+		return this != NONE && !multiImpliedValues();
+	}
+
+	public ConstraintsOption toAutoGenOption() {
+
+		return this;
+	}
 
 	public boolean validValues() {
 
-		return validValues;
+		return false;
 	}
 
 	public boolean singleImpliedValues() {
 
-		return singleImpliedValues;
+		return false;
 	}
 
 	public boolean multiImpliedValues() {
 
-		return multiImpliedValues;
+		return false;
 	}
 
 	public boolean impliedValues() {
 
 		return singleImpliedValues() || multiImpliedValues();
-	}
-
-	ConstraintsOption(boolean valids, boolean singleImplieds, boolean multiImplieds) {
-
-		validValues = valids;
-		singleImpliedValues = singleImplieds;
-		multiImpliedValues = multiImplieds;
 	}
 }

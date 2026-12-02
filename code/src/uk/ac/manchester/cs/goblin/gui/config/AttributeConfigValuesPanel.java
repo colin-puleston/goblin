@@ -65,9 +65,9 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 				return "Target hierarchy";
 			}
 
-			void set(CoreAttributeConfig attribute) {
+			void initialise(CoreAttributeConfig attribute) {
 
-				set(attribute.getRootTargetConceptId());
+				initialise(attribute.getRootTargetConceptId());
 			}
 
 			List<CoreHierarchyConfig> getOptions() {
@@ -89,9 +89,9 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 			targetHierarchy = new TargetHierarchy();
 		}
 
-		void setAll(CoreAttributeConfig attribute) {
+		void initialiseAll(CoreAttributeConfig attribute) {
 
-			targetHierarchy.set(attribute);
+			targetHierarchy.initialise(attribute);
 		}
 
 		void checkDoctorTargetHierarchyOptions(List<CoreHierarchyConfig> options) {
@@ -119,8 +119,8 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 
 	private abstract class PropertyAttributeValues extends TypeValues {
 
-		private ConstraintsOptionValue constraintsOption;
-		private AutoGenSpecValue autoGenSpec;
+		AutoGenSpecValue autoGenSpec;
+		ConstraintsOptionValue constraintsOption;
 
 		abstract class TargetLinkPropertyId extends PropertyIdValue {
 
@@ -149,24 +149,6 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 			}
 		}
 
-		private class ConstraintsOptionValue extends EnumValue<ConstraintsOption> {
-
-			String getTitle() {
-
-				return "Constraints option";
-			}
-
-			void set(PropertyAttributeConfig attribute) {
-
-				set(attribute.getConstraintsOption());
-			}
-
-			ConstraintsOption[] getOptions() {
-
-				return ConstraintsOption.coreAttributeOptions();
-			}
-		}
-
 		private class AutoGenSpecValue extends EditableValue<AutoGenSpec> {
 
 			String getTitle() {
@@ -174,9 +156,9 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 				return "Constraint generation";
 			}
 
-			void set(PropertyAttributeConfig attribute) {
+			void initialise(PropertyAttributeConfig attribute) {
 
-				set(attribute.getAutoGenSpec());
+				initialise(attribute.getAutoGenSpec());
 			}
 
 			AutoGenSpec checkInput() {
@@ -188,7 +170,7 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 
 			String valueToText(AutoGenSpec value) {
 
-				return value == AutoGenSpec.NO_AUTOGEN ? "MANUAL" : "AUTO...";
+				return value.autoGenEnabled() ? "AUTO..." : "MANUAL";
 			}
 
 			private AutoGenSpec checkSpecInput() {
@@ -202,18 +184,30 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 			}
 		}
 
-		CoreAttributeConfig createAttribute(EntityId rootTargetConceptId) {
+		private class ConstraintsOptionValue extends EnumValue<ConstraintsOption> {
 
-			PropertyAttributeConfig attribute = createPropertyAttribute(rootTargetConceptId);
+			String getTitle() {
 
-			attribute.specifyAutoGen(autoGenSpec.get());
+				return "Constraints option";
+			}
 
-			return attribute;
+			void initialise(PropertyAttributeConfig attribute) {
+
+				initialise(attribute.getConstraintsOption());
+			}
+
+			ConstraintsOption[] getOptions() {
+
+				if (autoGenSpec.isSet() && autoGenSpec.get().autoGenEnabled()) {
+
+					return ConstraintsOption.autoGenOptions();
+				}
+
+				return ConstraintsOption.coreAttributeOptions();
+			}
 		}
 
 		abstract EntityId getLabelPropertyId();
-
-		abstract PropertyAttributeConfig createPropertyAttribute(EntityId rootTargetConceptId);
 
 		void createCommonValues() {
 
@@ -223,19 +217,14 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 
 		void setCommonValues(PropertyAttributeConfig attribute) {
 
-			autoGenSpec.set(attribute);
-			constraintsOption.set(attribute);
+			autoGenSpec.initialise(attribute);
+			constraintsOption.initialise(attribute);
 		}
 
 		void updateCommonValues(PropertyAttributeConfig attribute) {
 
-			attribute.specifyAutoGen(autoGenSpec.get());
+			attribute.resetAutoGenSpec(autoGenSpec.get());
 			attribute.resetConstraintsOption(constraintsOption.get());
-		}
-
-		ConstraintsOption getConstraintsOption() {
-
-			return constraintsOption.get();
 		}
 	}
 
@@ -250,9 +239,9 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 				return "Linking property";
 			}
 
-			void set(SimpleAttributeConfig attribute) {
+			void initialise(SimpleAttributeConfig attribute) {
 
-				set(attribute.getLinkingPropertyId());
+				initialise(attribute.getLinkingPropertyId());
 			}
 		}
 
@@ -263,11 +252,11 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 			createCommonValues();
 		}
 
-		void setAll(SimpleAttributeConfig attribute) {
+		void initialiseAll(SimpleAttributeConfig attribute) {
 
-			super.setAll(attribute);
+			super.initialiseAll(attribute);
 
-			linkingPropertyId.set(attribute);
+			linkingPropertyId.initialise(attribute);
 
 			setCommonValues(attribute);
 		}
@@ -277,13 +266,14 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 			return linkingPropertyId.get();
 		}
 
-		PropertyAttributeConfig createPropertyAttribute(EntityId rootTargetConceptId) {
+		PropertyAttributeConfig createAttribute(EntityId rootTargetConceptId) {
 
 			return sourceHierarchy
 					.addSimpleAttribute(
 						linkingPropertyId.get(),
 						rootTargetConceptId,
-						getConstraintsOption());
+						autoGenSpec.get(),
+						constraintsOption.get());
 		}
 
 		void updateAttribute(CoreAttributeConfig config) {
@@ -316,9 +306,9 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 				return "Anchor concept";
 			}
 
-			void set(AnchoredAttributeConfig attribute) {
+			void initialise(AnchoredAttributeConfig attribute) {
 
-				set(attribute.getAnchorConceptId());
+				initialise(attribute.getAnchorConceptId());
 			}
 		}
 
@@ -329,9 +319,9 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 				return "Source property";
 			}
 
-			void set(AnchoredAttributeConfig attribute) {
+			void initialise(AnchoredAttributeConfig attribute) {
 
-				set(attribute.getSourcePropertyId());
+				initialise(attribute.getSourcePropertyId());
 			}
 		}
 
@@ -342,9 +332,9 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 				return "Target property";
 			}
 
-			void set(AnchoredAttributeConfig attribute) {
+			void initialise(AnchoredAttributeConfig attribute) {
 
-				set(attribute.getTargetPropertyId());
+				initialise(attribute.getTargetPropertyId());
 			}
 		}
 
@@ -357,13 +347,13 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 			createCommonValues();
 		}
 
-		void setAll(AnchoredAttributeConfig attribute) {
+		void initialiseAll(AnchoredAttributeConfig attribute) {
 
-			super.setAll(attribute);
+			super.initialiseAll(attribute);
 
-			anchorConceptId.set(attribute);
-			sourcePropertyId.set(attribute);
-			targetPropertyId.set(attribute);
+			anchorConceptId.initialise(attribute);
+			sourcePropertyId.initialise(attribute);
+			targetPropertyId.initialise(attribute);
 
 			setCommonValues(attribute);
 		}
@@ -373,7 +363,7 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 			return anchorConceptId.get();
 		}
 
-		PropertyAttributeConfig createPropertyAttribute(EntityId rootTargetConceptId) {
+		PropertyAttributeConfig createAttribute(EntityId rootTargetConceptId) {
 
 			return sourceHierarchy
 					.addAnchoredAttribute(
@@ -381,7 +371,8 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 						sourcePropertyId.get(),
 						targetPropertyId.get(),
 						rootTargetConceptId,
-						getConstraintsOption());
+						autoGenSpec.get(),
+						constraintsOption.get());
 		}
 
 		void updateAttribute(CoreAttributeConfig config) {
@@ -414,9 +405,9 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 				return "Hierarchical links option";
 			}
 
-			void set(HierarchicalAttributeConfig attribute) {
+			void initialise(HierarchicalAttributeConfig attribute) {
 
-				set(attribute.getLinksOption());
+				initialise(attribute.getLinksOption());
 			}
 
 			HierarchicalLinksOption[] getOptions() {
@@ -430,11 +421,11 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 			linksOption = new LinksOption();
 		}
 
-		void setAll(HierarchicalAttributeConfig attribute) {
+		void initialiseAll(HierarchicalAttributeConfig attribute) {
 
-			super.setAll(attribute);
+			super.initialiseAll(attribute);
 
-			linksOption.set(attribute);
+			linksOption.initialise(attribute);
 		}
 
 		void checkDoctorTargetHierarchyOptions(List<CoreHierarchyConfig> options) {
@@ -494,17 +485,17 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 
 			public void visit(SimpleAttributeConfig attribute) {
 
-				((SimpleAttributeValues)values).setAll(attribute);
+				((SimpleAttributeValues)values).initialiseAll(attribute);
 			}
 
 			public void visit(AnchoredAttributeConfig attribute) {
 
-				((AnchoredAttributeValues)values).setAll(attribute);
+				((AnchoredAttributeValues)values).initialiseAll(attribute);
 			}
 
 			public void visit(HierarchicalAttributeConfig attribute) {
 
-				((HierarchicalAttributeValues)values).setAll(attribute);
+				((HierarchicalAttributeValues)values).initialiseAll(attribute);
 			}
 
 			TypeValuesInitialiser(CoreAttributeConfig attribute) {
