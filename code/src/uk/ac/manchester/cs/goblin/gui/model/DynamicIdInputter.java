@@ -147,20 +147,17 @@ abstract class DynamicIdInputter extends GDialog {
 
 			initialValue = initialId != null ? extractValue(initialId) : "";
 			currentValue = initialValue;
-		}
-
-		void setOtherInput(InputPanel otherInput) {
-
-			this.otherInput = otherInput;
-		}
-
-		void initialise() {
 
 			valueField = new ValueField();
 			autoSetButton = new AutoSetButton();
 
 			add(valueField, BorderLayout.CENTER);
 			add(autoSetButton, BorderLayout.EAST);
+		}
+
+		void setOtherInput(InputPanel otherInput) {
+
+			this.otherInput = otherInput;
 		}
 
 		abstract String extractValue(EntityId id);
@@ -356,23 +353,19 @@ abstract class DynamicIdInputter extends GDialog {
 
 	private JComponent createDisplay() {
 
-		JPanel panel = new JPanel();
-
 		InputPanel namePanel = new NamePanel();
 		InputPanel labelPanel = new LabelPanel();
 
 		namePanel.setOtherInput(labelPanel);
 		labelPanel.setOtherInput(namePanel);
 
-		namePanel.initialise();
-		labelPanel.initialise();
+		VerticalPanel mainPanel = new VerticalPanel(false);
 
-		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-		panel.add(namePanel);
-		panel.add(labelPanel);
-		panel.add(createButtonsPanel());
+		mainPanel.addComponent(namePanel);
+		mainPanel.addComponent(labelPanel);
+		mainPanel.addComponent(createButtonsPanel());
 
-		return panel;
+		return mainPanel;
 	}
 
 	private JPanel createButtonsPanel() {

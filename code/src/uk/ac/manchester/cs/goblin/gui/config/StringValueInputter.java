@@ -233,23 +233,11 @@ abstract class StringValueInputter extends GDialog {
 
 	private JComponent createValuesComponent() {
 
-		JPanel panel = new JPanel();
-		boolean firstField = true;
-
-		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+		VerticalPanel panel = new VerticalPanel(true);
 
 		for (ValueField field : fields) {
 
-			if (firstField) {
-
-				firstField = false;
-			}
-			else {
-
-				panel.add(GeneralUtils.createVerticalStrut());
-			}
-
-			panel.add(field.getDisplayComponent());
+			panel.addComponent(field.getDisplayComponent());
 		}
 
 		return panel;

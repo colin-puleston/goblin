@@ -237,31 +237,14 @@ abstract class ValuesPanel extends JPanel {
 
 	private JPanel createInnerPanel() {
 
-		JPanel panel = new JPanel();
-
-		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-		populateInnerPanel(panel);
-
-		return panel;
-	}
-
-	private void populateInnerPanel(JPanel panel) {
-
-		boolean first = true;
+		VerticalPanel panel = new VerticalPanel(true);
 
 		for (Value<?> value : values) {
 
-			if (first) {
-
-				first = false;
-			}
-			else {
-
-				panel.add(GeneralUtils.createVerticalStrut());
-			}
-
-			panel.add(createValuePanel(value));
+			panel.addComponent(createValuePanel(value));
 		}
+
+		return panel;
 	}
 
 	private JComponent createValuePanel(Value<?> value) {

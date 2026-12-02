@@ -353,15 +353,11 @@ class AutoGenSpecEditDialog extends ValueSetsDialog {
 
 	private JComponent createValueSetsComponent() {
 
-		JPanel panel = new JPanel();
+		VerticalPanel panel = new VerticalPanel(true);
 
-		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-
-		panel.add(generationTypePanel);
-		panel.add(GeneralUtils.createVerticalStrut());
-		panel.add(sourceConceptIdPatterns);
-		panel.add(GeneralUtils.createVerticalStrut());
-		panel.add(targetConceptIdPatterns);
+		panel.addComponent(generationTypePanel);
+		panel.addComponent(sourceConceptIdPatterns);
+		panel.addComponent(targetConceptIdPatterns);
 
 		return panel;
 	}
