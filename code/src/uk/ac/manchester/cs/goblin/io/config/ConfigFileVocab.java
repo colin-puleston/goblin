@@ -24,7 +24,7 @@ class ConfigFileVocab {
 	static final String DYNAMIC_FILENAME_ATTR = "dynamicFilename";
 
 	static final String ROOT_CONCEPT_ATTR = "rootConcept";
-	static final String USER_EXTENSIBILE_HIERARCHY_ATTR = "userExtensibile";
+	static final String EXTENSIBILITY_ATTR = "extensibility";
 	static final String DYNAMIC_ATTR_CONSTRAINTS_OPT_ATTR = "dynamicAttributeConstraints";
 
 	static final String ROOT_TARGET_CONCEPT_ATTR = "rootTargetConcept";

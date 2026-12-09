@@ -32,9 +32,9 @@ class DynamicValueHierarchy extends Hierarchy {
 		return true;
 	}
 
-	public boolean userExtensibile() {
+	public Extensibility extensibility() {
 
-		return false;
+		return Extensibility.USER;
 	}
 
 	public List<Attribute> getAllAttributes() {

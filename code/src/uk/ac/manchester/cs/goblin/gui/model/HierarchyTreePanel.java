@@ -41,7 +41,9 @@ class HierarchyTreePanel extends JPanel {
 
 	static private final long serialVersionUID = -1;
 
-	static private final String NO_EDIT_MESSAGE_LABEL = "External hierarchy / Non-editable";
+	static private final String NO_EDIT_COMMON_MESSAGE = " hierarchy / Non-editable";
+	static private final String NO_EXTENSIBILTY_MESSAGE = "External" + NO_EDIT_COMMON_MESSAGE;
+	static private final String AUTO_EXTENSIBILTY_MESSAGE = "Auto-generated" + NO_EDIT_COMMON_MESSAGE;
 
 	static private final String NO_CONSTRAINTS_LABEL = "Hide ALL constraints";
 	static private final String ALL_OUT_CONSTRAINTS_LABEL = "Show ALL => constraints";
@@ -441,9 +443,23 @@ class HierarchyTreePanel extends JPanel {
 
 	private JComponent createLowerComponent(Hierarchy hierarchy) {
 
-		return hierarchy.userExtensibile()
-					? createEditButtonsPanel()
-					: createNoEditMessageLabel(hierarchy);
+		String noEditMsg = null;
+
+		switch (hierarchy.extensibility()) {
+
+			case USER:
+				return createEditButtonsPanel();
+
+			case AUTO:
+				noEditMsg = AUTO_EXTENSIBILTY_MESSAGE;
+				break;
+
+			case NONE:
+				noEditMsg = NO_EXTENSIBILTY_MESSAGE;
+				break;
+		}
+
+		return createNoEditMessageLabel(noEditMsg);
 	}
 
 	private JComponent createEditButtonsPanel() {
@@ -457,18 +473,13 @@ class HierarchyTreePanel extends JPanel {
 					new StopCutButton());
 	}
 
-	private JLabel createNoEditMessageLabel(Hierarchy hierarchy) {
+	private JLabel createNoEditMessageLabel(String message) {
 
-		JLabel label = new JLabel(getNoEditMessage(hierarchy));
+		JLabel label = new JLabel(message);
 
 		GFonts.setMedium(label);
 
 		return label;
-	}
-
-	private String getNoEditMessage(Hierarchy hierarchy) {
-
-		return NO_EDIT_MESSAGE_LABEL;
 	}
 
 	private void checkAddConcept(Concept parent) {

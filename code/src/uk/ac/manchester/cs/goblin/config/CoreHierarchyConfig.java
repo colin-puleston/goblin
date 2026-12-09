@@ -13,7 +13,7 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 	private DataField<ModelSectionConfig> section;
 
 	private DataField<EntityId> rootConceptId;
-	private DataField<Boolean> userExtensibile;
+	private DataField<Extensibility> extensibility;
 	private DataField<ConstraintsOption> dynamicAttributeConstraintsOption;
 
 	private DataArray<CoreAttributeConfig> coreAttributes = new DataArray<CoreAttributeConfig>();
@@ -23,9 +23,9 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 		rootConceptId.set(conceptId);
 	}
 
-	public void resetUserExtensibile(boolean value) {
+	public void resetExtensibility(Extensibility value) {
 
-		userExtensibile.set(value);
+		extensibility.set(value);
 	}
 
 	public void resetDynamicAttributeConstraintsOption(ConstraintsOption option) {
@@ -98,9 +98,9 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 		return rootConceptId.get();
 	}
 
-	public boolean userExtensibile() {
+	public Extensibility extensibility() {
 
-		return userExtensibile.get();
+		return extensibility.get();
 	}
 
 	public ConstraintsOption getDynamicAttributeConstraintsOption() {
@@ -126,14 +126,14 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 	CoreHierarchyConfig(
 		ModelSectionConfig section,
 		EntityId rootConceptId,
-		boolean userExtensibile,
+		Extensibility extensibility,
 		ConstraintsOption dynamicAttributeConstraintsOption) {
 
 		super(rootConceptId.getLabel());
 
 		this.section = new DataField<ModelSectionConfig>(section);
 		this.rootConceptId = new DataField<EntityId>(rootConceptId);
-		this.userExtensibile = new DataField<Boolean>(userExtensibile);
+		this.extensibility = new DataField<Extensibility>(extensibility);
 		this.dynamicAttributeConstraintsOption
 				= new DataField<ConstraintsOption>(dynamicAttributeConstraintsOption);
 	}
@@ -142,7 +142,7 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 
 		CoreHierarchy hierarchy = new CoreHierarchy(model, rootConceptId.get(), getLabel());
 
-		hierarchy.setUserExtensibile(userExtensibile.get());
+		hierarchy.setExtensibility(extensibility.get());
 		hierarchy.setDynamicAttributeConstraints(dynamicAttributeConstraintsOption.get());
 
 		return hierarchy;

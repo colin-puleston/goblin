@@ -189,7 +189,7 @@ class InitialAutoGenerator {
 
 			for (Attribute attribute : hierarchy.getCoreAttributes()) {
 
-				if (attribute.getAutoGenSpec().autoGenEnabled()) {
+				if (attribute.autoGenEnabled()) {
 
 					new AttributeHandler(attribute);
 				}

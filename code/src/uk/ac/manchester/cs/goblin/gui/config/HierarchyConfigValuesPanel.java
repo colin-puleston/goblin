@@ -41,24 +41,8 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 	private EditManager editManager;
 
 	private RootConceptId rootConceptId = new RootConceptId();
-	private UserExtensibilityOption userExtensibilityOption = new UserExtensibilityOption();
+	private ExtensibilityOption extensibilityOption = new ExtensibilityOption();
 	private DynamicAttrConstraintsOption dynamicAttrConstraintsOption = new DynamicAttrConstraintsOption();
-
-	private enum UserExtensibility {
-
-		EXTENSIBLE,
-		FIXED;
-
-		static UserExtensibility get(boolean userExtensibile) {
-
-			return userExtensibile ? EXTENSIBLE : FIXED;
-		}
-
-		boolean userExtensibile() {
-
-			return this == EXTENSIBLE;
-		}
-	}
 
 	private class RootConceptId extends ConceptIdValue {
 
@@ -90,21 +74,21 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 		}
 	}
 
-	private class UserExtensibilityOption extends EnumValue<UserExtensibility> {
+	private class ExtensibilityOption extends EnumValue<Extensibility> {
 
 		String getTitle() {
 
-			return "Hierarchy user-extensibility";
+			return "Hierarchy-extensibility option";
 		}
 
 		void initialise(CoreHierarchyConfig hierarchy) {
 
-			initialise(UserExtensibility.get(hierarchy.userExtensibile()));
+			initialise(hierarchy.extensibility());
 		}
 
-		UserExtensibility[] getOptions() {
+		Extensibility[] getOptions() {
 
-			return UserExtensibility.values();
+			return Extensibility.values();
 		}
 	}
 
@@ -136,7 +120,7 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 		void initialiseValues(CoreHierarchyConfig hierarchy) {
 
 			rootConceptId.initialise(hierarchy);
-			userExtensibilityOption.initialise(hierarchy);
+			extensibilityOption.initialise(hierarchy);
 			dynamicAttrConstraintsOption.initialise(hierarchy);
 		}
 	}
@@ -163,14 +147,14 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 
 		section.addHierarchy(
 			rootConceptId.get(),
-			userExtensibilityOption.get().userExtensibile(),
+			extensibilityOption.get(),
 			dynamicAttrConstraintsOption.get());
 	}
 
 	void updateHierarchy(CoreHierarchyConfig config) {
 
 		config.resetRootConceptId(rootConceptId.get());
-		config.resetUserExtensibile(userExtensibilityOption.get().userExtensibile());
+		config.resetExtensibility(extensibilityOption.get());
 		config.resetDynamicAttributeConstraintsOption(dynamicAttrConstraintsOption.get());
 	}
 }

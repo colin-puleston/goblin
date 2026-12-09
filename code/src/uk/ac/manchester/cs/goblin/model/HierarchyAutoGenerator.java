@@ -215,17 +215,6 @@ class HierarchyAutoGenerator {
 		}
 	}
 
-	HierarchyAutoGenerator(Hierarchy hierarchy) {
-
-		for (Attribute attribute : hierarchy.getCoreAttributes()) {
-
-			if (attribute.getAutoGenSpec().autoGenEnabled()) {
-
-				autoGenAttributes.add(attribute);
-			}
-		}
-	}
-
 	EditAction resolveAddAction(Concept source, EditAction baseAction) {
 
 		return new AddActionModifier(source, baseAction).compoundAction;
@@ -248,7 +237,7 @@ class HierarchyAutoGenerator {
 
 		for (Attribute attribute : hierarchy.getCoreAttributes()) {
 
-			if (attribute.getAutoGenSpec().autoGenEnabled()) {
+			if (attribute.autoGenEnabled()) {
 
 				autoGenAttributes.add(attribute);
 			}

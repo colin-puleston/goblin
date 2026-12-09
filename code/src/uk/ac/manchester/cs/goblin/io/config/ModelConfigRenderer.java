@@ -148,7 +148,7 @@ class ModelConfigRenderer extends ConfigFileVocab {
 
 		renderEntityIRI(node, ROOT_CONCEPT_ATTR, hierarchy.getRootConceptId());
 
-		node.setValue(USER_EXTENSIBILE_HIERARCHY_ATTR, hierarchy.userExtensibile());
+		node.setValue(EXTENSIBILITY_ATTR, hierarchy.extensibility());
 		node.setValue(
 				DYNAMIC_ATTR_CONSTRAINTS_OPT_ATTR,
 				hierarchy.getDynamicAttributeConstraintsOption());

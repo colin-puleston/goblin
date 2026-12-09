@@ -46,6 +46,11 @@ public abstract class Attribute {
 		return rootConstraint;
 	}
 
+	public boolean autoGenEnabled() {
+
+		return getAutoGenSpec().autoGenEnabled();
+	}
+
 	public abstract ConstraintsOption getConstraintsOption();
 
 	protected Attribute(Concept rootSourceConcept, Concept rootTargetConcept) {

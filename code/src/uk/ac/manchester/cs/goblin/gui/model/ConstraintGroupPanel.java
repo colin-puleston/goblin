@@ -821,11 +821,16 @@ class ConstraintGroupPanel extends JPanel {
 
 	private PanelPopulator createPanelPopulator(Concept source) {
 
-		if (source == null || source.equals(attribute.getRootSourceConcept())) {
+		if (!attribute.autoGenEnabled() && nonRootSourceSelected(source)) {
 
-			return new DefaultPanelPopulator();
+			return new EditPanelPopulator(source);
 		}
 
-		return new EditPanelPopulator(source);
+		return new DefaultPanelPopulator();
+	}
+
+	private boolean nonRootSourceSelected(Concept source) {
+
+		return source != null && !source.equals(attribute.getRootSourceConcept());
 	}
 }

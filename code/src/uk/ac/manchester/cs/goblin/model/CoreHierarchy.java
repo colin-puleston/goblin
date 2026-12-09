@@ -7,8 +7,7 @@ import java.util.*;
  */
 public class CoreHierarchy extends Hierarchy {
 
-	private boolean userExtensibile = false;
-
+	private Extensibility extensibility = Extensibility.NONE;
 	private ConstraintsOption dynamicAttributeConstraintsOption = ConstraintsOption.NONE;
 
 	private List<Attribute> coreAttributes = new ArrayList<Attribute>();
@@ -21,9 +20,9 @@ public class CoreHierarchy extends Hierarchy {
 		super(model, rootConceptId, label);
 	}
 
-	public void setUserExtensibile(boolean userExtensibile) {
+	public void setExtensibility(Extensibility extensibility) {
 
-		this.userExtensibile = userExtensibile;
+		this.extensibility = extensibility;
 	}
 
 	public void setDynamicAttributeConstraints(ConstraintsOption option) {
@@ -48,9 +47,9 @@ public class CoreHierarchy extends Hierarchy {
 		listeners.remove(listener);
 	}
 
-	public boolean userExtensibile() {
+	public Extensibility extensibility() {
 
-		return userExtensibile;
+		return extensibility;
 	}
 
 	public List<Attribute> getAllAttributes() {

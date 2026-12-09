@@ -443,7 +443,7 @@ class ModelConfigLoader extends ConfigFileVocab {
 
 		CoreHierarchyConfig hierarchy = section.addHierarchy(
 											getRootConceptId(node),
-											userExtensibileHierarchy(node),
+											getHierarchyExtensibility(node),
 											getDynamicAttributeConstraintsOption(node));
 
 		String label = getEntityLabelOrNull(node);
@@ -490,14 +490,17 @@ class ModelConfigLoader extends ConfigFileVocab {
 		return getPropertyId(node, ROOT_CONCEPT_ATTR);
 	}
 
-	private boolean userExtensibileHierarchy(XNode node) {
-
-		return node.getBoolean(USER_EXTENSIBILE_HIERARCHY_ATTR, false);
-	}
-
 	private EntityId getRootTargetConceptId(XNode node) {
 
 		return getConceptId(node, ROOT_TARGET_CONCEPT_ATTR);
+	}
+
+	private Extensibility getHierarchyExtensibility(XNode node) {
+
+		return node.getEnum(
+					EXTENSIBILITY_ATTR,
+					Extensibility.class,
+					Extensibility.USER);
 	}
 
 	private ConstraintsOption getDynamicAttributeConstraintsOption(XNode node) {

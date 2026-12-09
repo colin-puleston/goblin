@@ -37,7 +37,7 @@ public abstract class Hierarchy {
 		return label;
 	}
 
-	public abstract boolean userExtensibile();
+	public abstract Extensibility extensibility();
 
 	public Concept getRootConcept() {
 

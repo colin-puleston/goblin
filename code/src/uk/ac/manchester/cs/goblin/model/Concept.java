@@ -686,12 +686,10 @@ public abstract class Concept {
 
 		if (id.dynamicId()) {
 
-/*			if (hierarchy.userExtensibile()) {
+			if (hierarchy.extensibility() == Extensibility.NONE) {
 
-				return new NonRootDynamicConcept(hierarchy, id);
+				throw createInvalidOperationException();
 			}
-
-			throw createInvalidOperationException();*/
 
 			return new NonRootDynamicConcept(hierarchy, id);
 		}
