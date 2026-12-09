@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GoblinConfiguration projectName="Goblin Demo Project" coreFilename="demo-core.owl" dynamicFilename="demo-dynamic.owl">
+<GoblinConfiguration coreFilename="demo-core.owl"
+    dynamicFilename="demo-dynamic.owl" projectName="Goblin Demo Project">
     <ModelSection label="Hobby">
         <Hierarchy
             dynamicAttributeConstraints="VALID_AND_SINGLE_IMPLIED_VALUES"
-            userExtensibile="true" label="Activity" rootConcept="http://goblin/demo-core.owl#Activity">
+            extensibility="USER" label="Activity" rootConcept="http://goblin/demo-core.owl#Activity">
             <SimpleAttribute
                 constraints="VALID_AND_SINGLE_IMPLIED_VALUES"
                 label="activity venue"
@@ -16,15 +17,15 @@
                 sourceProperty="http://goblin/demo-core.owl#involvesActivity" targetProperty="http://goblin/demo-core.owl#rolePerformed"/>
         </Hierarchy>
         <Hierarchy dynamicAttributeConstraints="NONE"
-            userExtensibile="true" label="Role" rootConcept="http://goblin/demo-core.owl#Role"/>
+            extensibility="USER" label="Role" rootConcept="http://goblin/demo-core.owl#Role"/>
     </ModelSection>
     <ModelSection label="Venue">
         <Hierarchy dynamicAttributeConstraints="VALID_VALUES_ONLY"
-            userExtensibile="true" label="Venue by type" rootConcept="http://goblin/demo-core.owl#VenueByType">
+            extensibility="USER" label="Venue by type" rootConcept="http://goblin/demo-core.owl#VenueByType">
             <HierarchicalAttribute label="venue location"
                 linksOption="SINGLE_SUPER_CLASSES" rootTargetConcept="http://goblin/demo-core.owl#VenueByLocation"/>
         </Hierarchy>
         <Hierarchy dynamicAttributeConstraints="NONE"
-            userExtensibile="false" label="Venue by location" rootConcept="http://goblin/demo-core.owl#VenueByLocation"/>
+            extensibility="NONE" label="Venue by location" rootConcept="http://goblin/demo-core.owl#VenueByLocation"/>
     </ModelSection>
 </GoblinConfiguration>
