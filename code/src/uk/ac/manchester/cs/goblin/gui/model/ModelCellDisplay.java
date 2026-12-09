@@ -39,12 +39,14 @@ import uk.ac.manchester.cs.goblin.gui.util.*;
  */
 enum ModelCellDisplay {
 
-	CONCEPTS_DYNAMIC(
-		largeCircle(ConceptColor.DYNAMIC)),
-	CONCEPTS_CORE(
+	CONCEPTS_CORE_CONCEPT(
 		largeCircle(ConceptColor.CORE)),
-	CONCEPTS_MOVE_SUBJECT(
-		largeCircle(ConceptColor.MOVE_SUBJECT)),
+	CONCEPTS_AUTO_CONCEPT(
+		largeCircle(ConceptColor.AUTO)),
+	CONCEPTS_USER_CONCEPT_DEFAULT(
+		largeCircle(ConceptColor.USER_DEFAULT)),
+	CONCEPTS_USER_CONCEPT_MOVING(
+		largeCircle(ConceptColor.USER_MOVING)),
 	CONCEPTS_CONSTRAINT_GROUP(
 		mediumRightwardTriangle(ConstraintColor.ATTRIBUTE),
 		mediumCircleMediumXShifted(ConstraintColor.VALID_TARGET)),
@@ -63,9 +65,12 @@ enum ModelCellDisplay {
 
 	static private class ConceptColor {
 
-		static final Color DYNAMIC = Color.CYAN.darker();
-		static final Color CORE = DYNAMIC.darker();
-		static final Color MOVE_SUBJECT = Color.GRAY.brighter();
+		static private final Color DEFAULT = Color.CYAN.darker();
+
+		static final Color CORE = DEFAULT.darker();
+		static final Color AUTO = DEFAULT.darker();
+		static final Color USER_DEFAULT = DEFAULT;
+		static final Color USER_MOVING = Color.GRAY.brighter();
 	}
 
 	static private class ConstraintColor {

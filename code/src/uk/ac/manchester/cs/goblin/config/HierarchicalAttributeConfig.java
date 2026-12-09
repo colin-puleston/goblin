@@ -48,6 +48,11 @@ public class HierarchicalAttributeConfig extends CoreAttributeConfig {
 		this.linksOption = new DataField<HierarchicalLinksOption>(linksOption);
 	}
 
+	AutoGenSpec getAutoGenSpec() {
+
+		return AutoGenSpec.NO_AUTOGEN;
+	}
+
 	ConstraintsOption getConstraintsOption() {
 
 		return linksOption.get().toConstraintsOption();

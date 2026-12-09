@@ -79,7 +79,7 @@ class DynamicAttributeLinkedValuesSelector extends GDialog {
 
 		GCellDisplay createCellDisplay() {
 
-			return ModelCellDisplay.CONCEPTS_DYNAMIC.forConcept(label);
+			return ModelCellDisplay.CONCEPTS_USER_CONCEPT_DEFAULT.forConcept(label);
 		}
 
 		Hierarchy getValuesHierarchy() {

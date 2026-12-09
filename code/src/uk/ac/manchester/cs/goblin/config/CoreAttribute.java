@@ -32,4 +32,9 @@ public class CoreAttribute extends Attribute {
 
 		this.config = config;
 	}
+
+	protected AutoGenSpec getAutoGenSpec() {
+
+		return config.getAutoGenSpec();
+	}
 }

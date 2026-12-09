@@ -56,6 +56,8 @@ public abstract class Attribute {
 		rootConstraint = createRootConstraint();
 	}
 
+	protected abstract AutoGenSpec getAutoGenSpec();
+
 	void initialiseAsCoreAttribute() {
 
 		rootTargetConcept.getHierarchy().addInwardCoreAttribute(this);

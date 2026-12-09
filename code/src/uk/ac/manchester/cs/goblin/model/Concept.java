@@ -240,7 +240,7 @@ public abstract class Concept {
 		Concept child = createChild(id);
 
 		child.parent = toTracker();
-		child.add();
+		child.perfomAddAction();
 
 		return child;
 	}
@@ -325,6 +325,8 @@ public abstract class Concept {
 	}
 
 	public abstract boolean coreConcept();
+
+	public abstract boolean autoGenConcept();
 
 	public abstract boolean canResetId();
 
@@ -490,6 +492,13 @@ public abstract class Concept {
 		this.conceptId = new ConceptId(conceptId);
 	}
 
+	Concept(Concept parent, EntityId conceptId) {
+
+		this(parent.getHierarchy(), conceptId);
+
+		this.parent = parent.toTracker();
+	}
+
 	Concept(Concept replaced, Concept newParent) {
 
 		hierarchy = replaced.hierarchy;
@@ -501,19 +510,16 @@ public abstract class Concept {
 		parent = newParent.toTracker();
 	}
 
-	EditAction checkCreateMoveAction(Concept newParent) {
+	void setAsAutoGenConcept() {
 
-		ConflictResolution conflictRes = checkMoveConflicts(newParent);
+		createInvalidOperationException();
+	}
 
-		if (conflictRes.resolvable()) {
+	EditAction createAddAction() {
 
-			Concept replacement = createMovedReplacement(newParent);
-			EditAction action = new ReplaceConceptAction(replacement);
+		EditAction action = new AddAction(new AddRemoveTarget());
 
-			return conflictRes.incorporateResolvingEdits(action);
-		}
-
-		return null;
+		return getAutoGenerator().resolveAddAction(this, action);
 	}
 
 	EditAction createRemoveAction() {
@@ -525,7 +531,29 @@ public abstract class Concept {
 			action = incorporateInwardTargetRemovalEdits(action);
 		}
 
-		return action;
+		return getAutoGenerator().resolveRemoveAction(this, action);
+	}
+
+	EditAction createMoveAction(Concept newParent) {
+
+		Concept replacement = createMovedReplacement(newParent);
+		EditAction action = new ReplaceConceptAction(replacement);
+
+		return getAutoGenerator().resolveMoveAction(this, newParent, action);
+	}
+
+	EditAction checkCreateMoveAction(Concept newParent) {
+
+		ConflictResolution conflictRes = checkMoveConflicts(newParent);
+
+		if (conflictRes.resolvable()) {
+
+			EditAction action = createMoveAction(newParent);
+
+			return conflictRes.incorporateResolvingEdits(action);
+		}
+
+		return null;
 	}
 
 	void addDynamicAttribute(DynamicAttribute attribute) {
@@ -632,9 +660,9 @@ public abstract class Concept {
 		return new RuntimeException("Cannot perform operation on this concept!");
 	}
 
-	private void add() {
+	private void perfomAddAction() {
 
-		performAction(new AddAction(new AddRemoveTarget()));
+		performAction(createAddAction());
 	}
 
 	private void doAdd() {
@@ -658,12 +686,14 @@ public abstract class Concept {
 
 		if (id.dynamicId()) {
 
-			if (hierarchy.userExtensibile()) {
+/*			if (hierarchy.userExtensibile()) {
 
 				return new NonRootDynamicConcept(hierarchy, id);
 			}
 
-			throw createInvalidOperationException();
+			throw createInvalidOperationException();*/
+
+			return new NonRootDynamicConcept(hierarchy, id);
 		}
 
 		return new NonRootCoreConcept(hierarchy, id);
@@ -883,5 +913,10 @@ public abstract class Concept {
 	private ConceptTracking getConceptTracking() {
 
 		return getModel().getConceptTracking();
+	}
+
+	private HierarchyAutoGenerator getAutoGenerator() {
+
+		return hierarchy.getAutoGenerator();
 	}
 }

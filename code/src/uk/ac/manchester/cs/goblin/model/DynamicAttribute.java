@@ -108,6 +108,11 @@ public class DynamicAttribute extends Attribute {
 		this.attributeId = new AttributeId(attributeId);
 	}
 
+	protected AutoGenSpec getAutoGenSpec() {
+
+		throw new Error("Method should never be invoked!");
+	}
+
 	boolean add() {
 
 		performAction(new AddAction(new AddRemoveTarget()));

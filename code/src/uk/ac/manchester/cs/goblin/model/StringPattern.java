@@ -30,4 +30,34 @@ public class StringPattern {
 		this.prefix = prefix;
 		this.suffix = suffix;
 	}
+
+	String trimFrom(String string) {
+
+		if (string.startsWith(prefix)) {
+
+			string = string.substring(prefix.length(), string.length());
+		}
+
+		if (string.endsWith(suffix)) {
+
+			string = string.substring(0, string.length() - suffix.length());
+		}
+
+		return string;
+	}
+
+	String affixTo(String string) {
+
+		if (!string.startsWith(prefix)) {
+
+			string = prefix + string;
+		}
+
+		if (!string.endsWith(suffix)) {
+
+			string = string + suffix;
+		}
+
+		return string;
+	}
 }

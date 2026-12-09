@@ -61,6 +61,8 @@ public abstract class CoreAttributeConfig extends LabelledConfigObject<CoreAttri
 		return new ConfigEditLocation(this);
 	}
 
+	abstract AutoGenSpec getAutoGenSpec();
+
 	abstract ConstraintsOption getConstraintsOption();
 
 	abstract void accept(CoreAttributeConfigVisitor visitor);

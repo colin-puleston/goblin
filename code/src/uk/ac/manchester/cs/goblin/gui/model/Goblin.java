@@ -57,6 +57,8 @@ public class Goblin extends GoblinApp<ModelEditLocation> {
 
 	private ModelPanel modelPanel;
 
+	private boolean initialAutoGensPerformed = false;
+
 	protected JComponent getMainAppComponent() {
 
 		return modelPanel;
@@ -82,6 +84,11 @@ public class Goblin extends GoblinApp<ModelEditLocation> {
 		modelPanel.makeEditVisible(editLocation);
 	}
 
+	protected boolean autoEditedOnStartup() {
+
+		return initialAutoGensPerformed;
+	}
+
 	private Goblin(String[] args) {
 
 		super(APP_TITLE, EDIT_SUBJECT, FRAME_WIDTH, FRAME_HEIGHT);
@@ -91,6 +98,8 @@ public class Goblin extends GoblinApp<ModelEditLocation> {
 		modelPanel = new ModelPanel(model);
 
 		model.setConfirmations(new UserConfirmations());
+
+		initialAutoGensPerformed = model.initialiseAutoGeneration();
 
 		start(serialiser.getProjectName());
 	}

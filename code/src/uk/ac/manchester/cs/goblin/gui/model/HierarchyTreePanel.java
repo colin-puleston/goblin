@@ -443,7 +443,7 @@ class HierarchyTreePanel extends JPanel {
 
 		return hierarchy.userExtensibile()
 					? createEditButtonsPanel()
-					: createNoEditMessageLabel();
+					: createNoEditMessageLabel(hierarchy);
 	}
 
 	private JComponent createEditButtonsPanel() {
@@ -457,13 +457,18 @@ class HierarchyTreePanel extends JPanel {
 					new StopCutButton());
 	}
 
-	private JLabel createNoEditMessageLabel() {
+	private JLabel createNoEditMessageLabel(Hierarchy hierarchy) {
 
-		JLabel label = new JLabel(NO_EDIT_MESSAGE_LABEL);
+		JLabel label = new JLabel(getNoEditMessage(hierarchy));
 
 		GFonts.setMedium(label);
 
 		return label;
+	}
+
+	private String getNoEditMessage(Hierarchy hierarchy) {
+
+		return NO_EDIT_MESSAGE_LABEL;
 	}
 
 	private void checkAddConcept(Concept parent) {

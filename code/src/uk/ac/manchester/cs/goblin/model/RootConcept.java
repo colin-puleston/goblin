@@ -27,6 +27,11 @@ abstract class RootConcept extends Concept {
 		return false;
 	}
 
+	public boolean autoGenConcept() {
+
+		return false;
+	}
+
 	public boolean canMove() {
 
 		return false;

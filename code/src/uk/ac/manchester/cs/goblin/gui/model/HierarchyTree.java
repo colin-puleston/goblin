@@ -285,15 +285,20 @@ class HierarchyTree extends DynamicConceptTree {
 
 		if (concept.coreConcept()) {
 
-			return ModelCellDisplay.CONCEPTS_CORE;
+			return ModelCellDisplay.CONCEPTS_CORE_CONCEPT;
+		}
+
+		if (concept.autoGenConcept()) {
+
+			return ModelCellDisplay.CONCEPTS_AUTO_CONCEPT;
 		}
 
 		if (conceptMover.movingConcept(concept)) {
 
-			return ModelCellDisplay.CONCEPTS_MOVE_SUBJECT;
+			return ModelCellDisplay.CONCEPTS_USER_CONCEPT_MOVING;
 		}
 
-		return ModelCellDisplay.CONCEPTS_DYNAMIC;
+		return ModelCellDisplay.CONCEPTS_USER_CONCEPT_DEFAULT;
 	}
 
 	private void redisplayAllConstraints() {

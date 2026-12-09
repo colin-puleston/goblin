@@ -26,6 +26,18 @@ public class Model extends CoreHierarchyContainer {
 		conflictResolver.setConfirmations(confirmations);
 	}
 
+	public boolean initialiseAutoGeneration() {
+
+		boolean anyAutoUpdates = new InitialAutoGenerator(this).anyAutoUpdates();
+
+		for (Hierarchy hierarchy : getCoreHierarchies()) {
+
+			((CoreHierarchy)hierarchy).initialiseAutoGeneration();
+		}
+
+		return anyAutoUpdates;
+	}
+
 	public Hierarchy createDynamicValueHierarchy(EntityId rootConceptId) {
 
 		return new DynamicValueHierarchy(this, rootConceptId);

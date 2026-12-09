@@ -31,6 +31,20 @@ public class IdPatterns {
 		return labelPattern;
 	}
 
+	EntityId trimFrom(EntityId id) {
+
+		return new DynamicId(
+					namePattern.trimFrom(id.getName()),
+					labelPattern.trimFrom(id.getLabel()));
+	}
+
+	EntityId affixTo(EntityId id) {
+
+		return new DynamicId(
+					namePattern.affixTo(id.getName()),
+					labelPattern.affixTo(id.getLabel()));
+	}
+
 	private IdPatterns() {
 
 		this(StringPattern.CORE_ONLY_PATTERN, StringPattern.CORE_ONLY_PATTERN);

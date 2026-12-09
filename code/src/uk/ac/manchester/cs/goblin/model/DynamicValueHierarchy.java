@@ -82,6 +82,11 @@ class DynamicValueHierarchy extends Hierarchy {
 		throw createNotDynamicValuesOpException();
 	}
 
+	HierarchyAutoGenerator getAutoGenerator() {
+
+		return HierarchyAutoGenerator.INERT_GENERATOR;
+	}
+
 	private RuntimeException createNotDynamicValuesOpException() {
 
 		return new RuntimeException("Illegal operation on dynamic-value hierarchy: " + getLabel());

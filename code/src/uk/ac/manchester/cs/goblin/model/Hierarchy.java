@@ -134,4 +134,6 @@ public abstract class Hierarchy {
 	abstract void onAddedDynamicAttribute(DynamicAttribute attribute);
 
 	abstract void onRemovedDynamicAttribute(DynamicAttribute attribute);
+
+	abstract HierarchyAutoGenerator getAutoGenerator();
 }

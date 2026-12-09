@@ -115,7 +115,7 @@ public abstract class Constraint {
 
 		if (conflictRes.resolvable()) {
 
-			EditAction action = new AddAction(new AddRemoveTarget());
+			EditAction action = createAddAction();
 
 			action = conflictRes.incorporateResolvingEdits(action);
 			action = checkIncorporateConstraintRemoval(action);
@@ -131,6 +131,11 @@ public abstract class Constraint {
 	boolean onAttribute(Attribute testAttr) {
 
 		return testAttr.equals(attribute);
+	}
+
+	AddAction createAddAction() {
+
+		return new AddAction(new AddRemoveTarget());
 	}
 
 	RemoveAction createRemoveAction() {

@@ -244,6 +244,11 @@ public abstract class GoblinApp<L extends EditLocation> extends GFrame {
 
 	protected abstract void makeEditVisible(L editLocation);
 
+	protected boolean autoEditedOnStartup() {
+
+		return false;
+	}
+
 	private File getProjectDirPath(String[] args) {
 
 		return args.length == 0 ? inputProjectDirPath() : new File(args[0]);
@@ -265,7 +270,7 @@ public abstract class GoblinApp<L extends EditLocation> extends GFrame {
 
 	private boolean performSaveAction() {
 
-		if (unsavedEdits() && confirmWriteToFile()) {
+		if (confirmWriteToFile()) {
 
 			save();
 
@@ -316,7 +321,7 @@ public abstract class GoblinApp<L extends EditLocation> extends GFrame {
 
 	private boolean unsavedEdits() {
 
-		return editCount != undoCount;
+		return autoEditedOnStartup() || editCount != undoCount;
 	}
 
 	private JComponent createMainPanel() {

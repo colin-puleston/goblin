@@ -104,8 +104,18 @@ class ModelConfigRenderer extends ConfigFileVocab {
 
 			XNode patternNode = parentNode.addChild(tag);
 
-			patternNode.setValue(STRING_PREFIX_ATTR, pattern.getPrefix());
-			patternNode.setValue(STRING_SUFFIX_ATTR, pattern.getSuffix());
+			String prefix = pattern.getPrefix();
+			String suffix = pattern.getSuffix();
+
+			if (prefix.length() != 0) {
+
+				patternNode.setValue(STRING_PREFIX_ATTR, prefix);
+			}
+
+			if (suffix.length() != 0) {
+
+				patternNode.setValue(STRING_SUFFIX_ATTR, suffix);
+			}
 		}
 	}
 

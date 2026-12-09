@@ -160,10 +160,13 @@ class ModelConfigLoader extends ConfigFileVocab {
 
 			if (patternNode != null) {
 
-				String name = patternNode.getString(STRING_PREFIX_ATTR);
-				String label = patternNode.getString(STRING_SUFFIX_ATTR);
+				String prefix = patternNode.getString(STRING_PREFIX_ATTR, "");
+				String suffix = patternNode.getString(STRING_SUFFIX_ATTR, "");
 
-				return new StringPattern(name, label);
+				if (prefix.length() != 0 || suffix.length() != 0) {
+
+					return new StringPattern(prefix, suffix);
+				}
 			}
 
 			return StringPattern.CORE_ONLY_PATTERN;

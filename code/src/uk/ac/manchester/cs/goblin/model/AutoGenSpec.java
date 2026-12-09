@@ -39,8 +39,18 @@ public class AutoGenSpec {
 		return targetConceptIdPatterns;
 	}
 
+	EntityId deriveTargetConceptId(EntityId sourceId) {
+
+		return targetConceptIdPatterns.affixTo(deriveCoreConceptId(sourceId));
+	}
+
 	private AutoGenSpec() {
 
 		this(IdPatterns.CORE_ONLY_PATTERNS, IdPatterns.CORE_ONLY_PATTERNS);
+	}
+
+	private EntityId deriveCoreConceptId(EntityId sourceId) {
+
+		return sourceConceptIdPatterns.trimFrom(sourceId);
 	}
 }

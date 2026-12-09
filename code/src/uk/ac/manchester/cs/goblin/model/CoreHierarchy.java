@@ -12,6 +12,7 @@ public class CoreHierarchy extends Hierarchy {
 	private ConstraintsOption dynamicAttributeConstraintsOption = ConstraintsOption.NONE;
 
 	private List<Attribute> coreAttributes = new ArrayList<Attribute>();
+	private HierarchyAutoGenerator autoGenerator = HierarchyAutoGenerator.INERT_GENERATOR;
 
 	private List<HierarchyListener> listeners = new ArrayList<HierarchyListener>();
 
@@ -109,6 +110,11 @@ public class CoreHierarchy extends Hierarchy {
 		return new RootCoreConcept(this, rootConceptId);
 	}
 
+	void initialiseAutoGeneration() {
+
+		autoGenerator = HierarchyAutoGenerator.getFor(this);
+	}
+
 	ConstraintsOption getDynamicAttributeConstraintsOption() {
 
 		return dynamicAttributeConstraintsOption;
@@ -128,6 +134,11 @@ public class CoreHierarchy extends Hierarchy {
 
 			listener.onRemovedDynamicAttribute(attribute);
 		}
+	}
+
+	HierarchyAutoGenerator getAutoGenerator() {
+
+		return autoGenerator;
 	}
 
 	private List<HierarchyListener> copyListeners() {
