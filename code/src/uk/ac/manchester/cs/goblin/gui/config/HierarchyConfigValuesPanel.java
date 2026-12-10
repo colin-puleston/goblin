@@ -83,7 +83,7 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 
 		void initialise(CoreHierarchyConfig hierarchy) {
 
-			initialise(hierarchy.extensibility());
+			initialise(hierarchy.getExtensibility());
 		}
 
 		Extensibility[] getOptions() {

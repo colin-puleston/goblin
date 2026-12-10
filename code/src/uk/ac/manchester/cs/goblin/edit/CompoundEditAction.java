@@ -29,6 +29,11 @@ public class CompoundEditAction extends EditAction {
 		this.subActions.addAll(subActions);
 	}
 
+	public int subActionCount() {
+
+		return subActions.size();
+	}
+
 	void perform(boolean forward) {
 
 		Iterator<EditAction> i = directionIterator(forward);

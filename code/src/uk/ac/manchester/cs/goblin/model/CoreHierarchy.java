@@ -47,7 +47,7 @@ public class CoreHierarchy extends Hierarchy {
 		listeners.remove(listener);
 	}
 
-	public Extensibility extensibility() {
+	public Extensibility getExtensibility() {
 
 		return extensibility;
 	}

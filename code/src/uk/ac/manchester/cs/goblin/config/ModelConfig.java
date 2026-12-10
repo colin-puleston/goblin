@@ -148,6 +148,24 @@ public class ModelConfig extends ConfigObject<ModelConfig> {
 		return new ConfigEditLocation();
 	}
 
+	boolean autoGenTargetHierarchy(CoreHierarchyConfig testHierarchy) {
+
+		EntityId rootId = testHierarchy.getRootConceptId();
+
+		for (CoreHierarchyConfig hierarchy : getHierarchies()) {
+
+			for (CoreAttributeConfig attr : hierarchy.getCoreAttributes()) {
+
+				if (attr.autoGenEnabled() && attr.getRootTargetConceptId().equals(rootId)) {
+
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
 	private void replaceSingleSection(String newSectionLabel) {
 
 		sections.replace(new ModelSectionConfig(this, newSectionLabel, getHierarchies()));

@@ -13,14 +13,15 @@ public abstract class PropertyAttributeConfig extends CoreAttributeConfig {
 
 	public void resetAutoGenSpec(AutoGenSpec spec) {
 
-		ConstraintsOption constsOpt = constraintsOption.get();
+		CompoundEditAction compoundAction = null;
 
-		if (spec.autoGenEnabled() && !constsOpt.autoGenOption()) {
+		if (spec.autoGenEnabled()) {
 
-			CompoundEditAction compoundAction = new CompoundEditAction();
-			ConstraintsOption newConstsOpt = constraintsOption.get().toAutoGenOption();
+			compoundAction = checkAutoGenEnableSubActions();
+		}
 
-			constraintsOption.includeSetAction(compoundAction, newConstsOpt);
+		if (compoundAction != null && compoundAction.subActionCount() != 0) {
+
 			autoGenSpec.includeSetAction(compoundAction, spec);
 
 			getEditActions().perform(compoundAction);
@@ -61,6 +62,26 @@ public abstract class PropertyAttributeConfig extends CoreAttributeConfig {
 		this.constraintsOption = new DataField<ConstraintsOption>(constraintsOption);
 
 		checkValidConstraintsOption();
+	}
+
+	private CompoundEditAction checkAutoGenEnableSubActions() {
+
+		CompoundEditAction compound = new CompoundEditAction();
+
+		CoreHierarchyConfig targetHierarchy = getTargetHierarchy();
+		ConstraintsOption constraintsOpt = constraintsOption.get();
+
+		if (targetHierarchy.getExtensibility().none()) {
+
+			targetHierarchy.includeExtensibilitySetAction(compound, Extensibility.AUTO_ONLY);
+		}
+
+		if (!constraintsOpt.autoGenOption()) {
+
+			constraintsOption.includeSetAction(compound, constraintsOpt.toAutoGenOption());
+		}
+
+		return compound;
 	}
 
 	private void checkValidConstraintsOption() {

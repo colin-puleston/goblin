@@ -118,7 +118,7 @@ class DynamicModelRenderer {
 
 		for (Hierarchy hierarchy : model.getCoreHierarchies()) {
 
-			if (hierarchy.extensibility() != Extensibility.NONE) {
+			if (hierarchy.getExtensibility().user()) {
 
 				renderHierarchy(hierarchy);
 			}

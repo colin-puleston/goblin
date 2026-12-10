@@ -94,8 +94,7 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 			targetHierarchy.initialise(attribute);
 		}
 
-		void checkDoctorTargetHierarchyOptions(List<CoreHierarchyConfig> options) {
-		}
+		abstract void checkDoctorTargetHierarchyOptions(List<CoreHierarchyConfig> options);
 
 		CoreAttributeConfig createAttribute() {
 
@@ -225,6 +224,17 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 
 			attribute.resetAutoGenSpec(autoGenSpec.get());
 			attribute.resetConstraintsOption(constraintsOption.get());
+		}
+
+		void checkDoctorTargetHierarchyOptions(List<CoreHierarchyConfig> options) {
+
+			for (CoreHierarchyConfig option : new ArrayList<CoreHierarchyConfig>(options)) {
+
+				if (option.getExtensibility().none()) {
+
+					options.remove(option);
+				}
+			}
 		}
 	}
 

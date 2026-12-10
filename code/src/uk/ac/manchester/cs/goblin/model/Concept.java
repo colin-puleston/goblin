@@ -686,7 +686,7 @@ public abstract class Concept {
 
 		if (id.dynamicId()) {
 
-			if (hierarchy.extensibility() == Extensibility.NONE) {
+			if (hierarchy.getExtensibility().none()) {
 
 				throw createInvalidOperationException();
 			}

@@ -51,6 +51,16 @@ public abstract class CoreAttributeConfig extends LabelledConfigObject<CoreAttri
 		this.rootTargetConceptId = new DataField<EntityId>(rootTargetConceptId);
 	}
 
+	ModelConfig getModelConfig() {
+
+		return sourceHierarchy.getModelConfig();
+	}
+
+	CoreHierarchyConfig getTargetHierarchy() {
+
+		return getModelConfig().getHierarchy(rootTargetConceptId.get());
+	}
+
 	ConfigEditActions getEditActions() {
 
 		return sourceHierarchy.getEditActions();
@@ -59,6 +69,11 @@ public abstract class CoreAttributeConfig extends LabelledConfigObject<CoreAttri
 	ConfigEditLocation createEditLocation() {
 
 		return new ConfigEditLocation(this);
+	}
+
+	boolean autoGenEnabled() {
+
+		return getAutoGenSpec().autoGenEnabled();
 	}
 
 	abstract AutoGenSpec getAutoGenSpec();

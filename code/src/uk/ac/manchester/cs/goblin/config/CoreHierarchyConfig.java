@@ -25,6 +25,8 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 
 	public void resetExtensibility(Extensibility value) {
 
+		checkValidExtensibility(value);
+
 		extensibility.set(value);
 	}
 
@@ -98,7 +100,7 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 		return rootConceptId.get();
 	}
 
-	public Extensibility extensibility() {
+	public Extensibility getExtensibility() {
 
 		return extensibility.get();
 	}
@@ -136,6 +138,8 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 		this.extensibility = new DataField<Extensibility>(extensibility);
 		this.dynamicAttributeConstraintsOption
 				= new DataField<ConstraintsOption>(dynamicAttributeConstraintsOption);
+
+		checkValidExtensibility(extensibility);
 	}
 
 	CoreHierarchy createHierarchy(Model model) {
@@ -163,6 +167,16 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 		section.includeSetAction(compoundAction, newSection);
 	}
 
+	void includeExtensibilitySetAction(CompoundEditAction compoundAction, Extensibility value) {
+
+		extensibility.includeSetAction(compoundAction, value);
+	}
+
+	ModelConfig getModelConfig() {
+
+		return section.get().getModelConfig();
+	}
+
 	ConfigEditActions getEditActions() {
 
 		return section.get().getEditActions();
@@ -178,5 +192,21 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 		coreAttributes.add(attribute);
 
 		return attribute;
+	}
+
+	private void checkValidExtensibility(Extensibility value) {
+
+		if (value.none() && autoGenTargetHierarchy()) {
+
+			throw new RuntimeException(
+						" Cannot set extensibility option: " + value
+						+ " for auto-generation target-hierarchy "
+						+ "\"" + getLabel() + "\"");
+		}
+	}
+
+	private boolean autoGenTargetHierarchy() {
+
+		return getModelConfig().autoGenTargetHierarchy(this);
 	}
 }

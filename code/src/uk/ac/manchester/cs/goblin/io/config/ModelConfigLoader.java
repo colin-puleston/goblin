@@ -500,7 +500,7 @@ class ModelConfigLoader extends ConfigFileVocab {
 		return node.getEnum(
 					EXTENSIBILITY_ATTR,
 					Extensibility.class,
-					Extensibility.USER);
+					Extensibility.USER_AND_AUTO);
 	}
 
 	private ConstraintsOption getDynamicAttributeConstraintsOption(XNode node) {

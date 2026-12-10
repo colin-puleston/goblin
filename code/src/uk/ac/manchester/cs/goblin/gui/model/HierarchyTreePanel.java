@@ -445,12 +445,12 @@ class HierarchyTreePanel extends JPanel {
 
 		String noEditMsg = null;
 
-		switch (hierarchy.extensibility()) {
+		switch (hierarchy.getExtensibility()) {
 
-			case USER:
+			case USER_AND_AUTO:
 				return createEditButtonsPanel();
 
-			case AUTO:
+			case AUTO_ONLY:
 				noEditMsg = AUTO_EXTENSIBILTY_MESSAGE;
 				break;
 
