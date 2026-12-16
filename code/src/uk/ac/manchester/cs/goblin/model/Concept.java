@@ -326,7 +326,12 @@ public abstract class Concept {
 
 	public abstract boolean coreConcept();
 
-	public abstract boolean autoGenConcept();
+	public boolean autoGenSource() {
+
+		return hierarchy.autoGenSource();
+	}
+
+	public abstract boolean autoGenTarget();
 
 	public abstract boolean canResetId();
 
@@ -517,12 +522,22 @@ public abstract class Concept {
 
 	EditAction createAddAction() {
 
+		return createAddAction(initialiseActionExtender());
+	}
+
+	EditAction createAddAction(HierarchyActionExtender actionExtender) {
+
 		EditAction action = new AddAction(new AddRemoveTarget());
 
-		return getAutoGenerator().resolveAddAction(this, action);
+		return actionExtender.resolveAddAction(this, action);
 	}
 
 	EditAction createRemoveAction() {
+
+		return createRemoveAction(initialiseActionExtender());
+	}
+
+	EditAction createRemoveAction(HierarchyActionExtender actionExtender) {
 
 		EditAction action = new RemoveAction(new AddRemoveTarget());
 
@@ -531,15 +546,20 @@ public abstract class Concept {
 			action = incorporateInwardTargetRemovalEdits(action);
 		}
 
-		return getAutoGenerator().resolveRemoveAction(this, action);
+		return actionExtender.resolveRemoveAction(this, action);
 	}
 
 	EditAction createMoveAction(Concept newParent) {
 
+		return createMoveAction(newParent, initialiseActionExtender());
+	}
+
+	EditAction createMoveAction(Concept newParent, HierarchyActionExtender actionExtender) {
+
 		Concept replacement = createMovedReplacement(newParent);
 		EditAction action = new ReplaceConceptAction(replacement);
 
-		return getAutoGenerator().resolveMoveAction(this, newParent, action);
+		return actionExtender.resolveMoveAction(this, newParent, action);
 	}
 
 	EditAction checkCreateMoveAction(Concept newParent) {
@@ -913,8 +933,8 @@ public abstract class Concept {
 		return getModel().getConceptTracking();
 	}
 
-	private HierarchyAutoGenerator getAutoGenerator() {
+	private HierarchyActionExtender initialiseActionExtender() {
 
-		return hierarchy.getAutoGenerator();
+		return hierarchy.initialiseActionExtender();
 	}
 }

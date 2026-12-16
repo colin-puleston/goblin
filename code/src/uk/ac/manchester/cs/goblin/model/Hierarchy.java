@@ -135,5 +135,9 @@ public abstract class Hierarchy {
 
 	abstract void onRemovedDynamicAttribute(DynamicAttribute attribute);
 
-	abstract HierarchyAutoGenerator getAutoGenerator();
+	abstract boolean autoGenSource();
+
+	abstract List<Attribute> getAutoGenAttributes();
+
+	abstract HierarchyActionExtender initialiseActionExtender();
 }

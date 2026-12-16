@@ -27,7 +27,7 @@ abstract class RootConcept extends Concept {
 		return false;
 	}
 
-	public boolean autoGenConcept() {
+	public boolean autoGenTarget() {
 
 		return false;
 	}

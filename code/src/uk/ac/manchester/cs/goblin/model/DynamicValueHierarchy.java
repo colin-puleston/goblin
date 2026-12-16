@@ -34,7 +34,7 @@ class DynamicValueHierarchy extends Hierarchy {
 
 	public Extensibility getExtensibility() {
 
-		return Extensibility.USER_AND_AUTO;
+		return Extensibility.ANY;
 	}
 
 	public List<Attribute> getAllAttributes() {
@@ -82,9 +82,19 @@ class DynamicValueHierarchy extends Hierarchy {
 		throw createNotDynamicValuesOpException();
 	}
 
-	HierarchyAutoGenerator getAutoGenerator() {
+	boolean autoGenSource() {
 
-		return HierarchyAutoGenerator.INERT_GENERATOR;
+		throw createNotDynamicValuesOpException();
+	}
+
+	List<Attribute> getAutoGenAttributes() {
+
+		throw createNotDynamicValuesOpException();
+	}
+
+	HierarchyActionExtender initialiseActionExtender() {
+
+		return HierarchyActionExtender.NON_EXTENDER;
 	}
 
 	private RuntimeException createNotDynamicValuesOpException() {

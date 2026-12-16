@@ -16,7 +16,7 @@ public abstract class Attribute {
 
 	public String toString() {
 
-		return getLabel() + "(" + rootSourceConcept + " --> " + rootTargetConcept + ")";
+		return getLabel() + " (" + rootSourceConcept + " ==> " + rootTargetConcept + ")";
 	}
 
 	public boolean dynamicAttribute() {
@@ -73,6 +73,11 @@ public abstract class Attribute {
 	Model getModel() {
 
 		return rootSourceConcept.getModel();
+	}
+
+	Constraint createValidValues(Concept sourceValue, Concept targetValue) {
+
+		return createValidValues(sourceValue, Collections.singletonList(targetValue));
 	}
 
 	Constraint createValidValues(Concept sourceValue, Collection<Concept> targetValues) {

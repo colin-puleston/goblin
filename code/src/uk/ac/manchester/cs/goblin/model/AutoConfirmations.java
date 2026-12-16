@@ -7,6 +7,9 @@ import java.util.*;
  */
 class AutoConfirmations implements Confirmations {
 
+	public void acknowledgeInitialAutoGenUpdates(List<Attribute> updateSources) {
+	}
+
 	public boolean confirmConceptMoveOrphanedConstraintRemovals(
 						Concept concept,
 						List<Constraint> removals) {

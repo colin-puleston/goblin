@@ -7,51 +7,48 @@ import java.util.*;
  */
 class InitialAutoGenerator {
 
-	private boolean anyUpdates = false;
-	private boolean passUpdates = false;
+	private List<Attribute> updateSources = new ArrayList<Attribute>();
 
 	private class AttributeHandler {
 
 		private Attribute attribute;
+		private boolean updates = false;
+
+		private Set<Constraint> autoGenConstraints = new HashSet<Constraint>();
+		private Set<Concept> autoGenTargets = new HashSet<Concept>();
 
 		private abstract class ConstraintHandler {
 
 			final Concept source;
 			final Concept target;
 
-			private boolean preExists = false;
-
 			ConstraintHandler(Concept source, Concept target) {
 
 				this.source = source;
 				this.target = target;
 
-				checkExistingConstraints();
+				Constraint constraint = lookForExistingConstraint();
 
-				if (!preExists) {
+				if (constraint == null) {
 
-					addTypeConstraint();
+					constraint = createTypeConstraint();
 
-					passUpdates |= true;
+					constraint.add();
+
+					updates |= true;
 				}
+
+				autoGenConstraints.add(constraint);
+				autoGenTargets.add(target);
 			}
 
-			abstract void checkExistingConstraints();
+			abstract Constraint lookForExistingConstraint();
 
-			abstract void addTypeConstraint();
+			abstract Constraint createTypeConstraint();
 
-			void checkExistingConstraint(Constraint constraint) {
+			boolean requiredConstraint(Constraint constraint) {
 
-				if (constraint.getTargetValue().equals(target)) {
-
-					preExists |= true;
-				}
-				else {
-
-					constraint.remove();
-
-					passUpdates |= true;
-				}
+				return constraint.getTargetValue().equals(target);
 			}
 		}
 
@@ -62,19 +59,16 @@ class InitialAutoGenerator {
 				super(source, target);
 			}
 
-			void checkExistingConstraints() {
+			Constraint lookForExistingConstraint() {
 
 				Constraint constraint = source.lookForValidValuesConstraint(attribute);
 
-				if (constraint != null) {
-
-					checkExistingConstraint(constraint);
-				}
+				return constraint != null && requiredConstraint(constraint)?  constraint : null;
 			}
 
-			void addTypeConstraint() {
+			Constraint createTypeConstraint() {
 
-				source.addValidValuesConstraint(attribute, target);
+				return attribute.createValidValues(source, target);
 			}
 		}
 
@@ -85,34 +79,50 @@ class InitialAutoGenerator {
 				super(source, target);
 			}
 
-			void checkExistingConstraints() {
+			Constraint lookForExistingConstraint() {
 
 				for (Constraint constraint : source.getImpliedValueConstraints(attribute)) {
 
-					checkExistingConstraint(constraint);
+					if (requiredConstraint(constraint)) {
+
+						return constraint;
+					}
 				}
+
+				return null;
 			}
 
-			void addTypeConstraint() {
+			Constraint createTypeConstraint() {
 
-				source.addImpliedValueConstraint(attribute, target);
+				return attribute.createImpliedValue(source, target);
 			}
 		}
 
 		AttributeHandler(Attribute attribute) {
 
 			this.attribute = attribute;
+		}
+
+		boolean checkGenerate() {
 
 			Concept rootSource = attribute.getRootSourceConcept();
 			Concept rootTarget = attribute.getRootTargetConcept();
 
 			generateFromChildren(rootSource, rootTarget);
+
+			removeNonAutoGenConstraints(rootSource);
+
+			if (!rootTarget.getHierarchy().getExtensibility().user()) {
+
+				removeNonAutoGenTargets(rootTarget);
+			}
+
+			return updates;
 		}
 
 		private void generateFrom(Concept source, Concept target) {
 
 			checkAddConstraints(source, target);
-
 			generateFromChildren(source, target);
 		}
 
@@ -121,6 +131,38 @@ class InitialAutoGenerator {
 			for (Concept sourceChild : source.getChildren()) {
 
 				generateFrom(sourceChild, resolveTargetChild(sourceChild, target));
+			}
+		}
+
+		private void removeNonAutoGenConstraints(Concept parent) {
+
+			for (Concept source : parent.getChildren()) {
+
+				for (Constraint constraint : source.getConstraints(attribute)) {
+
+					if (!autoGenConstraints.contains(constraint)) {
+
+						constraint.remove();
+					}
+				}
+
+				removeNonAutoGenConstraints(source);
+			}
+		}
+
+		private void removeNonAutoGenTargets(Concept parent) {
+
+			for (Concept target : parent.getChildren()) {
+
+				if (target.getConceptId().dynamicId()
+					&& !autoGenTargets.contains(target)) {
+
+					target.remove();
+				}
+				else {
+
+					removeNonAutoGenTargets(target);
+				}
 			}
 		}
 
@@ -148,7 +190,7 @@ class InitialAutoGenerator {
 
 				child = target.addChild(id);
 
-				passUpdates |= true;
+				updates |= true;
 			}
 
 			child.setAsAutoGenConcept();
@@ -162,38 +204,60 @@ class InitialAutoGenerator {
 		}
 	}
 
-	InitialAutoGenerator(Model model) {
+	InitialAutoGenerator(Model model, Confirmations confirmations) {
 
-		while (true) {
+		while (performPass(model));
 
-			performPass(model);
+		if (anyAutoUpdates()) {
 
-			if (!passUpdates) {
-
-				break;
-			}
-
-			anyUpdates = true;
-			passUpdates = false;
+			confirmations.acknowledgeInitialAutoGenUpdates(updateSources);
 		}
 	}
 
 	boolean anyAutoUpdates() {
 
-		return anyUpdates;
+		return !updateSources.isEmpty();
 	}
 
-	private void performPass(Model model) {
+	private boolean performPass(Model model) {
+
+		boolean passUpdates = false;
 
 		for (Hierarchy hierarchy : model.getCoreHierarchies()) {
 
-			for (Attribute attribute : hierarchy.getCoreAttributes()) {
+			passUpdates |= checkGenerateFor(hierarchy);
+		}
 
-				if (attribute.autoGenEnabled()) {
+		return passUpdates;
+	}
 
-					new AttributeHandler(attribute);
-				}
+	private boolean checkGenerateFor(Hierarchy hierarchy) {
+
+		boolean hierarchyUpdates = false;
+
+		for (Attribute attribute : hierarchy.getCoreAttributes()) {
+
+			if (attribute.autoGenEnabled() && checkGenerateFor(attribute)) {
+
+				checkAddUpdateSource(attribute);
+
+				hierarchyUpdates |= true;
 			}
+		}
+
+		return hierarchyUpdates;
+	}
+
+	private boolean checkGenerateFor(Attribute attribute) {
+
+		return new AttributeHandler(attribute).checkGenerate();
+	}
+
+	private void checkAddUpdateSource(Attribute attribute) {
+
+		if (!updateSources.contains(attribute)) {
+
+			updateSources.add(attribute);
 		}
 	}
 }

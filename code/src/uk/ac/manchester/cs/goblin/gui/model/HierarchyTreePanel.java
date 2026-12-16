@@ -316,7 +316,7 @@ class HierarchyTreePanel extends JPanel {
 
 		boolean canEdit(List<Concept> selections) {
 
-			return !containsImmovableConcept(selections);
+			return !anyImmovableConcepts(selections);
 		}
 
 		void doConceptEdits(List<Concept> concepts) {
@@ -336,7 +336,7 @@ class HierarchyTreePanel extends JPanel {
 
 		boolean canEdit(List<Concept> selections) {
 
-			return !containsImmovableConcept(selections);
+			return !anyImmovableConcepts(selections);
 		}
 
 		void doConceptEdits(List<Concept> concepts) {
@@ -447,10 +447,10 @@ class HierarchyTreePanel extends JPanel {
 
 		switch (hierarchy.getExtensibility()) {
 
-			case USER_AND_AUTO:
+			case ANY:
 				return createEditButtonsPanel();
 
-			case AUTO_ONLY:
+			case AUTO:
 				noEditMsg = AUTO_EXTENSIBILTY_MESSAGE;
 				break;
 
@@ -554,17 +554,38 @@ class HierarchyTreePanel extends JPanel {
 		}
 
 		msg.append('\n');
-		msg.append("Plus any descendant-concepts and associated constraints");
+		msg.append("PLUS any descendant concepts and associated constraints");
 		msg.append('\n');
+
+		if (anyAutoGenSources(concepts)) {
+
+			msg.append("PLUS any dependent auto-generated concepts and constraints");
+			msg.append('\n');
+			msg.append("PLUS any user-created descendants of dependent auto-generated concepts");
+			msg.append('\n');
+		}
 
 		return msg.toString();
 	}
 
-	private boolean containsImmovableConcept(List<Concept> concepts) {
+	private boolean anyImmovableConcepts(List<Concept> concepts) {
 
 		for (Concept concept : concepts) {
 
 			if (!concept.canMove()) {
+
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private boolean anyAutoGenSources(List<Concept> concepts) {
+
+		for (Concept concept : concepts) {
+
+			if (concept.autoGenSource()) {
 
 				return true;
 			}

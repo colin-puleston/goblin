@@ -5,13 +5,13 @@ package uk.ac.manchester.cs.goblin.model;
  */
 public enum Extensibility {
 
-	USER_AND_AUTO,
-	AUTO_ONLY,
+	ANY,
+	AUTO,
 	NONE;
 
 	public boolean user() {
 
-		return this == USER_AND_AUTO;
+		return this == ANY;
 	}
 
 	public boolean auto() {

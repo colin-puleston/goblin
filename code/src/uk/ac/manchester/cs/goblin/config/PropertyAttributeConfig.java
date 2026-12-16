@@ -73,7 +73,7 @@ public abstract class PropertyAttributeConfig extends CoreAttributeConfig {
 
 		if (targetHierarchy.getExtensibility().none()) {
 
-			targetHierarchy.includeExtensibilitySetAction(compound, Extensibility.AUTO_ONLY);
+			targetHierarchy.includeExtensibilitySetAction(compound, Extensibility.AUTO);
 		}
 
 		if (!constraintsOpt.autoGenOption()) {

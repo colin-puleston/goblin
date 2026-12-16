@@ -54,6 +54,8 @@ public abstract class GoblinApp<L extends EditLocation> extends GFrame {
 	private int editCount = 0;
 	private int undoCount = 0;
 
+	private boolean unsavedAutoEdits = false;
+
 	private List<EditsEnabledButton> editsEnabledButtons = new ArrayList<EditsEnabledButton>();
 
 	private abstract class EditsEnabledButton extends GButton {
@@ -97,6 +99,8 @@ public abstract class GoblinApp<L extends EditLocation> extends GFrame {
 		SaveButton() {
 
 			super(SAVE_BUTTON_LABEL);
+
+			setEnabled(unsavedAutoEdits);
 		}
 	}
 
@@ -215,7 +219,9 @@ public abstract class GoblinApp<L extends EditLocation> extends GFrame {
 		System.exit(0);
 	}
 
-	protected void start(String projectName) {
+	protected void start(String projectName, boolean preAutoEdited) {
+
+		unsavedAutoEdits = preAutoEdited;
 
 		setTitle(getTitle() + ": " + projectName);
 
@@ -244,11 +250,6 @@ public abstract class GoblinApp<L extends EditLocation> extends GFrame {
 
 	protected abstract void makeEditVisible(L editLocation);
 
-	protected boolean autoEditedOnStartup() {
-
-		return false;
-	}
-
 	private File getProjectDirPath(String[] args) {
 
 		return args.length == 0 ? inputProjectDirPath() : new File(args[0]);
@@ -276,6 +277,8 @@ public abstract class GoblinApp<L extends EditLocation> extends GFrame {
 
 			editCount = 0;
 			undoCount = 0;
+
+			unsavedAutoEdits = false;
 
 			return true;
 		}
@@ -321,7 +324,7 @@ public abstract class GoblinApp<L extends EditLocation> extends GFrame {
 
 	private boolean unsavedEdits() {
 
-		return autoEditedOnStartup() || editCount != undoCount;
+		return unsavedAutoEdits || editCount != undoCount;
 	}
 
 	private JComponent createMainPanel() {

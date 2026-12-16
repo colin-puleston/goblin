@@ -10,7 +10,7 @@ class NonRootCoreConcept extends Concept {
 		return true;
 	}
 
-	public boolean autoGenConcept() {
+	public boolean autoGenTarget() {
 
 		return false;
 	}

@@ -11,7 +11,7 @@ public class CoreHierarchy extends Hierarchy {
 	private ConstraintsOption dynamicAttributeConstraintsOption = ConstraintsOption.NONE;
 
 	private List<Attribute> coreAttributes = new ArrayList<Attribute>();
-	private HierarchyAutoGenerator autoGenerator = HierarchyAutoGenerator.INERT_GENERATOR;
+	private List<Attribute> autoGenAttributes = new ArrayList<Attribute>();
 
 	private List<HierarchyListener> listeners = new ArrayList<HierarchyListener>();
 
@@ -73,11 +73,11 @@ public class CoreHierarchy extends Hierarchy {
 
 	public Attribute getCoreAttribute(String label) {
 
-		for (Attribute attr : coreAttributes) {
+		for (Attribute attribute : coreAttributes) {
 
-			if (attr.getLabel().equals(label)) {
+			if (attribute.getLabel().equals(label)) {
 
-				return attr;
+				return attribute;
 			}
 		}
 
@@ -111,7 +111,13 @@ public class CoreHierarchy extends Hierarchy {
 
 	void initialiseAutoGeneration() {
 
-		autoGenerator = HierarchyAutoGenerator.getFor(this);
+		for (Attribute attribute : coreAttributes) {
+
+			if (attribute.autoGenEnabled()) {
+
+				autoGenAttributes.add(attribute);
+			}
+		}
 	}
 
 	ConstraintsOption getDynamicAttributeConstraintsOption() {
@@ -135,9 +141,21 @@ public class CoreHierarchy extends Hierarchy {
 		}
 	}
 
-	HierarchyAutoGenerator getAutoGenerator() {
+	boolean autoGenSource() {
 
-		return autoGenerator;
+		return !autoGenAttributes.isEmpty();
+	}
+
+	List<Attribute> getAutoGenAttributes() {
+
+		return autoGenAttributes;
+	}
+
+	HierarchyActionExtender initialiseActionExtender() {
+
+		return autoGenSource()
+				? new HierarchyAutoGenerator()
+				: HierarchyActionExtender.NON_EXTENDER;
 	}
 
 	private List<HierarchyListener> copyListeners() {

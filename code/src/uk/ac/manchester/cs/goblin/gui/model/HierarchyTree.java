@@ -288,7 +288,7 @@ class HierarchyTree extends DynamicConceptTree {
 			return ModelCellDisplay.CONCEPTS_CORE_CONCEPT;
 		}
 
-		if (concept.autoGenConcept()) {
+		if (concept.autoGenTarget()) {
 
 			return ModelCellDisplay.CONCEPTS_AUTO_CONCEPT;
 		}

@@ -582,8 +582,6 @@ class ConstraintGroupPanel extends JPanel {
 
 				source.removeListener(this);
 
-				System.out.println("\nSOURCE: " + source);
-				System.out.println("CONSTRAINT: " + constraint);
 				resetSourceConcept(source);
 			}
 		}
@@ -674,9 +672,56 @@ class ConstraintGroupPanel extends JPanel {
 		}
 	}
 
-	private class EditPanelPopulator extends PanelPopulator {
+
+	private class EditablesPanelPopulator extends PanelPopulator {
 
 		private Constraint potentialValidValues;
+		private Constraint localValidValues;
+
+		EditablesPanelPopulator(Concept source) {
+
+			super(source);
+
+			potentialValidValues = source.getClosestAncestorValidValuesConstraint(attribute);
+			localValidValues = source.lookForValidValuesConstraint(attribute);
+		}
+
+		Constraint getValidValuesConstraint() {
+
+			return getValidValuesConstraint(false);
+		}
+
+		Constraint getValidValuesConstraint(boolean ensurePotential) {
+
+			if (!ensurePotential && localValidValues != null) {
+
+				return localValidValues;
+			}
+
+			return potentialValidValues;
+		}
+
+		ConstraintTargetsDisplay createTargetsDisplay() {
+
+			Constraint validValues = getValidValuesConstraint(false);
+			List<Constraint> impliedValues = source.getImpliedValueConstraints(attribute);
+
+			return new ConstraintTargetsDisplay(validValues, impliedValues);
+		}
+
+		boolean hasLocalValidValues() {
+
+			return localValidValues != null;
+		}
+
+		Constraint getLocalValidValues() {
+
+			return localValidValues;
+		}
+	}
+
+	private class UserEditablesPanelPopulator extends EditablesPanelPopulator {
+
 		private Constraint localValidValues;
 
 		private class ShowPotentiallyValidsOptionSelector extends GCheckBox {
@@ -694,16 +739,13 @@ class ConstraintGroupPanel extends JPanel {
 				super(SHOW_POTENTIAL_VALIDS_LABEL);
 
 				setSelected(false);
-				setEnabled(localValidValues != null);
+				setEnabled(hasLocalValidValues());
 			}
 		}
 
-		EditPanelPopulator(Concept source) {
+		UserEditablesPanelPopulator(Concept source) {
 
 			super(source);
-
-			potentialValidValues = source.getClosestAncestorValidValuesConstraint(attribute);
-			localValidValues = source.lookForValidValuesConstraint(attribute);
 		}
 
 		void populate() {
@@ -728,19 +770,6 @@ class ConstraintGroupPanel extends JPanel {
 			return super.createHeaderPanel();
 		}
 
-		Constraint getValidValuesConstraint() {
-
-			return getValidValuesConstraint(false);
-		}
-
-		ConstraintTargetsDisplay createTargetsDisplay() {
-
-			Constraint validValues = getValidValuesConstraint(false);
-			List<Constraint> impliedValues = source.getImpliedValueConstraints(attribute);
-
-			return new ConstraintTargetsDisplay(validValues, impliedValues);
-		}
-
 		private JTabbedPane createActionTabs() {
 
 			JTabbedPane tabs = new JTabbedPane();
@@ -763,7 +792,7 @@ class ConstraintGroupPanel extends JPanel {
 
 		private EditActionsPanel createValidValuesPanel() {
 
-			return new ValidValuesEditActionsPanel(source, localValidValues);
+			return new ValidValuesEditActionsPanel(source, getLocalValidValues());
 		}
 
 		private EditActionsPanel createImpliedValuesPanel() {
@@ -776,16 +805,6 @@ class ConstraintGroupPanel extends JPanel {
 		private void addActionsTab(JTabbedPane tabs, EditActionsPanel actionsPanel) {
 
 			tabs.addTab(actionsPanel.getTitle(), actionsPanel);
-		}
-
-		private Constraint getValidValuesConstraint(boolean ensurePotential) {
-
-			if (!ensurePotential && localValidValues != null) {
-
-				return localValidValues;
-			}
-
-			return potentialValidValues;
 		}
 	}
 
@@ -821,9 +840,14 @@ class ConstraintGroupPanel extends JPanel {
 
 	private PanelPopulator createPanelPopulator(Concept source) {
 
-		if (!attribute.autoGenEnabled() && nonRootSourceSelected(source)) {
+		if (nonRootSourceSelected(source)) {
 
-			return new EditPanelPopulator(source);
+			if (attribute.autoGenEnabled()) {
+
+				return new EditablesPanelPopulator(source);
+			}
+
+			return new UserEditablesPanelPopulator(source);
 		}
 
 		return new DefaultPanelPopulator();

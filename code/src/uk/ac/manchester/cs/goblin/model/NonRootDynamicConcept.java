@@ -5,26 +5,26 @@ package uk.ac.manchester.cs.goblin.model;
  */
 class NonRootDynamicConcept extends Concept {
 
-	private boolean autoGenConcept = false;
+	private boolean autoGenTarget = false;
 
 	public boolean coreConcept() {
 
 		return false;
 	}
 
-	public boolean autoGenConcept() {
+	public boolean autoGenTarget() {
 
-		return autoGenConcept;
+		return autoGenTarget;
 	}
 
 	public boolean canResetId() {
 
-		return !autoGenConcept;
+		return !autoGenTarget;
 	}
 
 	public boolean canMove() {
 
-		return !autoGenConcept;
+		return !autoGenTarget;
 	}
 
 	NonRootDynamicConcept(Hierarchy hierarchy, EntityId conceptId) {
@@ -39,7 +39,7 @@ class NonRootDynamicConcept extends Concept {
 
 	void setAsAutoGenConcept() {
 
-		autoGenConcept = true;
+		autoGenTarget = true;
 	}
 
 	Concept createMovedReplacement(Concept newParent) {

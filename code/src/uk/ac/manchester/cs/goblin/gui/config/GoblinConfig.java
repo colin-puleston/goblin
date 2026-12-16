@@ -156,7 +156,7 @@ public class GoblinConfig extends GoblinApp<ConfigEditLocation> {
 		editManager = createEditManager();
 		modelConfigPanel = new ModelConfigPanel(editManager);
 
-		start(serialiser.getProjectName());
+		start(serialiser.getProjectName(), false);
 	}
 
 	private ConfigSerialiser loadConfigOrExit() {

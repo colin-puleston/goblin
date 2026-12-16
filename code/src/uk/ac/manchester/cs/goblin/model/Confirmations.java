@@ -7,6 +7,8 @@ import java.util.*;
  */
 public interface Confirmations {
 
+	public void acknowledgeInitialAutoGenUpdates(List<Attribute> updateSources);
+
 	public boolean confirmConceptMoveOrphanedConstraintRemovals(
 						Concept concept,
 						List<Constraint> removals);
