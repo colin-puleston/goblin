@@ -11,80 +11,101 @@ class HierarchyAutoGenerator extends HierarchyActionExtender {
 
 	private Set<EntityId> processedTargetIds = new HashSet<EntityId>();
 
-	private class TargetHandler {
-
-		private Concept source;
-		private AutoGenSpec autoGenSpec;
-
-		private Concept rootTarget;
-		private EntityId targetId;
-
-		TargetHandler(Concept source, Attribute attribute) {
-
-			this.source = source;
-
-			autoGenSpec = attribute.getAutoGenSpec();
-			rootTarget = attribute.getRootTargetConcept();
-
-			targetId = toTargetId(source);
-		}
-
-		boolean processedTarget() {
-
-			return processedTargetIds.contains(targetId);
-		}
-
-		void addProcessedTarget() {
-
-			processedTargetIds.add(targetId);
-		}
-
-		Concept getTarget() {
-
-			Concept target = lookForTarget();
-
-			if (target != null) {
-
-				return target;
-			}
-
-			throw new RuntimeException(
-						"Auto-gen target-concept not found: "
-						+ targetId);
-		}
-
-		Concept lookForTarget() {
-
-			return rootTarget.getHierarchy().lookForConcept(targetId);
-		}
-
-		Concept createTarget() {
-
-			EntityId parentId = toTargetId(source.getParent());
-
-			Concept parent = rootTarget.getHierarchy().getConcept(parentId);
-			Concept target = new NonRootDynamicConcept(parent, targetId);
-
-			target.setAsAutoGenConcept();
-
-			return target;
-		}
-
-		private EntityId toTargetId(Concept useSource) {
-
-			if (useSource.isRoot()) {
-
-				return rootTarget.getConceptId();
-			}
-
-			return autoGenSpec.deriveTargetConceptId(useSource.getConceptId());
-		}
-	}
-
 	private abstract class ActionModifier {
 
 		final Concept source;
 		final CompoundEditAction compoundAction = new CompoundEditAction();
+
+		abstract class AttributeProcessor {
+
+			final Attribute attribute;
+
+			private AutoGenSpec autoGenSpec;
+			private Concept rootTarget;
+			private EntityId targetId;
+
+			AttributeProcessor(Attribute attribute) {
+
+				this.attribute = attribute;
+
+				autoGenSpec = attribute.getAutoGenSpec();
+				rootTarget = attribute.getRootTargetConcept();
+				targetId = toTargetId(source);
+			}
+
+			void processAttribute() {
+
+				addAutoGenSubActions();
+
+				processedTargetIds.add(targetId);
+			}
+
+			abstract void addAutoGenSubActions();
+
+			Concept getTarget() {
+
+				return getTarget(targetId);
+			}
+
+			Concept getTarget(Concept forSource) {
+
+				return getTarget(toTargetId(forSource));
+			}
+
+			Concept lookForTarget() {
+
+				return lookForTarget(targetId);
+			}
+
+			Concept createTarget() {
+
+				EntityId parentId = toTargetId(source.getParent());
+
+				Concept parent = rootTarget.getHierarchy().getConcept(parentId);
+				Concept target = new NonRootDynamicConcept(parent, targetId);
+
+				target.setAsAutoGenConcept();
+
+				return target;
+			}
+
+			void checkAddTargetSubAction(EditAction subAction) {
+
+				if (!processedTargetIds.contains(targetId)) {
+
+					addSubAction(subAction);
+				}
+			}
+
+			private EntityId toTargetId(Concept forSource) {
+
+				if (forSource.isRoot()) {
+
+					return rootTarget.getConceptId();
+				}
+
+				return autoGenSpec.deriveTargetConceptId(forSource.getConceptId());
+			}
+
+			private Concept getTarget(EntityId forTargetId) {
+
+				Concept target = lookForTarget(forTargetId);
+
+				if (target != null) {
+
+					return target;
+				}
+
+				throw new RuntimeException(
+							"Auto-gen target-concept not found: "
+							+ targetId);
+			}
+
+			private Concept lookForTarget(EntityId forTargetId) {
+
+				return rootTarget.getHierarchy().lookForConcept(forTargetId);
+			}
+		}
 
 		ActionModifier(Concept source, EditAction baseAction) {
 
@@ -99,22 +120,12 @@ class HierarchyAutoGenerator extends HierarchyActionExtender {
 
 				if (applicableAttribute(attribute)) {
 
-					checkAddAutoGenSubActions(attribute);
+					createAttributeProcessor(attribute).processAttribute();
 				}
 			}
 		}
 
-		abstract void addAutoGenSubActions(
-							Attribute attribute,
-							TargetHandler targetHandler);
-
-		void checkAddSubAction(EditAction subAction, TargetHandler targetHandler) {
-
-			if (!targetHandler.processedTarget()) {
-
-				addSubAction(subAction);
-			}
-		}
+		abstract AttributeProcessor createAttributeProcessor(Attribute attribute);
 
 		void addSubAction(EditAction subAction) {
 
@@ -127,23 +138,61 @@ class HierarchyAutoGenerator extends HierarchyActionExtender {
 
 			return attrRootSource.getHierarchy() == source.getHierarchy();
 		}
-
-		private void checkAddAutoGenSubActions(Attribute attribute) {
-
-			TargetHandler targetHandler = new TargetHandler(source, attribute);
-
-			addAutoGenSubActions(attribute, targetHandler);
-
-			targetHandler.addProcessedTarget();
-		}
-
-		private EntityId toTargetConceptId(Concept source, Attribute attribute) {
-
-			return attribute.getAutoGenSpec().deriveTargetConceptId(source.getConceptId());
-		}
 	}
 
 	private class AddActionModifier extends ActionModifier {
+
+		private class AddActionAttributeProcessor extends AttributeProcessor {
+
+			AddActionAttributeProcessor(Attribute attribute) {
+
+				super(attribute);
+			}
+
+			void addAutoGenSubActions() {
+
+				Concept target = lookForTarget();
+
+				if (target == null) {
+
+					target = createTarget();
+
+					checkAddTargetSubAction(createAddAction(target));
+				}
+
+				addConstraintSubActions(target);
+			}
+
+			private void addConstraintSubActions(Concept target) {
+
+				ConstraintsOption constraintsOpt = attribute.getConstraintsOption();
+
+				if (constraintsOpt.validValues()) {
+
+					addConstraintSubAction(createValidValuesConstraint(target));
+				}
+
+				if (constraintsOpt.impliedValues()) {
+
+					addConstraintSubAction(createImpliedValueConstraint(target));
+				}
+			}
+
+			private ImpliedValueConstraint createImpliedValueConstraint(Concept target) {
+
+				return new ImpliedValueConstraint(attribute, source, target);
+			}
+
+			private ValidValuesConstraint createValidValuesConstraint(Concept target) {
+
+				return new ValidValuesConstraint(attribute, source, target);
+			}
+
+			private void addConstraintSubAction(Constraint constraint) {
+
+				addSubAction(constraint.createAddAction());
+			}
+		}
 
 		AddActionModifier(Concept source, EditAction baseAction) {
 
@@ -152,42 +201,26 @@ class HierarchyAutoGenerator extends HierarchyActionExtender {
 			addAllAutoGenSubActions();
 		}
 
-		void addAutoGenSubActions(Attribute attribute, TargetHandler targetHandler) {
+		AttributeProcessor createAttributeProcessor(Attribute attribute) {
 
-			Concept target = targetHandler.lookForTarget();
-
-			if (target == null) {
-
-				target = targetHandler.createTarget();
-
-				checkAddSubAction(createAddAction(target), targetHandler);
-			}
-
-			addConstraintSubActions(attribute, target);
-		}
-
-		private void addConstraintSubActions(Attribute attribute, Concept target) {
-
-			ConstraintsOption constraintsOpt = attribute.getConstraintsOption();
-
-			if (constraintsOpt.validValues()) {
-
-				addConstraintSubAction(new ValidValuesConstraint(attribute, source, target));
-			}
-
-			if (constraintsOpt.impliedValues()) {
-
-				addConstraintSubAction(new ImpliedValueConstraint(attribute, source, target));
-			}
-		}
-
-		private void addConstraintSubAction(Constraint constraint) {
-
-			addSubAction(constraint.createAddAction());
+			return new AddActionAttributeProcessor(attribute);
 		}
 	}
 
 	private class RemoveActionModifier extends ActionModifier {
+
+		private class RemoveActionAttributeProcessor extends AttributeProcessor {
+
+			RemoveActionAttributeProcessor(Attribute attribute) {
+
+				super(attribute);
+			}
+
+			void addAutoGenSubActions() {
+
+				checkAddTargetSubAction(createRemoveAction(getTarget()));
+			}
+		}
 
 		RemoveActionModifier(Concept source, EditAction baseAction) {
 
@@ -196,15 +229,30 @@ class HierarchyAutoGenerator extends HierarchyActionExtender {
 			addAllAutoGenSubActions();
 		}
 
-		void addAutoGenSubActions(Attribute attribute, TargetHandler targetHandler) {
+		AttributeProcessor createAttributeProcessor(Attribute attribute) {
 
-			checkAddSubAction(createRemoveAction(targetHandler.getTarget()), targetHandler);
+			return new RemoveActionAttributeProcessor(attribute);
 		}
 	}
 
 	private class MoveActionModifier extends ActionModifier {
 
 		private Concept newSourceParent;
+
+		private class MoveActionAttributeProcessor extends AttributeProcessor {
+
+			MoveActionAttributeProcessor(Attribute attribute) {
+
+				super(attribute);
+			}
+
+			void addAutoGenSubActions() {
+
+				Concept newTargetParent = getTarget(newSourceParent);
+
+				checkAddTargetSubAction(createMoveAction(getTarget(), newTargetParent));
+			}
+		}
 
 		MoveActionModifier(
 			Concept source,
@@ -218,17 +266,9 @@ class HierarchyAutoGenerator extends HierarchyActionExtender {
 			addAllAutoGenSubActions();
 		}
 
-		void addAutoGenSubActions(Attribute attribute, TargetHandler targetHandler) {
+		AttributeProcessor createAttributeProcessor(Attribute attribute) {
 
-			Concept target = targetHandler.getTarget();
-			Concept newTargetParent = getNewTargetParentConcept(attribute);
-
-			checkAddSubAction(createMoveAction(target, newTargetParent), targetHandler);
-		}
-
-		private Concept getNewTargetParentConcept(Attribute attribute) {
-
-			return new TargetHandler(newSourceParent, attribute).getTarget();
+			return new MoveActionAttributeProcessor(attribute);
 		}
 	}
 

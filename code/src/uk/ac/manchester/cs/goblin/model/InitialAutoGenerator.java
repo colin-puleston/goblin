@@ -7,7 +7,7 @@ import java.util.*;
  */
 class InitialAutoGenerator {
 
-	private List<Attribute> updateSources = new ArrayList<Attribute>();
+	private List<Attribute> updateSourceAttributes = new ArrayList<Attribute>();
 
 	private class AttributeHandler {
 
@@ -103,12 +103,12 @@ class InitialAutoGenerator {
 			this.attribute = attribute;
 		}
 
-		boolean checkGenerate() {
+		boolean checkUpdateForAttribute() {
 
 			Concept rootSource = attribute.getRootSourceConcept();
 			Concept rootTarget = attribute.getRootTargetConcept();
 
-			generateFromChildren(rootSource, rootTarget);
+			updateFromChildren(rootSource, rootTarget);
 
 			removeNonAutoGenConstraints(rootSource);
 
@@ -120,17 +120,17 @@ class InitialAutoGenerator {
 			return updates;
 		}
 
-		private void generateFrom(Concept source, Concept target) {
+		private void updateFrom(Concept source, Concept target) {
 
 			checkAddConstraints(source, target);
-			generateFromChildren(source, target);
+			updateFromChildren(source, target);
 		}
 
-		private void generateFromChildren(Concept source, Concept target) {
+		private void updateFromChildren(Concept source, Concept target) {
 
 			for (Concept sourceChild : source.getChildren()) {
 
-				generateFrom(sourceChild, resolveTargetChild(sourceChild, target));
+				updateFrom(sourceChild, resolveTarget(sourceChild, target));
 			}
 		}
 
@@ -181,24 +181,24 @@ class InitialAutoGenerator {
 			}
 		}
 
-		private Concept resolveTargetChild(Concept sourceChild, Concept target) {
+		private Concept resolveTarget(Concept source, Concept targetParent) {
 
-			EntityId id = createTargetConceptId(sourceChild);
-			Concept child = target.lookForChild(id);
+			EntityId id = createTargetId(source);
+			Concept target = targetParent.lookForChild(id);
 
-			if (child == null) {
+			if (target == null) {
 
-				child = target.addChild(id);
+				target = targetParent.addChild(id);
 
 				updates |= true;
 			}
 
-			child.setAsAutoGenConcept();
+			target.setAsAutoGenConcept();
 
-			return child;
+			return target;
 		}
 
-		private EntityId createTargetConceptId(Concept source) {
+		private EntityId createTargetId(Concept source) {
 
 			return attribute.getAutoGenSpec().deriveTargetConceptId(source.getConceptId());
 		}
@@ -206,38 +206,51 @@ class InitialAutoGenerator {
 
 	InitialAutoGenerator(Model model, Confirmations confirmations) {
 
-		while (performPass(model));
+		initialise(model);
 
 		if (anyAutoUpdates()) {
 
-			confirmations.acknowledgeInitialAutoGenUpdates(updateSources);
+			confirmations.acknowledgeInitialAutoGenUpdates(updateSourceAttributes);
 		}
 	}
 
 	boolean anyAutoUpdates() {
 
-		return !updateSources.isEmpty();
+		return !updateSourceAttributes.isEmpty();
 	}
 
-	private boolean performPass(Model model) {
+	private void initialise(Model model) {
 
-		boolean passUpdates = false;
+		List<Hierarchy> hierarchies = model.getCoreHierarchies();
 
-		for (Hierarchy hierarchy : model.getCoreHierarchies()) {
+		while (!hierarchies.isEmpty()) {
 
-			passUpdates |= checkGenerateFor(hierarchy);
+			hierarchies = performInitialisationPass(hierarchies);
+		}
+	}
+
+	private List<Hierarchy> performInitialisationPass(List<Hierarchy> hierarchies) {
+
+		List<Hierarchy> updatedHierarchies = new ArrayList<Hierarchy>();
+
+		for (Hierarchy hierarchy : hierarchies) {
+
+			if (checkUpdateHierarchy(hierarchy)) {
+
+				updatedHierarchies.add(hierarchy);
+			}
 		}
 
-		return passUpdates;
+		return updatedHierarchies;
 	}
 
-	private boolean checkGenerateFor(Hierarchy hierarchy) {
+	private boolean checkUpdateHierarchy(Hierarchy hierarchy) {
 
 		boolean hierarchyUpdates = false;
 
 		for (Attribute attribute : hierarchy.getCoreAttributes()) {
 
-			if (attribute.autoGenEnabled() && checkGenerateFor(attribute)) {
+			if (attribute.autoGenEnabled() && checkUpdateForAttribute(attribute)) {
 
 				checkAddUpdateSource(attribute);
 
@@ -248,16 +261,16 @@ class InitialAutoGenerator {
 		return hierarchyUpdates;
 	}
 
-	private boolean checkGenerateFor(Attribute attribute) {
+	private boolean checkUpdateForAttribute(Attribute attribute) {
 
-		return new AttributeHandler(attribute).checkGenerate();
+		return new AttributeHandler(attribute).checkUpdateForAttribute();
 	}
 
 	private void checkAddUpdateSource(Attribute attribute) {
 
-		if (!updateSources.contains(attribute)) {
+		if (!updateSourceAttributes.contains(attribute)) {
 
-			updateSources.add(attribute);
+			updateSourceAttributes.add(attribute);
 		}
 	}
 }
