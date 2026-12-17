@@ -7,7 +7,7 @@ import java.util.*;
  */
 class InitialAutoGenerator {
 
-	private List<Attribute> updateSourceAttributes = new ArrayList<Attribute>();
+	private InitialAutoGenResults results = new InitialAutoGenResults();
 
 	private class AttributeHandler {
 
@@ -204,22 +204,7 @@ class InitialAutoGenerator {
 		}
 	}
 
-	InitialAutoGenerator(Model model, Confirmations confirmations) {
-
-		initialise(model);
-
-		if (anyAutoUpdates()) {
-
-			confirmations.acknowledgeInitialAutoGenUpdates(updateSourceAttributes);
-		}
-	}
-
-	boolean anyAutoUpdates() {
-
-		return !updateSourceAttributes.isEmpty();
-	}
-
-	private void initialise(Model model) {
+	InitialAutoGenerator(Model model) {
 
 		List<Hierarchy> hierarchies = model.getCoreHierarchies();
 
@@ -227,6 +212,11 @@ class InitialAutoGenerator {
 
 			hierarchies = performInitialisationPass(hierarchies);
 		}
+	}
+
+	InitialAutoGenResults getResults() {
+
+		return results;
 	}
 
 	private List<Hierarchy> performInitialisationPass(List<Hierarchy> hierarchies) {
@@ -252,7 +242,7 @@ class InitialAutoGenerator {
 
 			if (attribute.autoGenEnabled() && checkUpdateForAttribute(attribute)) {
 
-				checkAddUpdateSource(attribute);
+				results.checkAddUpdateSource(attribute);
 
 				hierarchyUpdates |= true;
 			}
@@ -264,13 +254,5 @@ class InitialAutoGenerator {
 	private boolean checkUpdateForAttribute(Attribute attribute) {
 
 		return new AttributeHandler(attribute).checkUpdateForAttribute();
-	}
-
-	private void checkAddUpdateSource(Attribute attribute) {
-
-		if (!updateSourceAttributes.contains(attribute)) {
-
-			updateSourceAttributes.add(attribute);
-		}
 	}
 }

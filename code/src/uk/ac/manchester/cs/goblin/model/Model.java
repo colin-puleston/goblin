@@ -14,7 +14,6 @@ public class Model extends CoreHierarchyContainer {
 
 	private ModelEditActions editActions = new ModelEditActions();
 	private ConceptTracking conceptTracking = new ConceptTracking();
-	private Confirmations confirmations = new AutoConfirmations();
 	private ConflictResolver conflictResolver = new ConflictResolver();
 
 	public void addSection(ModelSection section) {
@@ -24,21 +23,19 @@ public class Model extends CoreHierarchyContainer {
 
 	public void setConfirmations(Confirmations confirmations) {
 
-		this.confirmations = confirmations;
-
 		conflictResolver.setConfirmations(confirmations);
 	}
 
-	public boolean initialiseAutoGeneration() {
+	public InitialAutoGenResults initialiseAutoGeneration() {
 
-		boolean anyUpdates = createInitialAutoGenerator().anyAutoUpdates();
+		InitialAutoGenResults initResults = invokeInitialAutoGenerator();
 
 		for (Hierarchy hierarchy : getCoreHierarchies()) {
 
 			((CoreHierarchy)hierarchy).initialiseAutoGeneration();
 		}
 
-		return anyUpdates;
+		return initResults;
 	}
 
 	public Hierarchy createDynamicValueHierarchy(EntityId rootConceptId) {
@@ -66,8 +63,8 @@ public class Model extends CoreHierarchyContainer {
 		return conflictResolver;
 	}
 
-	private InitialAutoGenerator createInitialAutoGenerator() {
+	private InitialAutoGenResults invokeInitialAutoGenerator() {
 
-		return new InitialAutoGenerator(this, confirmations);
+		return new InitialAutoGenerator(this).getResults();
 	}
 }

@@ -25,7 +25,6 @@
 package uk.ac.manchester.cs.goblin.gui.model;
 
 import java.io.*;
-import java.awt.event.*;
 import javax.swing.*;
 
 import uk.ac.manchester.cs.goblin.model.*;
@@ -57,21 +56,6 @@ public class Goblin extends GoblinApp<ModelEditLocation> {
 	private Model model;
 
 	private ModelPanel modelPanel;
-
-	private class AutoGenInitialisationInvoker extends WindowAdapter {
-
-		public void windowOpened(WindowEvent e) {
-
-			//initialAutoGensPerformed = model.initialiseAutoGeneration();
-
-			removeWindowListener(this);
-		}
-
-		AutoGenInitialisationInvoker() {
-
-			addWindowListener(this);
-		}
-	}
 
 	protected JComponent getMainAppComponent() {
 
@@ -108,7 +92,7 @@ public class Goblin extends GoblinApp<ModelEditLocation> {
 
 		model.setConfirmations(new UserConfirmations());
 
-		start(serialiser.getProjectName(), model.initialiseAutoGeneration());
+		start(serialiser.getProjectName(), initialiseAutoGeneration());
 	}
 
 	private ModelSerialiser loadModelOrExit(ProjectDir projectDir) {
@@ -123,5 +107,10 @@ public class Goblin extends GoblinApp<ModelEditLocation> {
 
 			return null;
 		}
+	}
+
+	private boolean initialiseAutoGeneration() {
+
+		return new AutoGenInitialisationHandler(this, model).anyAutoUpdates();
 	}
 }

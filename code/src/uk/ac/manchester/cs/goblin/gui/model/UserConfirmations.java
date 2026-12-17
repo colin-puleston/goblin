@@ -216,28 +216,6 @@ class UserConfirmations implements Confirmations {
 		}
 	}
 
-	public void acknowledgeInitialAutoGenUpdates(List<Attribute> updateSources) {
-
-		StringBuilder info = new StringBuilder();
-
-		info.append("Auto Generation Alignment: ");
-		info.append("Structure (constraints and/or target-concepts)");
-		info.append("\n");
-		info.append("involving the following attributes, ");
-		info.append("has been automatically created and/or deleted: ");
-		info.append("\n\n");
-
-		for (Attribute attribute : updateSources) {
-
-			info.append(attribute.toString());
-			info.append("\n");
-		}
-
-		info.append("\n\n");
-
-		InfoDisplay.inform(info.toString());
-	}
-
 	public boolean confirmConceptMoveOrphanedConstraintRemovals(
 						Concept concept,
 						List<Constraint> removals) {
