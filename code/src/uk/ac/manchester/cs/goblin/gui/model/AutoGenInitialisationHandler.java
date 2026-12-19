@@ -83,6 +83,7 @@ class AutoGenInitialisationHandler {
 
 		for (Attribute attribute : results.getUpdateSources()) {
 
+			info.append("    ");
 			info.append(attribute.toString());
 			info.append("\n");
 		}

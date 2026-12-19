@@ -39,7 +39,7 @@ class HierarchyTree extends DynamicConceptTree {
 
 	private ConceptMover conceptMover = new ConceptMover();
 
-	private ConstraintsDisplayMode constraintsDisplayMode = ConstraintsDisplayMode.NONE;
+	private ConstraintsDisplayMode constraintsDisplayMode;
 	private Attribute attributeSelection = null;
 
 	private class HierarchyConceptNode extends DynamicConceptNode {
@@ -230,6 +230,8 @@ class HierarchyTree extends DynamicConceptTree {
 
 		this.hierarchy = hierarchy;
 
+		constraintsDisplayMode = ConstraintsDisplayMode.initialModeFor(hierarchy);
+
 		initialise(hierarchy.getRootConcept());
 
 		new ConstraintsRelatedNodeDeselector();
@@ -279,6 +281,11 @@ class HierarchyTree extends DynamicConceptTree {
 	ConceptNode createConceptNode(Concept concept) {
 
 		return new HierarchyConceptNode(concept);
+	}
+
+	ConstraintsDisplayMode getConstraintsDisplayMode() {
+
+		return constraintsDisplayMode;
 	}
 
 	ModelCellDisplay getModelCellDisplay(Concept concept) {

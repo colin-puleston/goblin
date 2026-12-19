@@ -93,6 +93,8 @@ class HierarchyTreePanel extends JPanel {
 				addOption(ALL_IN_CONSTRAINTS_LABEL, ConstraintsDisplayMode.ALL_INWARDS);
 			}
 
+			selectOption(tree.getConstraintsDisplayMode());
+
 			activate();
 		}
 	}

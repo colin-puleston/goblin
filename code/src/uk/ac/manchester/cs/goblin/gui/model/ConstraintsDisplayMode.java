@@ -24,12 +24,19 @@
 
 package uk.ac.manchester.cs.goblin.gui.model;
 
+import uk.ac.manchester.cs.goblin.model.*;
+
 /**
  * @author Colin Puleston
  */
 enum ConstraintsDisplayMode {
 
 	NONE, CURRENT_OUTWARDS, ALL_OUTWARDS, ALL_INWARDS;
+
+	static ConstraintsDisplayMode initialModeFor(Hierarchy hierarchy) {
+
+		return hierarchy.potentiallyHasAttributes() ? ALL_OUTWARDS : NONE;
+	}
 
 	boolean anyOutwards() {
 
