@@ -24,6 +24,8 @@
 
 package uk.ac.manchester.cs.goblin.gui.model;
 
+import java.util.*;
+
 import uk.ac.manchester.cs.mekon_util.gui.*;
 
 import uk.ac.manchester.cs.goblin.model.*;
@@ -73,27 +75,9 @@ class HierarchyTree extends DynamicConceptTree {
 
 			if (showAnyConstraints()) {
 
-				redisplayConceptConstraints();
+				removeConstraintChildren();
+				addConstraintChildren();
 			}
-		}
-
-		void redisplayAllConstraints(boolean parentWasCollapsed) {
-
-			boolean wasCollapsed = collapsed();
-
-			redisplayConceptConstraints();
-			redisplayAllConstraintsOnDescendantsOf(this, wasCollapsed);
-
-			if (wasCollapsed || parentWasCollapsed) {
-
-				collapse();
-			}
-		}
-
-		private void redisplayConceptConstraints() {
-
-			removeConstraintChildren();
-			addConstraintChildren();
 		}
 
 		private void removeConstraintChildren() {
@@ -224,6 +208,69 @@ class HierarchyTree extends DynamicConceptTree {
 		}
 	}
 
+	private class HierarchyRedisplayer {
+
+		private Set<Concept> expandedConcepts = new HashSet<Concept>();
+
+		private abstract class Pass {
+
+			abstract void performPassAction(GNode node, Concept concept);
+		}
+
+		private class FindPass extends Pass {
+
+			void performPassAction(GNode node, Concept concept) {
+
+				if (node.expanded()) {
+
+					expandedConcepts.add(concept);
+				}
+			}
+		}
+
+		private class ExpandPass extends Pass {
+
+			void performPassAction(GNode node, Concept concept) {
+
+				if (expandedConcepts.contains(concept)) {
+
+					node.expand();
+				}
+			}
+		}
+
+		HierarchyRedisplayer() {
+
+			GNode root = getRootNode();
+
+			if (root.expanded()) {
+
+				performPassActionsFrom(root, new FindPass());
+				reinitialise();
+				performPassActionsFrom(root, new ExpandPass());
+			}
+			else {
+
+				reinitialise();
+			}
+		}
+
+		private void performPassActionsFrom(GNode parent, Pass pass) {
+
+			for (GNode node : parent.getChildren()) {
+
+				if (node instanceof ConceptNode) {
+
+					Concept concept = ((ConceptNode)node).getConceptOrNull();
+
+					pass.performPassAction(node, concept);
+
+					performPassActionsFrom(node, pass);
+				}
+			}
+		}
+	}
+
 	HierarchyTree(Hierarchy hierarchy) {
 
 		super(true);
@@ -258,7 +305,7 @@ class HierarchyTree extends DynamicConceptTree {
 
 			constraintsDisplayMode = mode;
 
-			redisplayAllConstraints();
+			new HierarchyRedisplayer();
 		}
 	}
 
@@ -268,7 +315,7 @@ class HierarchyTree extends DynamicConceptTree {
 
 		if (constraintsDisplayMode == ConstraintsDisplayMode.CURRENT_OUTWARDS) {
 
-			redisplayAllConstraints();
+			new HierarchyRedisplayer();
 		}
 	}
 
@@ -306,22 +353,6 @@ class HierarchyTree extends DynamicConceptTree {
 		}
 
 		return ModelCellDisplay.CONCEPTS_USER_CONCEPT_DEFAULT;
-	}
-
-	private void redisplayAllConstraints() {
-
-		redisplayAllConstraintsOnDescendantsOf(getRootNode(), false);
-	}
-
-	private void redisplayAllConstraintsOnDescendantsOf(GNode node, boolean wasCollapsed) {
-
-		for (GNode child : node.getChildren()) {
-
-			if (child instanceof HierarchyConceptNode) {
-
-				((HierarchyConceptNode)child).redisplayAllConstraints(wasCollapsed);
-			}
-		}
 	}
 
 	private boolean showAnyConstraints() {
