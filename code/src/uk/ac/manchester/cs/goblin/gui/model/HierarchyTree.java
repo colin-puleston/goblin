@@ -208,8 +208,9 @@ class HierarchyTree extends DynamicConceptTree {
 		}
 	}
 
-	private class HierarchyRedisplayer {
+	private class ExpandedHierarchyRedisplayer {
 
+		private Concept selectedConcept = getSelectedConceptOrNull();
 		private Set<Concept> expandedConcepts = new HashSet<Concept>();
 
 		private abstract class Pass {
@@ -232,6 +233,11 @@ class HierarchyTree extends DynamicConceptTree {
 
 			void performPassAction(GNode node, Concept concept) {
 
+				if (concept == selectedConcept) {
+
+					node.select();
+				}
+
 				if (expandedConcepts.contains(concept)) {
 
 					node.expand();
@@ -239,20 +245,13 @@ class HierarchyTree extends DynamicConceptTree {
 			}
 		}
 
-		HierarchyRedisplayer() {
+		ExpandedHierarchyRedisplayer() {
 
 			GNode root = getRootNode();
 
-			if (root.expanded()) {
-
-				performPassActionsFrom(root, new FindPass());
-				reinitialise();
-				performPassActionsFrom(root, new ExpandPass());
-			}
-			else {
-
-				reinitialise();
-			}
+			performPassActionsFrom(root, new FindPass());
+			reinitialise();
+			performPassActionsFrom(root, new ExpandPass());
 		}
 
 		private void performPassActionsFrom(GNode parent, Pass pass) {
@@ -261,13 +260,35 @@ class HierarchyTree extends DynamicConceptTree {
 
 				if (node instanceof ConceptNode) {
 
-					Concept concept = ((ConceptNode)node).getConceptOrNull();
-
-					pass.performPassAction(node, concept);
+					pass.performPassAction(node, getConcept(node));
 
 					performPassActionsFrom(node, pass);
 				}
 			}
+		}
+
+		private Concept getSelectedConceptOrNull() {
+
+			GNode selNode = getSelectedNode();
+
+			return selNode != null ? getConceptOrNull(selNode) : null;
+		}
+
+		private Concept getConcept(GNode node) {
+
+			Concept concept = getConceptOrNull(node);
+
+			if (concept != null) {
+
+				return concept;
+			}
+
+			throw new Error("Not a ConceptNode: " + node);
+		}
+
+		private Concept getConceptOrNull(GNode node) {
+
+			return ((ConceptTreeNode)node).getConceptOrNull();
 		}
 	}
 
@@ -305,7 +326,7 @@ class HierarchyTree extends DynamicConceptTree {
 
 			constraintsDisplayMode = mode;
 
-			new HierarchyRedisplayer();
+			redisplayHierarchy();
 		}
 	}
 
@@ -315,7 +336,7 @@ class HierarchyTree extends DynamicConceptTree {
 
 		if (constraintsDisplayMode == ConstraintsDisplayMode.CURRENT_OUTWARDS) {
 
-			new HierarchyRedisplayer();
+			redisplayHierarchy();
 		}
 	}
 
@@ -353,6 +374,18 @@ class HierarchyTree extends DynamicConceptTree {
 		}
 
 		return ModelCellDisplay.CONCEPTS_USER_CONCEPT_DEFAULT;
+	}
+
+	private void redisplayHierarchy() {
+
+		if (getRootNode().expanded()) {
+
+			new ExpandedHierarchyRedisplayer();
+		}
+		else {
+
+			reinitialise();
+		}
 	}
 
 	private boolean showAnyConstraints() {
