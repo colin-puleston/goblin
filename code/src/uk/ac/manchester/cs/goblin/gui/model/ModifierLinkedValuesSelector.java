@@ -36,7 +36,7 @@ import uk.ac.manchester.cs.goblin.model.*;
 /**
  * @author Colin Puleston
  */
-class DynamicAttributeLinkedValuesSelector extends GDialog {
+class ModifierLinkedValuesSelector extends GDialog {
 
 	static private final long serialVersionUID = -1;
 
@@ -52,7 +52,7 @@ class DynamicAttributeLinkedValuesSelector extends GDialog {
 
 	private class Option implements Comparable<Option> {
 
-		private DynamicAttribute attribute;
+		private Modifier modifier;
 		private ModelSection sourceSection;
 		private Hierarchy sourceHierarchy;
 
@@ -65,12 +65,9 @@ class DynamicAttributeLinkedValuesSelector extends GDialog {
 			return lc != 0 ? lc : label.compareTo(other.label);
 		}
 
-		Option(
-			DynamicAttribute attribute,
-			ModelSection sourceSection,
-			Hierarchy sourceHierarchy) {
+		Option(Modifier modifier, ModelSection sourceSection, Hierarchy sourceHierarchy) {
 
-			this.attribute = attribute;
+			this.modifier = modifier;
 			this.sourceSection = sourceSection;
 			this.sourceHierarchy = sourceHierarchy;
 
@@ -84,7 +81,7 @@ class DynamicAttributeLinkedValuesSelector extends GDialog {
 
 		Hierarchy getValuesHierarchy() {
 
-			return attribute.getRootTargetConcept().getHierarchy();
+			return modifier.getRootTargetConcept().getHierarchy();
 		}
 
 		private String createLabel() {
@@ -101,9 +98,9 @@ class DynamicAttributeLinkedValuesSelector extends GDialog {
 				s.append(sourceHierarchy.getLabel() + " / ");
 			}
 
-			s.append(attribute.getRootSourceConcept().getConceptId().getLabel() + " >> ");
-			s.append(attribute.getAttributeId().getLabel() + " >> ");
-			s.append(attribute.getRootTargetConcept().getConceptId().getLabel());
+			s.append(modifier.getRootSourceConcept().getConceptId().getLabel() + " >> ");
+			s.append(modifier.getModifierId().getLabel() + " >> ");
+			s.append(modifier.getRootTargetConcept().getConceptId().getLabel());
 
 			return s.toString();
 		}
@@ -169,9 +166,9 @@ class DynamicAttributeLinkedValuesSelector extends GDialog {
 
 				for (Hierarchy hierarchy : section.getCoreHierarchies()) {
 
-					for (DynamicAttribute attribute : hierarchy.getDynamicAttributes()) {
+					for (Modifier modifier : hierarchy.getModifiers()) {
 
-						sorter.add(new Option(attribute, section, hierarchy));
+						sorter.add(new Option(modifier, section, hierarchy));
 					}
 				}
 			}
@@ -195,11 +192,11 @@ class DynamicAttributeLinkedValuesSelector extends GDialog {
 		}
 	}
 
-	DynamicAttributeLinkedValuesSelector(Concept newAttributeSource) {
+	ModifierLinkedValuesSelector(Concept newModifierSource) {
 
 		super(TITLE, true);
 
-		localHierarchy = newAttributeSource.getHierarchy();
+		localHierarchy = newModifierSource.getHierarchy();
 		localSection = findLocalSection();
 
 		setPreferredSize(WINDOW_SIZE);

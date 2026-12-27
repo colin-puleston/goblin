@@ -40,9 +40,9 @@ import uk.ac.manchester.cs.goblin.model.*;
 
 			new CoreAttributeVisitInvoker((CoreAttribute)attribute);
 		}
-		else if (attribute instanceof DynamicAttribute) {
+		else if (attribute instanceof Modifier) {
 
-			visit((DynamicAttribute)attribute);
+			visit((Modifier)attribute);
 		}
 		else {
 
@@ -56,5 +56,5 @@ import uk.ac.manchester.cs.goblin.model.*;
 
 	public abstract void visit(CoreAttribute attribute, HierarchicalAttributeConfig config);
 
-	public abstract void visit(DynamicAttribute attribute);
+	public abstract void visit(Modifier modifier);
 }

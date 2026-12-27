@@ -97,42 +97,42 @@ class AttributesPanel extends ArrayPanel<Attribute> {
 		}
 	}
 
-	private class DynamicAttributeOpsDrivenRepopulator implements HierarchyListener {
+	private class ModifierOpsDrivenRepopulator implements HierarchyListener {
 
-		private DynamicAttribute attribute;
+		private Modifier modifier;
 
-		public void onAddedDynamicAttribute(DynamicAttribute attribute) {
+		public void onAddedModifier(Modifier modifier) {
 
 			repopulate();
 
 			setSelectedIndex(getTabCount() - 1);
 		}
 
-		public void onRemovedDynamicAttribute(DynamicAttribute attribute) {
+		public void onRemovedModifier(Modifier modifier) {
 
 			repopulate();
 		}
 
-		DynamicAttributeOpsDrivenRepopulator() {
+		ModifierOpsDrivenRepopulator() {
 
 			getHierarchy().addListener(this);
 		}
 	}
 
-	private class DynamicAttributeLabelUpdater implements EditableIdListener {
+	private class ModifierLabelUpdater implements EditableIdListener {
 
-		private DynamicAttribute attribute;
+		private Modifier modifier;
 
 		public void onIdUpdate() {
 
-			resetTabLabel(attribute);
+			resetTabLabel(modifier);
 		}
 
-		DynamicAttributeLabelUpdater(DynamicAttribute attribute) {
+		ModifierLabelUpdater(Modifier modifier) {
 
-			this.attribute = attribute;
+			this.modifier = modifier;
 
-			attribute.addIdListener(this);
+			modifier.addIdListener(this);
 		}
 	}
 
@@ -154,16 +154,16 @@ class AttributesPanel extends ArrayPanel<Attribute> {
 
 		JComponent constComp = createConstraintsComponent(attribute);
 
-		if (attribute.dynamicAttribute()) {
+		if (attribute.modifierAttribute()) {
 
-			DynamicAttribute dynAttribute = (DynamicAttribute)attribute;
+			Modifier modifier = (Modifier)attribute;
 
 			JPanel panel = new JPanel(new BorderLayout());
 
 			panel.add(constComp, BorderLayout.CENTER);
-			panel.add(new DynamicAttributeEditPanel(dynAttribute), BorderLayout.SOUTH);
+			panel.add(new ModifierEditPanel(modifier), BorderLayout.SOUTH);
 
-			new DynamicAttributeLabelUpdater(dynAttribute);
+			new ModifierLabelUpdater(modifier);
 
 			return panel;
 		}
@@ -173,14 +173,14 @@ class AttributesPanel extends ArrayPanel<Attribute> {
 
 	protected void onRemoved(Attribute attribute) {
 
-		DynamicAttribute dynAttr = (DynamicAttribute)attribute;
+		Modifier dynAttr = (Modifier)attribute;
 
-		dynAttr.removeIdListenersOfType(DynamicAttributeLabelUpdater.class);
+		dynAttr.removeIdListenersOfType(ModifierLabelUpdater.class);
 	}
 
 	protected boolean requiresItalicizedLabel(Attribute attribute) {
 
-		return attribute.dynamicAttribute();
+		return attribute.modifierAttribute();
 	}
 
 	AttributesPanel(HierarchyTree hierarchyTree) {
@@ -194,7 +194,7 @@ class AttributesPanel extends ArrayPanel<Attribute> {
 			new HierarchyTreeUpdater();
 
 			new ConceptSelectionDrivenRepopulator();
-			new DynamicAttributeOpsDrivenRepopulator();
+			new ModifierOpsDrivenRepopulator();
 		}
 
 		populate();

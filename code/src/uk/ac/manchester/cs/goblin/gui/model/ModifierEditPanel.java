@@ -35,17 +35,17 @@ import uk.ac.manchester.cs.goblin.gui.util.*;
 /**
  * @author Colin Puleston
  */
-class DynamicAttributeEditPanel extends JPanel {
+class ModifierEditPanel extends JPanel {
 
 	static private final long serialVersionUID = -1;
 
-	static private final String TITLE = "Edit dynamic attribute";
+	static private final String TITLE = "Edit modifier";
 
 	static private final String RESET_ID_LABEL = "Id...";
 	static private final String VALUES_LABEL = "Values...";
 	static private final String REMOVE_LABEL = "Del";
 
-	private DynamicAttribute attribute;
+	private Modifier modifier;
 
 	private class ResetIdButton extends GButton {
 
@@ -53,7 +53,7 @@ class DynamicAttributeEditPanel extends JPanel {
 
 		protected void doButtonThing() {
 
-			checkResetAttributeId();
+			checkResetModifierId();
 		}
 
 		ResetIdButton() {
@@ -68,7 +68,7 @@ class DynamicAttributeEditPanel extends JPanel {
 
 		protected void doButtonThing() {
 
-			new DynamicAttributeValuesEditDialog(attribute);
+			new ModifierValuesEditDialog(modifier);
 		}
 
 		ValuesButton() {
@@ -83,7 +83,7 @@ class DynamicAttributeEditPanel extends JPanel {
 
 		protected void doButtonThing() {
 
-			checkRemoveAttribute();
+			checkRemoveModifier();
 		}
 
 		RemoveButton() {
@@ -92,11 +92,11 @@ class DynamicAttributeEditPanel extends JPanel {
 		}
 	}
 
-	DynamicAttributeEditPanel(DynamicAttribute attribute) {
+	ModifierEditPanel(Modifier modifier) {
 
 		super(new BorderLayout());
 
-		this.attribute = attribute;
+		this.modifier = modifier;
 
 		TitledPanels.setTitle(this, TITLE);
 
@@ -109,48 +109,48 @@ class DynamicAttributeEditPanel extends JPanel {
 		return ControlsPanel.horizontal(new ResetIdButton(), new ValuesButton());
 	}
 
-	private boolean checkResetAttributeId() {
+	private boolean checkResetModifierId() {
 
-		EntityId newId = checkObtainAttributeId();
+		EntityId newId = checkObtainModifierId();
 
 		if (newId != null) {
 
-			Concept source = attribute.getRootSourceConcept();
+			Concept source = modifier.getRootSourceConcept();
 
-			if (source.applicableDynamicAttribute(newId)) {
+			if (source.applicableModifier(newId)) {
 
-				showAttributeAlreadyExistsMessage(source);
+				showModifierAlreadyExistsMessage(source);
 			}
 			else {
 
-				attribute.resetAttributeId(newId);
+				modifier.resetModifierId(newId);
 			}
 		}
 
 		return false;
 	}
 
-	private void checkRemoveAttribute() {
+	private void checkRemoveModifier() {
 
-		if (obtainAttributeRemovalConfirmation()) {
+		if (obtainModifierRemovalConfirmation()) {
 
-			attribute.remove();
+			modifier.remove();
 		}
 	}
 
-	private EntityId checkObtainAttributeId() {
+	private EntityId checkObtainModifierId() {
 
-		return new AttributeIdInputter(this, attribute.getAttributeId()).getInputOrNull();
+		return new ModifierIdInputter(this, modifier.getModifierId()).getInputOrNull();
 	}
 
-	private void showAttributeAlreadyExistsMessage(Concept source) {
+	private void showModifierAlreadyExistsMessage(Concept source) {
 
 		String sourceName = source.getConceptId().getName();
 
-		InfoDisplay.inform("Attribute already exists for concept: " + sourceName);
+		InfoDisplay.inform("Modifier already exists for concept: " + sourceName);
 	}
 
-	private boolean obtainAttributeRemovalConfirmation() {
+	private boolean obtainModifierRemovalConfirmation() {
 
 		return InfoDisplay.checkContinue(createRemovalConfirmationMessage());
 	}
@@ -159,7 +159,7 @@ class DynamicAttributeEditPanel extends JPanel {
 
 		StringBuilder msg = new StringBuilder();
 
-		msg.append("Removing attribute: " + attribute.getAttributeId().getLabel());
+		msg.append("Removing modifier: " + modifier.getModifierId().getLabel());
 		msg.append(" plus any associated constraints");
 
 		return msg.toString();

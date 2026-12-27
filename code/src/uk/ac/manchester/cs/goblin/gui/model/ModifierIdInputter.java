@@ -31,13 +31,13 @@ import uk.ac.manchester.cs.goblin.model.*;
 /**
  * @author Colin Puleston
  */
-class AttributeIdInputter extends DynamicIdInputter {
+class ModifierIdInputter extends DynamicIdInputter {
 
 	static private final long serialVersionUID = -1;
 
-	AttributeIdInputter(JComponent parent, EntityId currentId) {
+	ModifierIdInputter(JComponent parent, EntityId currentId) {
 
-		super(parent, currentId, "Attribute");
+		super(parent, currentId, "Modifier");
 	}
 
 	char toInitialCharRequiredCase(char c) {

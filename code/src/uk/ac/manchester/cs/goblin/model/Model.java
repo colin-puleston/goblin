@@ -38,9 +38,9 @@ public class Model extends CoreHierarchyContainer {
 		return initResults;
 	}
 
-	public Hierarchy createDynamicValueHierarchy(EntityId rootConceptId) {
+	public Hierarchy createModifierValueHierarchy(EntityId rootConceptId) {
 
-		return new DynamicValueHierarchy(this, rootConceptId);
+		return new ModifierValueHierarchy(this, rootConceptId);
 	}
 
 	public List<ModelSection> getSections() {

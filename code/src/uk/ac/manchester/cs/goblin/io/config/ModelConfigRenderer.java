@@ -150,8 +150,8 @@ class ModelConfigRenderer extends ConfigFileVocab {
 
 		node.setValue(EXTENSIBILITY_ATTR, hierarchy.getExtensibility());
 		node.setValue(
-				DYNAMIC_ATTR_CONSTRAINTS_OPT_ATTR,
-				hierarchy.getDynamicAttributeConstraintsOption());
+				MODIFIER_CONSTRAINTS_OPT_ATTR,
+				hierarchy.getModifierConstraintsOption());
 
 		for (CoreAttributeConfig attribute : hierarchy.getCoreAttributes()) {
 

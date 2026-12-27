@@ -662,7 +662,7 @@ class ConstraintGroupPanel extends JPanel {
 			}
 
 			throw new RuntimeException(
-						"Cannot find valid-values onstraint for attribute: "
+						"Cannot find valid-values constraint for attribute: "
 						+ attribute);
 		}
 

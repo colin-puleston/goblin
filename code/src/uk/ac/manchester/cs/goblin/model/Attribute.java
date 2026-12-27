@@ -19,7 +19,7 @@ public abstract class Attribute {
 		return getLabel() + " (" + rootSourceConcept + " ==> " + rootTargetConcept + ")";
 	}
 
-	public boolean dynamicAttribute() {
+	public boolean modifierAttribute() {
 
 		return false;
 	}

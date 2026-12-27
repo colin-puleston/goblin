@@ -5,26 +5,26 @@ import java.util.*;
 /**
  * @author Colin Puleston
  */
-class DynamicValueHierarchy extends Hierarchy {
+class ModifierValueHierarchy extends Hierarchy {
 
 	public void addCoreAttribute(Attribute attribute) {
 
-		throw createNotDynamicValuesOpException();
+		throw createNotModifierValuesOpException();
 	}
 
-	public void setDynamicAttributeConstraints(ConstraintsOption constraintsOption) {
+	public void setModifierConstraints(ConstraintsOption constraintsOption) {
 
-		throw createNotDynamicValuesOpException();
+		throw createNotModifierValuesOpException();
 	}
 
 	public void addListener(HierarchyListener listener) {
 
-		throw createNotDynamicValuesOpException();
+		throw createNotModifierValuesOpException();
 	}
 
 	public void removeListener(HierarchyListener listener) {
 
-		throw createNotDynamicValuesOpException();
+		throw createNotModifierValuesOpException();
 	}
 
 	public boolean potentiallyHasInwardAttributes() {
@@ -54,10 +54,10 @@ class DynamicValueHierarchy extends Hierarchy {
 
 	public Attribute getCoreAttribute(String label) {
 
-		throw createNotDynamicValuesOpException();
+		throw createNotModifierValuesOpException();
 	}
 
-	DynamicValueHierarchy(Model model, EntityId rootConceptId) {
+	ModifierValueHierarchy(Model model, EntityId rootConceptId) {
 
 		super(model, rootConceptId, rootConceptId.getLabel());
 	}
@@ -67,29 +67,29 @@ class DynamicValueHierarchy extends Hierarchy {
 		return new RootDynamicConcept(this, rootConceptId);
 	}
 
-	ConstraintsOption getDynamicAttributeConstraintsOption() {
+	ConstraintsOption getModifierConstraintsOption() {
 
-		throw createNotDynamicValuesOpException();
+		throw createNotModifierValuesOpException();
 	}
 
-	void onAddedDynamicAttribute(DynamicAttribute attribute) {
+	void onAddedModifier(Modifier modifier) {
 
-		throw createNotDynamicValuesOpException();
+		throw createNotModifierValuesOpException();
 	}
 
-	void onRemovedDynamicAttribute(DynamicAttribute attribute) {
+	void onRemovedModifier(Modifier modifier) {
 
-		throw createNotDynamicValuesOpException();
+		throw createNotModifierValuesOpException();
 	}
 
 	boolean autoGenSource() {
 
-		throw createNotDynamicValuesOpException();
+		throw createNotModifierValuesOpException();
 	}
 
 	List<Attribute> getAutoGenAttributes() {
 
-		throw createNotDynamicValuesOpException();
+		throw createNotModifierValuesOpException();
 	}
 
 	HierarchyActionExtender initialiseActionExtender() {
@@ -97,7 +97,7 @@ class DynamicValueHierarchy extends Hierarchy {
 		return HierarchyActionExtender.NON_EXTENDER;
 	}
 
-	private RuntimeException createNotDynamicValuesOpException() {
+	private RuntimeException createNotModifierValuesOpException() {
 
 		return new RuntimeException("Illegal operation on dynamic-value hierarchy: " + getLabel());
 	}

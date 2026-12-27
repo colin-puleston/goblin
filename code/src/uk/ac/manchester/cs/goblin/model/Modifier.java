@@ -7,20 +7,20 @@ import uk.ac.manchester.cs.goblin.edit.*;
 /**
  * @author Colin Puleston
  */
-public class DynamicAttribute extends Attribute {
+public class Modifier extends Attribute {
 
-	private AttributeId attributeId;
+	private ModifierId modifierId;
 
-	private class AttributeId extends EditableId<EditableIdListener> {
+	private class ModifierId extends EditableId<EditableIdListener> {
 
-		AttributeId(EntityId id) {
+		ModifierId(EntityId id) {
 
 			super(id, getEditActions(), new ArrayList<EditableIdListener>());
 		}
 
 		EditLocation createEditLocation() {
 
-			return new ModelEditLocation(DynamicAttribute.this);
+			return new ModelEditLocation(Modifier.this);
 		}
 	}
 
@@ -28,47 +28,47 @@ public class DynamicAttribute extends Attribute {
 
 		public void doAdd() {
 
-			getRootSourceConcept().addDynamicAttribute(DynamicAttribute.this);
+			getRootSourceConcept().addModifier(Modifier.this);
 		}
 
 		public void doRemove() {
 
-			getRootSourceConcept().removeDynamicAttribute(DynamicAttribute.this);
+			getRootSourceConcept().removeModifier(Modifier.this);
 		}
 
 		public EditLocation createLocation(boolean postRemovalOp) {
 
 			return postRemovalOp
 					? new ModelEditLocation(getRootSourceConcept())
-					: new ModelEditLocation(DynamicAttribute.this);
+					: new ModelEditLocation(Modifier.this);
 		}
 	}
 
-	public void resetAttributeId(EntityId attrId) {
+	public void resetModifierId(EntityId newId) {
 
 		Concept source = getRootSourceConcept();
 
-		if (source.applicableDynamicAttribute(attrId)) {
+		if (source.applicableModifier(newId)) {
 
-			throw new RuntimeException("Attribute already exists for concept: " + source);
+			throw new RuntimeException("Modifier already exists for concept: " + source);
 		}
 
-		attributeId.resetId(attrId);
+		modifierId.resetId(newId);
 	}
 
 	public void addIdListener(EditableIdListener listener) {
 
-		attributeId.addListener(listener);
+		modifierId.addListener(listener);
 	}
 
 	public void removeIdListener(EditableIdListener listener) {
 
-		attributeId.removeListener(listener);
+		modifierId.removeListener(listener);
 	}
 
 	public void removeIdListenersOfType(Class<? extends EditableIdListener> type) {
 
-		attributeId.removeListenersOfType(type);
+		modifierId.removeListenersOfType(type);
 	}
 
 	public void remove() {
@@ -76,36 +76,36 @@ public class DynamicAttribute extends Attribute {
 		performAction(createRemoveAction());
 	}
 
-	public boolean dynamicAttribute() {
+	public boolean modifierAttribute() {
 
 		return true;
 	}
 
 	public String getLabel() {
 
-		return attributeId.getId().getLabel();
+		return modifierId.getId().getLabel();
 	}
 
-	public EntityId getAttributeId() {
+	public EntityId getModifierId() {
 
-		return attributeId.getId();
+		return modifierId.getId();
 	}
 
 	public ConstraintsOption getConstraintsOption() {
 
-		return getRootSourceConcept().getHierarchy().getDynamicAttributeConstraintsOption();
+		return getRootSourceConcept().getHierarchy().getModifierConstraintsOption();
 	}
 
 	public boolean currentlyActive() {
 
-		return getRootSourceConcept().hasDynamicAttribute(this);
+		return getRootSourceConcept().hasModifier(this);
 	}
 
-	DynamicAttribute(EntityId attributeId, Concept rootSourceConcept, Concept rootTargetConcept) {
+	Modifier(EntityId modifierId, Concept rootSourceConcept, Concept rootTargetConcept) {
 
 		super(rootSourceConcept, rootTargetConcept);
 
-		this.attributeId = new AttributeId(attributeId);
+		this.modifierId = new ModifierId(modifierId);
 	}
 
 	protected AutoGenSpec getAutoGenSpec() {

@@ -444,7 +444,7 @@ class ModelConfigLoader extends ConfigFileVocab {
 		CoreHierarchyConfig hierarchy = section.addHierarchy(
 											getRootConceptId(node),
 											getHierarchyExtensibility(node),
-											getDynamicAttributeConstraintsOption(node));
+											getModifierConstraintsOption(node));
 
 		String label = getEntityLabelOrNull(node);
 
@@ -503,10 +503,10 @@ class ModelConfigLoader extends ConfigFileVocab {
 					Extensibility.ANY);
 	}
 
-	private ConstraintsOption getDynamicAttributeConstraintsOption(XNode node) {
+	private ConstraintsOption getModifierConstraintsOption(XNode node) {
 
 		return node.getEnum(
-					DYNAMIC_ATTR_CONSTRAINTS_OPT_ATTR,
+					MODIFIER_CONSTRAINTS_OPT_ATTR,
 					ConstraintsOption.class,
 					ConstraintsOption.NONE);
 	}

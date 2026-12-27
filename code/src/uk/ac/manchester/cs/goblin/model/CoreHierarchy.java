@@ -8,7 +8,7 @@ import java.util.*;
 public class CoreHierarchy extends Hierarchy {
 
 	private Extensibility extensibility = Extensibility.NONE;
-	private ConstraintsOption dynamicAttributeConstraintsOption = ConstraintsOption.NONE;
+	private ConstraintsOption modifierConstraintsOption = ConstraintsOption.NONE;
 
 	private List<Attribute> coreAttributes = new ArrayList<Attribute>();
 	private List<Attribute> autoGenAttributes = new ArrayList<Attribute>();
@@ -25,9 +25,9 @@ public class CoreHierarchy extends Hierarchy {
 		this.extensibility = extensibility;
 	}
 
-	public void setDynamicAttributeConstraints(ConstraintsOption option) {
+	public void setModifierConstraints(ConstraintsOption option) {
 
-		dynamicAttributeConstraintsOption = option;
+		modifierConstraintsOption = option;
 	}
 
 	public void addCoreAttribute(Attribute attribute) {
@@ -56,7 +56,7 @@ public class CoreHierarchy extends Hierarchy {
 
 		List<Attribute> attributes = getCoreAttributes();
 
-		attributes.addAll(getDynamicAttributes());
+		attributes.addAll(getModifiers());
 
 		return attributes;
 	}
@@ -84,21 +84,21 @@ public class CoreHierarchy extends Hierarchy {
 		throw new RuntimeException("Cannot find core-attribute: " + label);
 	}
 
-	public boolean dynamicAttributesEnabled() {
+	public boolean modifiersEnabled() {
 
-		return dynamicAttributeConstraintsOption != ConstraintsOption.NONE;
+		return modifierConstraintsOption != ConstraintsOption.NONE;
 	}
 
-	public boolean hasDynamicAttributes() {
+	public boolean hasModifiers() {
 
-		return !getDynamicAttributes().isEmpty();
+		return !getModifiers().isEmpty();
 	}
 
-	public List<DynamicAttribute> getDynamicAttributes() {
+	public List<Modifier> getModifiers() {
 
-		if (dynamicAttributesEnabled()) {
+		if (modifiersEnabled()) {
 
-			return getRootConcept().getDynamicAttributesDownwards();
+			return getRootConcept().getModifiersDownwards();
 		}
 
 		return Collections.emptyList();
@@ -120,24 +120,24 @@ public class CoreHierarchy extends Hierarchy {
 		}
 	}
 
-	ConstraintsOption getDynamicAttributeConstraintsOption() {
+	ConstraintsOption getModifierConstraintsOption() {
 
-		return dynamicAttributeConstraintsOption;
+		return modifierConstraintsOption;
 	}
 
-	void onAddedDynamicAttribute(DynamicAttribute attribute) {
+	void onAddedModifier(Modifier modifier) {
 
 		for (HierarchyListener listener : copyListeners()) {
 
-			listener.onAddedDynamicAttribute(attribute);
+			listener.onAddedModifier(modifier);
 		}
 	}
 
-	void onRemovedDynamicAttribute(DynamicAttribute attribute) {
+	void onRemovedModifier(Modifier modifier) {
 
 		for (HierarchyListener listener : copyListeners()) {
 
-			listener.onRemovedDynamicAttribute(attribute);
+			listener.onRemovedModifier(modifier);
 		}
 	}
 

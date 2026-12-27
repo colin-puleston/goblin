@@ -80,9 +80,9 @@ class CoreHierarchyPanel extends GSplitPane {
 
 		panel.add(attributesEditPanel, BorderLayout.CENTER);
 
-		if (hierarchyTree.getHierarchy().dynamicAttributesEnabled()) {
+		if (hierarchyTree.getHierarchy().modifiersEnabled()) {
 
-			panel.add(new DynamicAttributeCreatePanel(hierarchyTree), BorderLayout.SOUTH);
+			panel.add(new ModifierCreatePanel(hierarchyTree), BorderLayout.SOUTH);
 		}
 
 		return panel;

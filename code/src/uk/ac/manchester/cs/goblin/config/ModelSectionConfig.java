@@ -16,13 +16,13 @@ public class ModelSectionConfig extends LabelledConfigObject<ModelSectionConfig>
 	public CoreHierarchyConfig addHierarchy(
 									EntityId rootConceptId,
 									Extensibility extensibility,
-									ConstraintsOption dynamicAttributeConstraintsOption) {
+									ConstraintsOption modifierConstraintsOption) {
 
 		CoreHierarchyConfig hierarchy = new CoreHierarchyConfig(
 												this,
 												rootConceptId,
 												extensibility,
-												dynamicAttributeConstraintsOption);
+												modifierConstraintsOption);
 
 		hierarchies.add(hierarchy);
 

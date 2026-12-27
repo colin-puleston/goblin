@@ -5,7 +5,7 @@ package uk.ac.manchester.cs.goblin.model;
  */
 public interface HierarchyListener {
 
-	public void onAddedDynamicAttribute(DynamicAttribute attribute);
+	public void onAddedModifier(Modifier modifier);
 
-	public void onRemovedDynamicAttribute(DynamicAttribute attribute);
+	public void onRemovedModifier(Modifier modifier);
 }

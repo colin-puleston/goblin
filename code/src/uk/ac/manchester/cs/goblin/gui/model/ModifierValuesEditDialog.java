@@ -36,7 +36,7 @@ import uk.ac.manchester.cs.goblin.model.*;
 /**
  * @author Colin Puleston
  */
-class DynamicAttributeValuesEditDialog extends GDialog {
+class ModifierValuesEditDialog extends GDialog {
 
 	static private final long serialVersionUID = -1;
 
@@ -72,11 +72,11 @@ class DynamicAttributeValuesEditDialog extends GDialog {
 		}
 	}
 
-	DynamicAttributeValuesEditDialog(DynamicAttribute attribute) {
+	ModifierValuesEditDialog(Modifier modifier) {
 
 		super(TITLE, true);
 
-		hierarchyTree = createHierarchyTree(attribute);
+		hierarchyTree = createHierarchyTree(modifier);
 
 		setPreferredSize(WINDOW_SIZE);
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
@@ -94,8 +94,8 @@ class DynamicAttributeValuesEditDialog extends GDialog {
 		return panel;
 	}
 
-	private HierarchyTree createHierarchyTree(DynamicAttribute attribute) {
+	private HierarchyTree createHierarchyTree(Modifier modifier) {
 
-		return new HierarchyTree(attribute.getRootTargetConcept().getHierarchy());
+		return new HierarchyTree(modifier.getRootTargetConcept().getHierarchy());
 	}
 }

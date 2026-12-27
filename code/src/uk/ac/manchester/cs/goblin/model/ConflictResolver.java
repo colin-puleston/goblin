@@ -195,22 +195,22 @@ class ConflictResolver {
 
 			List<Constraint> orphaneds = new ArrayList<Constraint>();
 
-			for (DynamicAttribute attr : getPotentialOrphanParentAttributes(newParent)) {
+			for (Modifier modifier : getPotentialOrphanParentModifiers(newParent)) {
 
-				orphaneds.addAll(concept.getConstraintsDownwards(attr));
+				orphaneds.addAll(concept.getConstraintsDownwards(modifier));
 			}
 
 			return orphaneds;
 		}
 
-		private List<DynamicAttribute> getPotentialOrphanParentAttributes(Concept newParent) {
+		private List<Modifier> getPotentialOrphanParentModifiers(Concept newParent) {
 
-			List<DynamicAttribute> attrs = new ArrayList<DynamicAttribute>();
+			List<Modifier> modifiers = new ArrayList<Modifier>();
 
-			attrs.addAll(concept.getParent().getDynamicAttributesUpwards());
-			attrs.removeAll(newParent.getDynamicAttributesUpwards());
+			modifiers.addAll(concept.getParent().getModifiersUpwards());
+			modifiers.removeAll(newParent.getModifiersUpwards());
 
-			return attrs;
+			return modifiers;
 		}
 	}
 

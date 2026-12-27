@@ -31,8 +31,8 @@ public abstract class Concept {
 	private ConceptTracker parent;
 	private ConceptTrackerSet children = new ConceptTrackerSet();
 
-	private AttributeTrackerSet dynamicAttributes = new AttributeTrackerSet();
-	private AttributeTrackerSet inwardDynamicAttributes = new AttributeTrackerSet();
+	private ModifierTrackerSet modifiers = new ModifierTrackerSet();
+	private ModifierTrackerSet inwardModifiers = new ModifierTrackerSet();
 
 	private ConstraintTrackerSet constraints = new ConstraintTrackerSet();
 	private ConstraintTrackerSet inwardConstraints = new ConstraintTrackerSet();
@@ -245,25 +245,25 @@ public abstract class Concept {
 		return child;
 	}
 
-	public DynamicAttribute addDynamicAttribute(EntityId attrId, EntityId rootTargetConceptId) {
+	public Modifier addModifier(EntityId modifierId, EntityId rootTargetConceptId) {
 
-		Hierarchy targets = getModel().createDynamicValueHierarchy(rootTargetConceptId);
+		Hierarchy targets = getModel().createModifierValueHierarchy(rootTargetConceptId);
 
-		return addDynamicAttribute(attrId, targets.getRootConcept());
+		return addModifier(modifierId, targets.getRootConcept());
 	}
 
-	public DynamicAttribute addDynamicAttribute(EntityId attrId, Concept rootTargetConcept) {
+	public Modifier addModifier(EntityId modifierId, Concept rootTargetConcept) {
 
-		if (applicableDynamicAttribute(attrId)) {
+		if (applicableModifier(modifierId)) {
 
-			throw new RuntimeException("Dynamic attribute already exists: " + attrId);
+			throw new RuntimeException("Modifier already exists: " + modifierId);
 		}
 
-		DynamicAttribute attribute = new DynamicAttribute(attrId, this, rootTargetConcept);
+		Modifier modifier = new Modifier(modifierId, this, rootTargetConcept);
 
-		if (attribute.add()) {
+		if (modifier.add()) {
 
-			return attribute;
+			return modifier;
 		}
 
 		return null;
@@ -398,7 +398,7 @@ public abstract class Concept {
 		List<Attribute> attributes = new ArrayList<Attribute>();
 
 		attributes.addAll(hierarchy.getCoreAttributes());
-		attributes.addAll(getDynamicAttributesUpwards());
+		attributes.addAll(getModifiersUpwards());
 
 		return attributes;
 	}
@@ -408,16 +408,16 @@ public abstract class Concept {
 		List<Attribute> attributes = new ArrayList<Attribute>();
 
 		attributes.addAll(hierarchy.getInwardCoreAttributes());
-		attributes.addAll(getInwardDynamicAttributesUpwards());
+		attributes.addAll(getInwardModifiersUpwards());
 
 		return attributes;
 	}
 
-	public boolean applicableDynamicAttribute(EntityId attrId) {
+	public boolean applicableModifier(EntityId modifierId) {
 
-		for (DynamicAttribute attribute : dynamicAttributes.getDynamicAttributes()) {
+		for (Modifier modifier : modifiers.getEntities()) {
 
-			if (attribute.getAttributeId().equals(attrId)) {
+			if (modifier.getModifierId().equals(modifierId)) {
 
 				return true;
 			}
@@ -428,7 +428,7 @@ public abstract class Concept {
 			return false;
 		}
 
-		return getParent().applicableDynamicAttribute(attrId);
+		return getParent().applicableModifier(modifierId);
 	}
 
 	public List<Constraint> getConstraints() {
@@ -576,31 +576,31 @@ public abstract class Concept {
 		return null;
 	}
 
-	void addDynamicAttribute(DynamicAttribute attribute) {
+	void addModifier(Modifier modifier) {
 
-		Concept rootTarget = attribute.getRootTargetConcept();
-		Constraint rootConstraint = attribute.getRootConstraint() ;
+		Concept rootTarget = modifier.getRootTargetConcept();
+		Constraint rootConstraint = modifier.getRootConstraint() ;
 
-		dynamicAttributes.add(attribute);
-		rootTarget.inwardDynamicAttributes.add(attribute);
+		modifiers.add(modifier);
+		rootTarget.inwardModifiers.add(modifier);
 
 		addConstraintNoListenerPoll(rootConstraint);
 
-		hierarchy.onAddedDynamicAttribute(attribute);
+		hierarchy.onAddedModifier(modifier);
 		onOutwardConstraintAdded(rootConstraint);
 	}
 
-	void removeDynamicAttribute(DynamicAttribute attribute) {
+	void removeModifier(Modifier modifier) {
 
-		Concept rootTarget = attribute.getRootTargetConcept();
-		Constraint rootConstraint = attribute.getRootConstraint() ;
+		Concept rootTarget = modifier.getRootTargetConcept();
+		Constraint rootConstraint = modifier.getRootConstraint() ;
 
-		dynamicAttributes.remove(attribute);
-		rootTarget.inwardDynamicAttributes.remove(attribute);
+		modifiers.remove(modifier);
+		rootTarget.inwardModifiers.remove(modifier);
 
 		removeConstraintNoListenerPoll(rootConstraint);
 
-		hierarchy.onRemovedDynamicAttribute(attribute);
+		hierarchy.onRemovedModifier(modifier);
 		onOutwardConstraintRemoved(rootConstraint);
 	}
 
@@ -641,27 +641,27 @@ public abstract class Concept {
 		return null;
 	}
 
-	boolean hasDynamicAttribute(DynamicAttribute attribute) {
+	boolean hasModifier(Modifier modifier) {
 
-		return dynamicAttributes.containsEntity(attribute);
+		return modifiers.containsEntity(modifier);
 	}
 
-	List<DynamicAttribute> getDynamicAttributesUpwards() {
+	List<Modifier> getModifiersUpwards() {
 
-		List<DynamicAttribute> attributes = new ArrayList<DynamicAttribute>();
+		List<Modifier> collected = new ArrayList<Modifier>();
 
-		collectDynamicAttributesUpwards(attributes);
+		collectModifiersUpwards(collected);
 
-		return attributes;
+		return collected;
 	}
 
-	List<DynamicAttribute> getDynamicAttributesDownwards() {
+	List<Modifier> getModifiersDownwards() {
 
-		List<DynamicAttribute> attributes = new ArrayList<DynamicAttribute>();
+		List<Modifier> collected = new ArrayList<Modifier>();
 
-		collectDynamicAttributesDownwards(attributes);
+		collectModifiersDownwards(collected);
 
-		return attributes;
+		return collected;
 	}
 
 	List<Constraint> getConstraintsDownwards(Attribute attribute) {
@@ -796,42 +796,42 @@ public abstract class Concept {
 		return getModel().getConflictResolver().checkConceptMove(this, newParent);
 	}
 
-	private List<DynamicAttribute> getInwardDynamicAttributesUpwards() {
+	private List<Modifier> getInwardModifiersUpwards() {
 
-		List<DynamicAttribute> attributes = new ArrayList<DynamicAttribute>();
+		List<Modifier> collected = new ArrayList<Modifier>();
 
-		collectInwardDynamicAttributesUpwards(attributes);
+		collectInwardModifiersUpwards(collected);
 
-		return attributes;
+		return collected;
 	}
 
-	private void collectDynamicAttributesUpwards(List<DynamicAttribute> attributes) {
+	private void collectModifiersUpwards(List<Modifier> collected) {
 
 		if (!isRoot()) {
 
-			getParent().collectDynamicAttributesUpwards(attributes);
+			getParent().collectModifiersUpwards(collected);
 		}
 
-		attributes.addAll(dynamicAttributes.getDynamicAttributes());
+		collected.addAll(modifiers.getEntities());
 	}
 
-	private void collectInwardDynamicAttributesUpwards(List<DynamicAttribute> attributes) {
+	private void collectInwardModifiersUpwards(List<Modifier> collected) {
 
 		if (!isRoot()) {
 
-			getParent().collectInwardDynamicAttributesUpwards(attributes);
+			getParent().collectInwardModifiersUpwards(collected);
 		}
 
-		attributes.addAll(inwardDynamicAttributes.getDynamicAttributes());
+		collected.addAll(inwardModifiers.getEntities());
 	}
 
-	private void collectDynamicAttributesDownwards(List<DynamicAttribute> attributes) {
+	private void collectModifiersDownwards(List<Modifier> collected) {
 
-		attributes.addAll(dynamicAttributes.getDynamicAttributes());
+		collected.addAll(modifiers.getEntities());
 
 		for (Concept child : getChildren()) {
 
-			child.collectDynamicAttributesDownwards(attributes);
+			child.collectModifiersDownwards(collected);
 		}
 	}
 

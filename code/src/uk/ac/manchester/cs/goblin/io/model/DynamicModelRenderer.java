@@ -19,7 +19,7 @@ class DynamicModelRenderer {
 
 	private AnchoredConstraintClassIRIs anchoredConstraintClassIRIs;
 
-	private Set<Hierarchy> renderedDynamicValueHierarchies = new HashSet<Hierarchy>();
+	private Set<Hierarchy> renderedModifierValueHierarchies = new HashSet<Hierarchy>();
 
 	private class ConstraintRenderer extends AttributeVisitor {
 
@@ -53,9 +53,9 @@ class DynamicModelRenderer {
 			}
 		}
 
-		public void visit(DynamicAttribute attribute) {
+		public void visit(Modifier modifier) {
 
-			renderLinkingPropertyConstraint(attribute.getAttributeId());
+			renderLinkingPropertyConstraint(modifier.getModifierId());
 		}
 
 		ConstraintRenderer(Constraint constraint) {
@@ -123,20 +123,20 @@ class DynamicModelRenderer {
 				renderHierarchy(hierarchy);
 			}
 
-			if (hierarchy.dynamicAttributesEnabled()) {
+			if (hierarchy.modifiersEnabled()) {
 
-				renderDynamicValueHierarchies(hierarchy);
+				renderModifierValueHierarchies(hierarchy);
 			}
 		}
 	}
 
-	private void renderDynamicValueHierarchies(Hierarchy coreHierarchy) {
+	private void renderModifierValueHierarchies(Hierarchy coreHierarchy) {
 
-		for (DynamicAttribute attribute : coreHierarchy.getDynamicAttributes()) {
+		for (Modifier modifier : coreHierarchy.getModifiers()) {
 
-			Hierarchy valueHierarchy = attribute.getRootTargetConcept().getHierarchy();
+			Hierarchy valueHierarchy = modifier.getRootTargetConcept().getHierarchy();
 
-			if (renderedDynamicValueHierarchies.add(valueHierarchy)) {
+			if (renderedModifierValueHierarchies.add(valueHierarchy)) {
 
 				renderHierarchy(valueHierarchy);
 			}

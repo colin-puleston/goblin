@@ -42,7 +42,7 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 
 	private RootConceptId rootConceptId = new RootConceptId();
 	private ExtensibilityOption extensibilityOption = new ExtensibilityOption();
-	private DynamicAttrConstraintsOption dynamicAttrConstraintsOption = new DynamicAttrConstraintsOption();
+	private ModifierConstraintsOption modifierConstraintsOption = new ModifierConstraintsOption();
 
 	private class RootConceptId extends ConceptIdValue {
 
@@ -92,7 +92,7 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 		}
 	}
 
-	private class DynamicAttrConstraintsOption extends EnumValue<ConstraintsOption> {
+	private class ModifierConstraintsOption extends EnumValue<ConstraintsOption> {
 
 		String getTitle() {
 
@@ -101,7 +101,7 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 
 		void initialise(CoreHierarchyConfig hierarchy) {
 
-			initialise(hierarchy.getDynamicAttributeConstraintsOption());
+			initialise(hierarchy.getModifierConstraintsOption());
 		}
 
 		ConstraintsOption[] getOptions() {
@@ -121,7 +121,7 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 
 			rootConceptId.initialise(hierarchy);
 			extensibilityOption.initialise(hierarchy);
-			dynamicAttrConstraintsOption.initialise(hierarchy);
+			modifierConstraintsOption.initialise(hierarchy);
 		}
 	}
 
@@ -148,13 +148,13 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 		section.addHierarchy(
 			rootConceptId.get(),
 			extensibilityOption.get(),
-			dynamicAttrConstraintsOption.get());
+			modifierConstraintsOption.get());
 	}
 
 	void updateHierarchy(CoreHierarchyConfig config) {
 
 		config.resetRootConceptId(rootConceptId.get());
 		config.resetExtensibility(extensibilityOption.get());
-		config.resetDynamicAttributeConstraintsOption(dynamicAttrConstraintsOption.get());
+		config.resetModifierConstraintsOption(modifierConstraintsOption.get());
 	}
 }

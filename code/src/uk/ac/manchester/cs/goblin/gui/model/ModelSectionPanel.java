@@ -55,11 +55,11 @@ class ModelSectionPanel extends ArrayPanel<Hierarchy> {
 			displayAttribute = location.getEditedAttributeOrNull();
 		}
 
-		LocationDisplay(Hierarchy coreHierarchy, DynamicAttribute dynamicAttribute) {
+		LocationDisplay(Hierarchy coreHierarchy, Modifier modifier) {
 
 			displayHierarchy = coreHierarchy;
-			displayConcept = dynamicAttribute.getRootSourceConcept();
-			displayAttribute = dynamicAttribute;
+			displayConcept = modifier.getRootSourceConcept();
+			displayAttribute = modifier;
 		}
 
 		void displayLocation() {
@@ -151,13 +151,13 @@ class ModelSectionPanel extends ArrayPanel<Hierarchy> {
 				return new LocationDisplay(location);
 			}
 
-			for (DynamicAttribute attribute : coreHierarchy.getDynamicAttributes()) {
+			for (Modifier modifier : coreHierarchy.getModifiers()) {
 
-				Hierarchy valuesHierarchy = attribute.getRootTargetConcept().getHierarchy();
+				Hierarchy valuesHierarchy = modifier.getRootTargetConcept().getHierarchy();
 
 				if (valuesHierarchy.equals(edHierarchy)) {
 
-					return new LocationDisplay(coreHierarchy, attribute);
+					return new LocationDisplay(coreHierarchy, modifier);
 				}
 			}
 		}

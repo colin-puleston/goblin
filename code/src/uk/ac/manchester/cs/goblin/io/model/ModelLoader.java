@@ -204,16 +204,16 @@ class ModelLoader {
 		}
 	}
 
-	private class DynamicAttributeLoader {
+	private class ModifierLoader {
 
-		private Set<EntityId> loadedAttributeIds = new HashSet<EntityId>();
+		private Set<EntityId> loadedModifierIds = new HashSet<EntityId>();
 
 		private class ClassAttributeLoader
 						extends
 							TypeRestrictionReader<OWLObjectAllValuesFrom> {
 
 			private Concept source;
-			private List<EntityId> localAttributeIds = new ArrayList<EntityId>();
+			private List<EntityId> localModifierIds = new ArrayList<EntityId>();
 
 			ClassAttributeLoader(Concept source, OWLClass sourceCls) {
 
@@ -230,27 +230,27 @@ class ModelLoader {
 
 					Concept target = extractSingleConceptFromFiller(restriction);
 
-					source.addDynamicAttribute(localAttributeIds.get(i++), target);
+					source.addModifier(localModifierIds.get(i++), target);
 				}
 
-				return localAttributeIds;
+				return localModifierIds;
 			}
 
 			boolean requiredProperty(OWLObjectProperty property) {
 
-				EntityId attrId = getEntityId(property);
+				EntityId modId = getEntityId(property);
 
-				if (!attrId.dynamicId() || loadedAttributeIds.contains(attrId)) {
+				if (!modId.dynamicId() || loadedModifierIds.contains(modId)) {
 
 					return false;
 				}
 
-				if (localAttributeIds.contains(attrId)) {
+				if (localModifierIds.contains(modId)) {
 
-					throw createDuplicateAttributeIdException(attrId);
+					throw createDuplicateModifierIdException(modId);
 				}
 
-				localAttributeIds.add(attrId);
+				localModifierIds.add(modId);
 
 				return true;
 			}
@@ -280,18 +280,18 @@ class ModelLoader {
 
 			private Hierarchy createValueHierarchy(EntityId rootConceptId) {
 
-				return model.createDynamicValueHierarchy(rootConceptId);
+				return model.createModifierValueHierarchy(rootConceptId);
 			}
 
-			private InternalLoadException createDuplicateAttributeIdException(EntityId attrId) {
+			private InternalLoadException createDuplicateModifierIdException(EntityId modId) {
 
 				return new InternalLoadException(
-							"Dynamic attribute already defined for property: "
-							+ attrId + ", on concept: " + getSourceClass());
+							"Modifier already defined for property: "
+							+ modId + ", on concept: " + getSourceClass());
 			}
 		}
 
-		DynamicAttributeLoader(Hierarchy hierarchy) {
+		ModifierLoader(Hierarchy hierarchy) {
 
 			Concept root = hierarchy.getRootConcept();
 
@@ -300,16 +300,16 @@ class ModelLoader {
 
 		private void loadFrom(Concept concept, OWLClass cls) {
 
-			Collection<EntityId> localAttributeIds = loadFor(concept, cls);
+			Collection<EntityId> localModifierIds = loadFor(concept, cls);
 
-			loadedAttributeIds.addAll(localAttributeIds);
+			loadedModifierIds.addAll(localModifierIds);
 
 			for (OWLClass subCls : getSubClasses(cls, true)) {
 
 				loadFrom(dynamicClassesToConcepts.get(subCls), subCls);
 			}
 
-			loadedAttributeIds.removeAll(localAttributeIds);
+			loadedModifierIds.removeAll(localModifierIds);
 		}
 
 		private Collection<EntityId> loadFor(Concept concept, OWLClass cls) {
@@ -350,12 +350,12 @@ class ModelLoader {
 			}
 		}
 
-		public void visit(DynamicAttribute attribute) {
+		public void visit(Modifier modifier) {
 
-			OWLClass rootSource = getDynamicClass(attribute.getRootSourceConcept());
-			OWLObjectProperty linkingProp = getDynamicObjectProperty(attribute.getAttributeId());
+			OWLClass rootSource = getDynamicClass(modifier.getRootSourceConcept());
+			OWLObjectProperty linkingProp = getModifierProperty(modifier.getModifierId());
 
-			loadLinkingPropertyConstraints(attribute, rootSource, linkingProp);
+			loadLinkingPropertyConstraints(modifier, rootSource, linkingProp);
 		}
 
 		private void loadLinkingPropertyConstraints(
@@ -656,12 +656,11 @@ class ModelLoader {
 		try {
 
 			loadConcepts();
-			loadDynamicAttributes();
+			loadModifiers();
 			loadConstraints();
 		}
 		catch (InternalLoadException e) {
 
-			e.printStackTrace();
 			throw new BadDynamicOntologyException(e);
 		}
 
@@ -693,13 +692,13 @@ class ModelLoader {
 		}
 	}
 
-	private void loadDynamicAttributes() {
+	private void loadModifiers() {
 
 		for (Hierarchy hierarchy : model.getCoreHierarchies()) {
 
-			if (hierarchy.dynamicAttributesEnabled()) {
+			if (hierarchy.modifiersEnabled()) {
 
-				new DynamicAttributeLoader(hierarchy);
+				new ModifierLoader(hierarchy);
 			}
 		}
 	}
@@ -782,7 +781,7 @@ class ModelLoader {
 		return ontology.getClass(getDynamicIRI(id));
 	}
 
-	private OWLObjectProperty getDynamicObjectProperty(EntityId id) {
+	private OWLObjectProperty getModifierProperty(EntityId id) {
 
 		return ontology.getObjectProperty(getDynamicIRI(id));
 	}

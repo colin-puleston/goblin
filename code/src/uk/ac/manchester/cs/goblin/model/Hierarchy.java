@@ -19,7 +19,7 @@ public abstract class Hierarchy {
 		this.label = label;
 	}
 
-	public abstract void setDynamicAttributeConstraints(ConstraintsOption constraintsOption);
+	public abstract void setModifierConstraints(ConstraintsOption constraintsOption);
 
 	public abstract void addCoreAttribute(Attribute attribute);
 
@@ -73,7 +73,7 @@ public abstract class Hierarchy {
 
 	public boolean potentiallyHasAttributes() {
 
-		return hasCoreAttributes() || dynamicAttributesEnabled();
+		return hasCoreAttributes() || modifiersEnabled();
 	}
 
 	public abstract List<Attribute> getAllAttributes();
@@ -99,17 +99,17 @@ public abstract class Hierarchy {
 		return new ArrayList<Attribute>(inwardCoreAttributes);
 	}
 
-	public boolean dynamicAttributesEnabled() {
+	public boolean modifiersEnabled() {
 
 		return false;
 	}
 
-	public boolean hasDynamicAttributes() {
+	public boolean hasModifiers() {
 
 		return false;
 	}
 
-	public List<DynamicAttribute> getDynamicAttributes() {
+	public List<Modifier> getModifiers() {
 
 		return Collections.emptyList();
 	}
@@ -129,11 +129,11 @@ public abstract class Hierarchy {
 		inwardCoreAttributes.add(attribute);
 	}
 
-	abstract ConstraintsOption getDynamicAttributeConstraintsOption();
+	abstract ConstraintsOption getModifierConstraintsOption();
 
-	abstract void onAddedDynamicAttribute(DynamicAttribute attribute);
+	abstract void onAddedModifier(Modifier modifier);
 
-	abstract void onRemovedDynamicAttribute(DynamicAttribute attribute);
+	abstract void onRemovedModifier(Modifier modifier);
 
 	abstract boolean autoGenSource();
 

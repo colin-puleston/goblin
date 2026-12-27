@@ -46,9 +46,9 @@ abstract class EditableId<L extends EditableIdListener> {
 		this.listeners = listeners;
 	}
 
-	void resetId(EntityId attrId) {
+	void resetId(EntityId newId) {
 
-		editActions.perform(createReplaceIdAction(attrId));
+		editActions.perform(createReplaceIdAction(newId));
 	}
 
 	void addListener(L listener) {

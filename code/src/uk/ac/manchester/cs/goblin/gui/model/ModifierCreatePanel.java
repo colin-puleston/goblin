@@ -37,7 +37,7 @@ import uk.ac.manchester.cs.goblin.gui.util.*;
 /**
  * @author Colin Puleston
  */
-class DynamicAttributeCreatePanel extends JPanel {
+class ModifierCreatePanel extends JPanel {
 
 	static private final long serialVersionUID = -1;
 
@@ -86,19 +86,19 @@ class DynamicAttributeCreatePanel extends JPanel {
 
 		protected void doButtonThing() {
 
-			EntityId attrId = checkObtainAttributeId();
+			EntityId modifierId = checkObtainModifierId();
 
-			if (attrId != null) {
+			if (modifierId != null) {
 
 				Concept source = getSelectedConcept();
 
-				if (source.applicableDynamicAttribute(attrId)) {
+				if (source.applicableModifier(modifierId)) {
 
 					showAttributeAlreadyExistsMessage(source);
 				}
 				else {
 
-					checkCreateAttribute(source, attrId);
+					checkCreateAttribute(source, modifierId);
 
 					buttonEnabler.updateEnabling();
 				}
@@ -124,11 +124,11 @@ class DynamicAttributeCreatePanel extends JPanel {
 			return getSelectedConcept() != null;
 		}
 
-		abstract void checkCreateAttribute(Concept source, EntityId attrId);
+		abstract void checkCreateAttribute(Concept source, EntityId modifierId);
 
-		private EntityId checkObtainAttributeId() {
+		private EntityId checkObtainModifierId() {
 
-			return new AttributeIdInputter(this, null).getInputOrNull();
+			return new ModifierIdInputter(this, null).getInputOrNull();
 		}
 
 		private void showAttributeAlreadyExistsMessage(Concept source) {
@@ -148,20 +148,20 @@ class DynamicAttributeCreatePanel extends JPanel {
 			super(NEW_VALUES_DESCRIPTOR);
 		}
 
-		void checkCreateAttribute(Concept source, EntityId attrId) {
+		void checkCreateAttribute(Concept source, EntityId modifierId) {
 
-			EntityId rootTargetId = createRootTargetConceptId(attrId, source);
-			DynamicAttribute attribute = source.addDynamicAttribute(attrId, rootTargetId);
+			EntityId rootTargetId = createRootTargetConceptId(modifierId, source);
+			Modifier modifier = source.addModifier(modifierId, rootTargetId);
 
-			if (attribute != null) {
+			if (modifier != null) {
 
-				new DynamicAttributeValuesEditDialog(attribute);
+				new ModifierValuesEditDialog(modifier);
 			}
 		}
 
-		private EntityId createRootTargetConceptId(EntityId attrId, Concept source) {
+		private EntityId createRootTargetConceptId(EntityId modifierId, Concept source) {
 
-			String name = createRootTargetConceptName(attrId, source);
+			String name = createRootTargetConceptName(modifierId, source);
 			EntityId id = new DynamicId(name);
 
 			int suffix = 0;
@@ -174,12 +174,12 @@ class DynamicAttributeCreatePanel extends JPanel {
 			return id;
 		}
 
-		private String createRootTargetConceptName(EntityId attrId, Concept source) {
+		private String createRootTargetConceptName(EntityId modifierId, Concept source) {
 
 			return String.format(
 					NEW_ROOT_TARGET_CONCEPT_NAME_FORMAT,
 					source.getConceptId().getName(),
-					attrId.getName());
+					modifierId.getName());
 		}
 	}
 
@@ -194,29 +194,29 @@ class DynamicAttributeCreatePanel extends JPanel {
 
 		boolean enabled() {
 
-			return super.enabled() && existingDynamicAttributes();
+			return super.enabled() && existingModifiers();
 		}
 
-		void checkCreateAttribute(Concept source, EntityId attrId) {
+		void checkCreateAttribute(Concept source, EntityId modifierId) {
 
 			Hierarchy valuesHierarchy = getLinkedValuesHierarchy(source);
 
 			if (valuesHierarchy != null) {
 
-				source.addDynamicAttribute(attrId, valuesHierarchy.getRootConcept());
+				source.addModifier(modifierId, valuesHierarchy.getRootConcept());
 			}
 		}
 
 		private Hierarchy getLinkedValuesHierarchy(Concept source) {
 
-			return new DynamicAttributeLinkedValuesSelector(source).getSelectedValuesHierarchy();
+			return new ModifierLinkedValuesSelector(source).getSelectedValuesHierarchy();
 		}
 
-		private boolean existingDynamicAttributes() {
+		private boolean existingModifiers() {
 
 			for (Hierarchy hierarchy : getHierarchy().getModel().getCoreHierarchies()) {
 
-				if (hierarchy.hasDynamicAttributes()) {
+				if (hierarchy.hasModifiers()) {
 
 					return true;
 				}
@@ -226,7 +226,7 @@ class DynamicAttributeCreatePanel extends JPanel {
 		}
 	}
 
-	DynamicAttributeCreatePanel(HierarchyTree hierarchyTree) {
+	ModifierCreatePanel(HierarchyTree hierarchyTree) {
 
 		super(new BorderLayout());
 

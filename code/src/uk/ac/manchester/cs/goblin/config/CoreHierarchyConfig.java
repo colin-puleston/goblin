@@ -14,7 +14,7 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 
 	private DataField<EntityId> rootConceptId;
 	private DataField<Extensibility> extensibility;
-	private DataField<ConstraintsOption> dynamicAttributeConstraintsOption;
+	private DataField<ConstraintsOption> modifierConstraintsOption;
 
 	private DataArray<CoreAttributeConfig> coreAttributes = new DataArray<CoreAttributeConfig>();
 
@@ -30,9 +30,9 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 		extensibility.set(value);
 	}
 
-	public void resetDynamicAttributeConstraintsOption(ConstraintsOption option) {
+	public void resetModifierConstraintsOption(ConstraintsOption option) {
 
-		dynamicAttributeConstraintsOption.set(option);
+		modifierConstraintsOption.set(option);
 	}
 
 	public SimpleAttributeConfig addSimpleAttribute(
@@ -105,9 +105,9 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 		return extensibility.get();
 	}
 
-	public ConstraintsOption getDynamicAttributeConstraintsOption() {
+	public ConstraintsOption getModifierConstraintsOption() {
 
-		return dynamicAttributeConstraintsOption.get();
+		return modifierConstraintsOption.get();
 	}
 
 	public boolean hasCoreAttributes() {
@@ -129,15 +129,15 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 		ModelSectionConfig section,
 		EntityId rootConceptId,
 		Extensibility extensibility,
-		ConstraintsOption dynamicAttributeConstraintsOption) {
+		ConstraintsOption modifierConstraintsOption) {
 
 		super(rootConceptId.getLabel());
 
 		this.section = new DataField<ModelSectionConfig>(section);
 		this.rootConceptId = new DataField<EntityId>(rootConceptId);
 		this.extensibility = new DataField<Extensibility>(extensibility);
-		this.dynamicAttributeConstraintsOption
-				= new DataField<ConstraintsOption>(dynamicAttributeConstraintsOption);
+		this.modifierConstraintsOption
+				= new DataField<ConstraintsOption>(modifierConstraintsOption);
 
 		checkValidExtensibility(extensibility);
 	}
@@ -147,7 +147,7 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 		CoreHierarchy hierarchy = new CoreHierarchy(model, rootConceptId.get(), getLabel());
 
 		hierarchy.setExtensibility(extensibility.get());
-		hierarchy.setDynamicAttributeConstraints(dynamicAttributeConstraintsOption.get());
+		hierarchy.setModifierConstraints(modifierConstraintsOption.get());
 
 		return hierarchy;
 	}
