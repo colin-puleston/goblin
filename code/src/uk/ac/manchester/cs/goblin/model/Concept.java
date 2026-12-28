@@ -585,9 +585,7 @@ public abstract class Concept {
 		rootTarget.inwardModifiers.add(modifier);
 
 		addConstraintNoListenerPoll(rootConstraint);
-
-		hierarchy.onAddedModifier(modifier);
-		onOutwardConstraintAdded(rootConstraint);
+		onModifierAdded(modifier);
 	}
 
 	void removeModifier(Modifier modifier) {
@@ -599,9 +597,7 @@ public abstract class Concept {
 		rootTarget.inwardModifiers.remove(modifier);
 
 		removeConstraintNoListenerPoll(rootConstraint);
-
-		hierarchy.onRemovedModifier(modifier);
-		onOutwardConstraintRemoved(rootConstraint);
+		onModifierRemoved(modifier);
 	}
 
 	void addConstraint(Constraint constraint) {
@@ -874,6 +870,26 @@ public abstract class Concept {
 
 			listener.onChildAdded(child);
 		}
+	}
+
+	private void onModifierAdded(Modifier modifier) {
+
+		for (ConceptListener listener : copyListeners()) {
+
+			listener.onModifierAdded(modifier);
+		}
+
+		hierarchy.onModifierAdded(modifier);
+	}
+
+	private void onModifierRemoved(Modifier modifier) {
+
+		for (ConceptListener listener : copyListeners()) {
+
+			listener.onModifierRemoved(modifier);
+		}
+
+		hierarchy.onModifierRemoved(modifier);
 	}
 
 	private void onConstraintAdded(Constraint constraint, boolean outward) {

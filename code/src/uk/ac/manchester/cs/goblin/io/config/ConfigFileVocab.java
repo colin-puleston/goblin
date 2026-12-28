@@ -25,7 +25,7 @@ class ConfigFileVocab {
 
 	static final String ROOT_CONCEPT_ATTR = "rootConcept";
 	static final String EXTENSIBILITY_ATTR = "extensibility";
-	static final String MODIFIER_CONSTRAINTS_OPT_ATTR = "modifierConstraints";
+	static final String MODIFIERS_ENABLED_ATTR = "modifiersEnabled";
 
 	static final String ROOT_TARGET_CONCEPT_ATTR = "rootTargetConcept";
 	static final String LINKING_PROPERTY_ATTR = "linkingProperty";

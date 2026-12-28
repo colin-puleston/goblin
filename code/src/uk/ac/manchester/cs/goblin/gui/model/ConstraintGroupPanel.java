@@ -573,6 +573,12 @@ class ConstraintGroupPanel extends JPanel {
 		public void onChildAdded(Concept child) {
 		}
 
+		public void onModifierAdded(Modifier modifier) {
+		}
+
+		public void onModifierRemoved(Modifier modifier) {
+		}
+
 		public void onConstraintAdded(Constraint constraint, boolean outward) {
 		}
 

@@ -16,13 +16,13 @@ public class ModelSectionConfig extends LabelledConfigObject<ModelSectionConfig>
 	public CoreHierarchyConfig addHierarchy(
 									EntityId rootConceptId,
 									Extensibility extensibility,
-									ConstraintsOption modifierConstraintsOption) {
+									boolean modifiersEnabled) {
 
 		CoreHierarchyConfig hierarchy = new CoreHierarchyConfig(
 												this,
 												rootConceptId,
 												extensibility,
-												modifierConstraintsOption);
+												modifiersEnabled);
 
 		hierarchies.add(hierarchy);
 

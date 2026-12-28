@@ -93,7 +93,7 @@ public class Modifier extends Attribute {
 
 	public ConstraintsOption getConstraintsOption() {
 
-		return getRootSourceConcept().getHierarchy().getModifierConstraintsOption();
+		return ConstraintsOption.VALID_VALUES_ONLY;
 	}
 
 	public boolean currentlyActive() {
@@ -101,16 +101,16 @@ public class Modifier extends Attribute {
 		return getRootSourceConcept().hasModifier(this);
 	}
 
+	protected AutoGenSpec getAutoGenSpec() {
+
+		return AutoGenSpec.NO_AUTOGEN;
+	}
+
 	Modifier(EntityId modifierId, Concept rootSourceConcept, Concept rootTargetConcept) {
 
 		super(rootSourceConcept, rootTargetConcept);
 
 		this.modifierId = new ModifierId(modifierId);
-	}
-
-	protected AutoGenSpec getAutoGenSpec() {
-
-		throw new Error("Method should never be invoked!");
 	}
 
 	boolean add() {

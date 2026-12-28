@@ -14,7 +14,7 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 
 	private DataField<EntityId> rootConceptId;
 	private DataField<Extensibility> extensibility;
-	private DataField<ConstraintsOption> modifierConstraintsOption;
+	private DataField<Boolean> modifiersEnabled;
 
 	private DataArray<CoreAttributeConfig> coreAttributes = new DataArray<CoreAttributeConfig>();
 
@@ -30,9 +30,9 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 		extensibility.set(value);
 	}
 
-	public void resetModifierConstraintsOption(ConstraintsOption option) {
+	public void resetModifiersEnabled(boolean value) {
 
-		modifierConstraintsOption.set(option);
+		modifiersEnabled.set(value);
 	}
 
 	public SimpleAttributeConfig addSimpleAttribute(
@@ -105,9 +105,9 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 		return extensibility.get();
 	}
 
-	public ConstraintsOption getModifierConstraintsOption() {
+	public boolean modifiersEnabled() {
 
-		return modifierConstraintsOption.get();
+		return modifiersEnabled.get();
 	}
 
 	public boolean hasCoreAttributes() {
@@ -129,15 +129,14 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 		ModelSectionConfig section,
 		EntityId rootConceptId,
 		Extensibility extensibility,
-		ConstraintsOption modifierConstraintsOption) {
+		boolean modifiersEnabled) {
 
 		super(rootConceptId.getLabel());
 
 		this.section = new DataField<ModelSectionConfig>(section);
 		this.rootConceptId = new DataField<EntityId>(rootConceptId);
 		this.extensibility = new DataField<Extensibility>(extensibility);
-		this.modifierConstraintsOption
-				= new DataField<ConstraintsOption>(modifierConstraintsOption);
+		this.modifiersEnabled = new DataField<Boolean>(modifiersEnabled);
 
 		checkValidExtensibility(extensibility);
 	}
@@ -147,7 +146,7 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 		CoreHierarchy hierarchy = new CoreHierarchy(model, rootConceptId.get(), getLabel());
 
 		hierarchy.setExtensibility(extensibility.get());
-		hierarchy.setModifierConstraints(modifierConstraintsOption.get());
+		hierarchy.setModifiersEnabled(modifiersEnabled.get());
 
 		return hierarchy;
 	}

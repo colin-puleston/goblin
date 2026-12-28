@@ -8,7 +8,7 @@ import java.util.*;
 public class CoreHierarchy extends Hierarchy {
 
 	private Extensibility extensibility = Extensibility.NONE;
-	private ConstraintsOption modifierConstraintsOption = ConstraintsOption.NONE;
+	private boolean modifiersEnabled = false;
 
 	private List<Attribute> coreAttributes = new ArrayList<Attribute>();
 	private List<Attribute> autoGenAttributes = new ArrayList<Attribute>();
@@ -20,14 +20,14 @@ public class CoreHierarchy extends Hierarchy {
 		super(model, rootConceptId, label);
 	}
 
-	public void setExtensibility(Extensibility extensibility) {
+	public void setExtensibility(Extensibility value) {
 
-		this.extensibility = extensibility;
+		extensibility = value;
 	}
 
-	public void setModifierConstraints(ConstraintsOption option) {
+	public void setModifiersEnabled(boolean value) {
 
-		modifierConstraintsOption = option;
+		modifiersEnabled = value;
 	}
 
 	public void addCoreAttribute(Attribute attribute) {
@@ -86,7 +86,7 @@ public class CoreHierarchy extends Hierarchy {
 
 	public boolean modifiersEnabled() {
 
-		return modifierConstraintsOption != ConstraintsOption.NONE;
+		return modifiersEnabled;
 	}
 
 	public boolean hasModifiers() {
@@ -120,24 +120,19 @@ public class CoreHierarchy extends Hierarchy {
 		}
 	}
 
-	ConstraintsOption getModifierConstraintsOption() {
-
-		return modifierConstraintsOption;
-	}
-
-	void onAddedModifier(Modifier modifier) {
+	void onModifierAdded(Modifier modifier) {
 
 		for (HierarchyListener listener : copyListeners()) {
 
-			listener.onAddedModifier(modifier);
+			listener.onModifierAdded(modifier);
 		}
 	}
 
-	void onRemovedModifier(Modifier modifier) {
+	void onModifierRemoved(Modifier modifier) {
 
 		for (HierarchyListener listener : copyListeners()) {
 
-			listener.onRemovedModifier(modifier);
+			listener.onModifierRemoved(modifier);
 		}
 	}
 

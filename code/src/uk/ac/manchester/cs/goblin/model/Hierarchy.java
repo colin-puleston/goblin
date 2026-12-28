@@ -19,7 +19,7 @@ public abstract class Hierarchy {
 		this.label = label;
 	}
 
-	public abstract void setModifierConstraints(ConstraintsOption constraintsOption);
+	public abstract void setModifiersEnabled(boolean value);
 
 	public abstract void addCoreAttribute(Attribute attribute);
 
@@ -99,20 +99,11 @@ public abstract class Hierarchy {
 		return new ArrayList<Attribute>(inwardCoreAttributes);
 	}
 
-	public boolean modifiersEnabled() {
+	public abstract boolean modifiersEnabled();
 
-		return false;
-	}
+	public abstract boolean hasModifiers();
 
-	public boolean hasModifiers() {
-
-		return false;
-	}
-
-	public List<Modifier> getModifiers() {
-
-		return Collections.emptyList();
-	}
+	public abstract List<Modifier> getModifiers();
 
 	Hierarchy(Model model, EntityId rootConceptId, String label) {
 
@@ -129,11 +120,9 @@ public abstract class Hierarchy {
 		inwardCoreAttributes.add(attribute);
 	}
 
-	abstract ConstraintsOption getModifierConstraintsOption();
+	abstract void onModifierAdded(Modifier modifier);
 
-	abstract void onAddedModifier(Modifier modifier);
-
-	abstract void onRemovedModifier(Modifier modifier);
+	abstract void onModifierRemoved(Modifier modifier);
 
 	abstract boolean autoGenSource();
 

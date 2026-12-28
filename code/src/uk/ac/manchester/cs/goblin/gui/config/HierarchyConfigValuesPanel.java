@@ -42,7 +42,22 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 
 	private RootConceptId rootConceptId = new RootConceptId();
 	private ExtensibilityOption extensibilityOption = new ExtensibilityOption();
-	private ModifierConstraintsOption modifierConstraintsOption = new ModifierConstraintsOption();
+	private ModifiersEnabledOption modifiersEnabledOption = new ModifiersEnabledOption();
+
+	private enum ModifiersEnabled {
+
+		ENABLED, NOT_ENABLED;
+
+		static ModifiersEnabled getCurrentFor(CoreHierarchyConfig hierarchy) {
+
+			return hierarchy.modifiersEnabled() ? ENABLED : NOT_ENABLED;
+		}
+
+		boolean enabled() {
+
+			return this == ENABLED;
+		}
+	}
 
 	private class RootConceptId extends ConceptIdValue {
 
@@ -78,7 +93,7 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 
 		String getTitle() {
 
-			return "Hierarchy-extensibility option";
+			return "Hierarchy extensibility";
 		}
 
 		void initialise(CoreHierarchyConfig hierarchy) {
@@ -92,21 +107,21 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 		}
 	}
 
-	private class ModifierConstraintsOption extends EnumValue<ConstraintsOption> {
+	private class ModifiersEnabledOption extends EnumValue<ModifiersEnabled> {
 
 		String getTitle() {
 
-			return "Dynamic-attribute constraints option";
+			return "Modifiers enabled";
 		}
 
 		void initialise(CoreHierarchyConfig hierarchy) {
 
-			initialise(hierarchy.getModifierConstraintsOption());
+			initialise(ModifiersEnabled.getCurrentFor(hierarchy));
 		}
 
-		ConstraintsOption[] getOptions() {
+		ModifiersEnabled[] getOptions() {
 
-			return ConstraintsOption.values();
+			return ModifiersEnabled.values();
 		}
 	}
 
@@ -121,7 +136,7 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 
 			rootConceptId.initialise(hierarchy);
 			extensibilityOption.initialise(hierarchy);
-			modifierConstraintsOption.initialise(hierarchy);
+			modifiersEnabledOption.initialise(hierarchy);
 		}
 	}
 
@@ -148,13 +163,13 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 		section.addHierarchy(
 			rootConceptId.get(),
 			extensibilityOption.get(),
-			modifierConstraintsOption.get());
+			modifiersEnabledOption.get().enabled());
 	}
 
 	void updateHierarchy(CoreHierarchyConfig config) {
 
 		config.resetRootConceptId(rootConceptId.get());
 		config.resetExtensibility(extensibilityOption.get());
-		config.resetModifierConstraintsOption(modifierConstraintsOption.get());
+		config.resetModifiersEnabled(modifiersEnabledOption.get().enabled());
 	}
 }

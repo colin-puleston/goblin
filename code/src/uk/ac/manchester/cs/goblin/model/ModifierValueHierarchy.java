@@ -7,12 +7,12 @@ import java.util.*;
  */
 class ModifierValueHierarchy extends Hierarchy {
 
-	public void addCoreAttribute(Attribute attribute) {
+	public void setModifiersEnabled(boolean value) {
 
 		throw createNotModifierValuesOpException();
 	}
 
-	public void setModifierConstraints(ConstraintsOption constraintsOption) {
+	public void addCoreAttribute(Attribute attribute) {
 
 		throw createNotModifierValuesOpException();
 	}
@@ -57,6 +57,21 @@ class ModifierValueHierarchy extends Hierarchy {
 		throw createNotModifierValuesOpException();
 	}
 
+	public boolean modifiersEnabled() {
+
+		return false;
+	}
+
+	public boolean hasModifiers() {
+
+		return false;
+	}
+
+	public List<Modifier> getModifiers() {
+
+		return Collections.emptyList();
+	}
+
 	ModifierValueHierarchy(Model model, EntityId rootConceptId) {
 
 		super(model, rootConceptId, rootConceptId.getLabel());
@@ -67,17 +82,12 @@ class ModifierValueHierarchy extends Hierarchy {
 		return new RootDynamicConcept(this, rootConceptId);
 	}
 
-	ConstraintsOption getModifierConstraintsOption() {
+	void onModifierAdded(Modifier modifier) {
 
 		throw createNotModifierValuesOpException();
 	}
 
-	void onAddedModifier(Modifier modifier) {
-
-		throw createNotModifierValuesOpException();
-	}
-
-	void onRemovedModifier(Modifier modifier) {
+	void onModifierRemoved(Modifier modifier) {
 
 		throw createNotModifierValuesOpException();
 	}

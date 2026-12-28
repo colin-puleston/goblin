@@ -101,14 +101,14 @@ class AttributesPanel extends ArrayPanel<Attribute> {
 
 		private Modifier modifier;
 
-		public void onAddedModifier(Modifier modifier) {
+		public void onModifierAdded(Modifier modifier) {
 
 			repopulate();
 
 			setSelectedIndex(getTabCount() - 1);
 		}
 
-		public void onRemovedModifier(Modifier modifier) {
+		public void onModifierRemoved(Modifier modifier) {
 
 			repopulate();
 		}
@@ -173,9 +173,9 @@ class AttributesPanel extends ArrayPanel<Attribute> {
 
 	protected void onRemoved(Attribute attribute) {
 
-		Modifier dynAttr = (Modifier)attribute;
+		Modifier modifier = (Modifier)attribute;
 
-		dynAttr.removeIdListenersOfType(ModifierLabelUpdater.class);
+		modifier.removeIdListenersOfType(ModifierLabelUpdater.class);
 	}
 
 	protected boolean requiresItalicizedLabel(Attribute attribute) {

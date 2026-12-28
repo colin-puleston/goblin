@@ -41,11 +41,11 @@ class ModifierCreatePanel extends JPanel {
 
 	static private final long serialVersionUID = -1;
 
-	static private final String TITLE = "Create dynamic attribute...";
+	static private final String TITLE = "Add modifier attribute";
 
-	static private final String BUTTON_LABEL_FORMAT = "...with %s values...";
-	static private final String NEW_VALUES_DESCRIPTOR = "new";
-	static private final String LINKED_VALUES_DESCRIPTOR = "linked";
+	static private final String BUTTON_LABEL_FORMAT = "%s values...";
+	static private final String NEW_VALUES_DESCRIPTOR = "New";
+	static private final String LINKED_VALUES_DESCRIPTOR = "Linked";
 
 	static private final String NEW_ROOT_TARGET_CONCEPT_NAME_FORMAT = "%s-%s-value";
 

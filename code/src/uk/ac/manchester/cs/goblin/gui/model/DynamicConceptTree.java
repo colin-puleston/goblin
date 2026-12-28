@@ -55,6 +55,16 @@ abstract class DynamicConceptTree extends ConceptTree {
 				expand();
 			}
 
+			public void onModifierAdded(Modifier modifier) {
+
+				onConstraintsUpdated();
+			}
+
+			public void onModifierRemoved(Modifier modifier) {
+
+				onConstraintsUpdated();
+			}
+
 			public void onConstraintAdded(Constraint constraint, boolean outward) {
 
 				onConstraintsUpdated();
