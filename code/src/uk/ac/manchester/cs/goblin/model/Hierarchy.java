@@ -19,14 +19,6 @@ public abstract class Hierarchy {
 		this.label = label;
 	}
 
-	public abstract void setModifiersEnabled(boolean value);
-
-	public abstract void addCoreAttribute(Attribute attribute);
-
-	public abstract void addListener(HierarchyListener listener);
-
-	public abstract void removeListener(HierarchyListener listener);
-
 	public Model getModel() {
 
 		return model;
@@ -71,23 +63,11 @@ public abstract class Hierarchy {
 		return rootConcept.lookForConceptDownwards(conceptId);
 	}
 
-	public boolean potentiallyHasAttributes() {
+	public abstract boolean potentiallyHasAttributes();
 
-		return hasCoreAttributes() || modifiersEnabled();
-	}
-
-	public abstract List<Attribute> getAllAttributes();
-
-	public abstract boolean hasCoreAttributes();
+	public abstract boolean potentiallyHasInwardAttributes();
 
 	public abstract List<Attribute> getCoreAttributes();
-
-	public abstract Attribute getCoreAttribute(String label);
-
-	public boolean potentiallyHasInwardAttributes() {
-
-		return hasInwardCoreAttributes();
-	}
 
 	public boolean hasInwardCoreAttributes() {
 
@@ -98,12 +78,6 @@ public abstract class Hierarchy {
 
 		return new ArrayList<Attribute>(inwardCoreAttributes);
 	}
-
-	public abstract boolean modifiersEnabled();
-
-	public abstract boolean hasModifiers();
-
-	public abstract List<Modifier> getModifiers();
 
 	Hierarchy(Model model, EntityId rootConceptId, String label) {
 

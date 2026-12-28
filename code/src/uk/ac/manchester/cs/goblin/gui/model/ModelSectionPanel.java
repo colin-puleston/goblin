@@ -165,7 +165,7 @@ class ModelSectionPanel extends ArrayPanel<CoreHierarchy> {
 		return null;
 	}
 
-	private String getTitleSuffix(Hierarchy hierarchy) {
+	private String getTitleSuffix(CoreHierarchy hierarchy) {
 
 		String suffix = "";
 

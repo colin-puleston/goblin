@@ -7,24 +7,14 @@ import java.util.*;
  */
 class ModifierValueHierarchy extends Hierarchy {
 
-	public void setModifiersEnabled(boolean value) {
+	public Extensibility getExtensibility() {
 
-		throw createNotModifierValuesOpException();
+		return Extensibility.ANY;
 	}
 
-	public void addCoreAttribute(Attribute attribute) {
+	public boolean potentiallyHasAttributes() {
 
-		throw createNotModifierValuesOpException();
-	}
-
-	public void addListener(HierarchyListener listener) {
-
-		throw createNotModifierValuesOpException();
-	}
-
-	public void removeListener(HierarchyListener listener) {
-
-		throw createNotModifierValuesOpException();
+		return false;
 	}
 
 	public boolean potentiallyHasInwardAttributes() {
@@ -32,42 +22,7 @@ class ModifierValueHierarchy extends Hierarchy {
 		return true;
 	}
 
-	public Extensibility getExtensibility() {
-
-		return Extensibility.ANY;
-	}
-
-	public List<Attribute> getAllAttributes() {
-
-		return Collections.emptyList();
-	}
-
-	public boolean hasCoreAttributes() {
-
-		return false;
-	}
-
 	public List<Attribute> getCoreAttributes() {
-
-		return Collections.emptyList();
-	}
-
-	public Attribute getCoreAttribute(String label) {
-
-		throw createNotModifierValuesOpException();
-	}
-
-	public boolean modifiersEnabled() {
-
-		return false;
-	}
-
-	public boolean hasModifiers() {
-
-		return false;
-	}
-
-	public List<Modifier> getModifiers() {
 
 		return Collections.emptyList();
 	}
@@ -94,7 +49,7 @@ class ModifierValueHierarchy extends Hierarchy {
 
 	boolean autoGenSource() {
 
-		throw createNotModifierValuesOpException();
+		return false;
 	}
 
 	List<Attribute> getAutoGenAttributes() {
@@ -109,6 +64,6 @@ class ModifierValueHierarchy extends Hierarchy {
 
 	private RuntimeException createNotModifierValuesOpException() {
 
-		return new RuntimeException("Illegal operation on dynamic-value hierarchy: " + getLabel());
+		return new RuntimeException("Illegal operation on modifier-value hierarchy");
 	}
 }

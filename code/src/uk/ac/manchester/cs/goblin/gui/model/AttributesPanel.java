@@ -44,7 +44,8 @@ class AttributesPanel extends ArrayPanel<Attribute> {
 
 	static private final String CONSTRAINTS_TITLE = "Constraints";
 
-	private HierarchyTree hierarchyTree;
+	private CoreHierarchy coreHierarchy;
+	private HierarchyTree coreHierarchyTree;
 
 	private boolean updatingConceptSelection = false;
 
@@ -69,11 +70,11 @@ class AttributesPanel extends ArrayPanel<Attribute> {
 
 			if (index != -1) {
 
-				List<Attribute> attributes = getHierarchy().getAllAttributes();
+				List<Attribute> attributes = coreHierarchy.getAllAttributes();
 
 				if (attributes.size() > index) {
 
-					hierarchyTree.setAttributeSelection(attributes.get(index));
+					coreHierarchyTree.setAttributeSelection(attributes.get(index));
 				}
 			}
 		}
@@ -93,7 +94,7 @@ class AttributesPanel extends ArrayPanel<Attribute> {
 
 		ConceptSelectionDrivenRepopulator() {
 
-			hierarchyTree.addNodeSelectionListener(this);
+			coreHierarchyTree.addNodeSelectionListener(this);
 		}
 	}
 
@@ -115,7 +116,7 @@ class AttributesPanel extends ArrayPanel<Attribute> {
 
 		ModifierOpsDrivenRepopulator() {
 
-			getHierarchy().addListener(this);
+			coreHierarchy.addListener(this);
 		}
 	}
 
@@ -142,7 +143,7 @@ class AttributesPanel extends ArrayPanel<Attribute> {
 
 		return concept != null
 				? concept.getApplicableAttributes()
-				: getHierarchy().getCoreAttributes();
+				: coreHierarchy.getCoreAttributes();
 	}
 
 	protected String getTitle(Attribute attribute) {
@@ -183,13 +184,14 @@ class AttributesPanel extends ArrayPanel<Attribute> {
 		return attribute.modifierAttribute();
 	}
 
-	AttributesPanel(HierarchyTree hierarchyTree) {
+	AttributesPanel(CoreHierarchy coreHierarchy, HierarchyTree coreHierarchyTree) {
 
 		super(JTabbedPane.LEFT);
 
-		this.hierarchyTree = hierarchyTree;
+		this.coreHierarchy = coreHierarchy;
+		this.coreHierarchyTree = coreHierarchyTree;
 
-		if (getHierarchy().potentiallyHasAttributes()) {
+		if (coreHierarchy.potentiallyHasAttributes()) {
 
 			new HierarchyTreeUpdater();
 
@@ -207,16 +209,11 @@ class AttributesPanel extends ArrayPanel<Attribute> {
 
 	private JComponent createConstraintsPanel(Attribute attribute) {
 
-		return new ConstraintGroupPanel(attribute, hierarchyTree, getSelectedConcept());
-	}
-
-	private Hierarchy getHierarchy() {
-
-		return hierarchyTree.getHierarchy();
+		return new ConstraintGroupPanel(attribute, coreHierarchyTree, getSelectedConcept());
 	}
 
 	private Concept getSelectedConcept() {
 
-		return hierarchyTree.getSelectedConcept();
+		return coreHierarchyTree.getSelectedConcept();
 	}
 }

@@ -43,14 +43,17 @@ class CoreHierarchyPanel extends GSplitPane {
 	static private final String TREE_TITLE = "Core hierarchy";
 	static private final String ATTRIBUTES_TITLE = "Attributes";
 
-	private HierarchyTree hierarchyTree;
+	private CoreHierarchy coreHierarchy;
+
+	private HierarchyTree coreHierarchyTree;
 	private AttributesPanel attributesEditPanel;
 
-	CoreHierarchyPanel(Hierarchy hierarchy) {
+	CoreHierarchyPanel(CoreHierarchy coreHierarchy) {
 
-		hierarchyTree = new HierarchyTree(hierarchy);
+		this.coreHierarchy = coreHierarchy;
 
-		attributesEditPanel = new AttributesPanel(hierarchyTree);
+		coreHierarchyTree = new HierarchyTree(coreHierarchy);
+		attributesEditPanel = new AttributesPanel(coreHierarchy, coreHierarchyTree);
 
 		setLeftComponent(createTreeComponent());
 		setRightComponent(createAttributesComponent());
@@ -58,8 +61,8 @@ class CoreHierarchyPanel extends GSplitPane {
 
 	void selectConcept(Concept concept) {
 
-		hierarchyTree.clearSelection();
-		hierarchyTree.selectConcept(concept);
+		coreHierarchyTree.clearSelection();
+		coreHierarchyTree.selectConcept(concept);
 	}
 
 	void selectAttribute(Attribute attribute) {
@@ -69,7 +72,7 @@ class CoreHierarchyPanel extends GSplitPane {
 
 	private JComponent createTreeComponent() {
 
-		return TitledPanels.create(new HierarchyTreePanel(hierarchyTree), TREE_TITLE);
+		return TitledPanels.create(new HierarchyTreePanel(coreHierarchyTree), TREE_TITLE);
 	}
 
 	private JComponent createAttributesComponent() {
@@ -80,9 +83,9 @@ class CoreHierarchyPanel extends GSplitPane {
 
 		panel.add(attributesEditPanel, BorderLayout.CENTER);
 
-		if (hierarchyTree.getHierarchy().modifiersEnabled()) {
+		if (coreHierarchy.modifiersEnabled()) {
 
-			panel.add(new ModifierCreatePanel(hierarchyTree), BorderLayout.SOUTH);
+			panel.add(new ModifierCreatePanel(coreHierarchyTree), BorderLayout.SOUTH);
 		}
 
 		return panel;

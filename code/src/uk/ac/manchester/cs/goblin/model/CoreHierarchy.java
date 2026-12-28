@@ -52,6 +52,11 @@ public class CoreHierarchy extends Hierarchy {
 		return extensibility;
 	}
 
+	public boolean modifiersEnabled() {
+
+		return modifiersEnabled;
+	}
+
 	public List<Attribute> getAllAttributes() {
 
 		List<Attribute> attributes = getCoreAttributes();
@@ -84,9 +89,14 @@ public class CoreHierarchy extends Hierarchy {
 		throw new RuntimeException("Cannot find core-attribute: " + label);
 	}
 
-	public boolean modifiersEnabled() {
+	public boolean potentiallyHasAttributes() {
 
-		return modifiersEnabled;
+		return hasCoreAttributes() || modifiersEnabled();
+	}
+
+	public boolean potentiallyHasInwardAttributes() {
+
+		return hasInwardCoreAttributes();
 	}
 
 	public boolean hasModifiers() {

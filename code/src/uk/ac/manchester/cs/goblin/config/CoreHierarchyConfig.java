@@ -151,7 +151,7 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 		return hierarchy;
 	}
 
-	void addCoreAttributes(Hierarchy createdHierarchy) {
+	void addCoreAttributes(CoreHierarchy createdHierarchy) {
 
 		Model createdModel = createdHierarchy.getModel();
 
