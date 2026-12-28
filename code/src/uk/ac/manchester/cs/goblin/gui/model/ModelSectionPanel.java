@@ -34,7 +34,7 @@ import uk.ac.manchester.cs.goblin.gui.util.*;
 /**
  * @author Colin Puleston
  */
-class ModelSectionPanel extends ArrayPanel<Hierarchy> {
+class ModelSectionPanel extends ArrayPanel<CoreHierarchy> {
 
 	static private final long serialVersionUID = -1;
 
@@ -44,18 +44,18 @@ class ModelSectionPanel extends ArrayPanel<Hierarchy> {
 
 	private class LocationDisplay {
 
-		private Hierarchy displayHierarchy;
+		private CoreHierarchy displayHierarchy;
 		private Concept displayConcept;
 		private Attribute displayAttribute;
 
-		LocationDisplay(ModelEditLocation location) {
+		LocationDisplay(CoreHierarchy coreHierarchy, ModelEditLocation location) {
 
-			displayHierarchy = location.getEditedHierarchy();
+			displayHierarchy = coreHierarchy;
 			displayConcept = location.getEditedConceptOrNull();
 			displayAttribute = location.getEditedAttributeOrNull();
 		}
 
-		LocationDisplay(Hierarchy coreHierarchy, Modifier modifier) {
+		LocationDisplay(CoreHierarchy coreHierarchy, Modifier modifier) {
 
 			displayHierarchy = coreHierarchy;
 			displayConcept = modifier.getRootSourceConcept();
@@ -85,12 +85,12 @@ class ModelSectionPanel extends ArrayPanel<Hierarchy> {
 		}
 	}
 
-	protected List<Hierarchy> getSources() {
+	protected List<CoreHierarchy> getSources() {
 
 		return section.getCoreHierarchies();
 	}
 
-	protected String getTitle(Hierarchy hierarchy) {
+	protected String getTitle(CoreHierarchy hierarchy) {
 
 		String title = hierarchy.getLabel();
 		String suffix = getTitleSuffix(hierarchy);
@@ -103,7 +103,7 @@ class ModelSectionPanel extends ArrayPanel<Hierarchy> {
 		return title;
 	}
 
-	protected JComponent createComponent(Hierarchy hierarchy) {
+	protected JComponent createComponent(CoreHierarchy hierarchy) {
 
 		CoreHierarchyPanel panel = new CoreHierarchyPanel(hierarchy);
 
@@ -144,11 +144,11 @@ class ModelSectionPanel extends ArrayPanel<Hierarchy> {
 
 		Hierarchy edHierarchy = location.getEditedHierarchy();
 
-		for (Hierarchy coreHierarchy : section.getCoreHierarchies()) {
+		for (CoreHierarchy coreHierarchy : section.getCoreHierarchies()) {
 
 			if (coreHierarchy.equals(edHierarchy)) {
 
-				return new LocationDisplay(location);
+				return new LocationDisplay(coreHierarchy, location);
 			}
 
 			for (Modifier modifier : coreHierarchy.getModifiers()) {

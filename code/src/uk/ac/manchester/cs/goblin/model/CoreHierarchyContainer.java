@@ -7,11 +7,11 @@ import java.util.*;
  */
 public abstract class CoreHierarchyContainer {
 
-	private List<Hierarchy> hierarchies = new ArrayList<Hierarchy>();
+	private List<CoreHierarchy> hierarchies = new ArrayList<CoreHierarchy>();
 
-	public List<Hierarchy> getCoreHierarchies() {
+	public List<CoreHierarchy> getCoreHierarchies() {
 
-		return new ArrayList<Hierarchy>(hierarchies);
+		return new ArrayList<CoreHierarchy>(hierarchies);
 	}
 
 	public boolean containsConcept(EntityId conceptId) {
@@ -33,7 +33,7 @@ public abstract class CoreHierarchyContainer {
 
 	public Concept lookForConcept(EntityId conceptId) {
 
-		for (Hierarchy hierarchy : hierarchies) {
+		for (CoreHierarchy hierarchy : hierarchies) {
 
 			Concept concept = hierarchy.lookForConcept(conceptId);
 
@@ -46,7 +46,7 @@ public abstract class CoreHierarchyContainer {
 		return null;
 	}
 
-	void addHierarchy(Hierarchy hierarchy) {
+	void addHierarchy(CoreHierarchy hierarchy) {
 
 		hierarchies.add(hierarchy);
 	}

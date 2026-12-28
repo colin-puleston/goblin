@@ -116,7 +116,7 @@ class DynamicModelRenderer {
 
 	private void renderDynamicHierarchies(Model model) {
 
-		for (Hierarchy hierarchy : model.getCoreHierarchies()) {
+		for (CoreHierarchy hierarchy : model.getCoreHierarchies()) {
 
 			if (!hierarchy.getExtensibility().none()) {
 
@@ -130,7 +130,7 @@ class DynamicModelRenderer {
 		}
 	}
 
-	private void renderModifierValueHierarchies(Hierarchy coreHierarchy) {
+	private void renderModifierValueHierarchies(CoreHierarchy coreHierarchy) {
 
 		for (Modifier modifier : coreHierarchy.getModifiers()) {
 

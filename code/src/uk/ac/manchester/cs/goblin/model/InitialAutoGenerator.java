@@ -206,7 +206,7 @@ class InitialAutoGenerator {
 
 	InitialAutoGenerator(Model model) {
 
-		List<Hierarchy> hierarchies = model.getCoreHierarchies();
+		List<CoreHierarchy> hierarchies = model.getCoreHierarchies();
 
 		while (!hierarchies.isEmpty()) {
 
@@ -219,11 +219,11 @@ class InitialAutoGenerator {
 		return results;
 	}
 
-	private List<Hierarchy> performInitialisationPass(List<Hierarchy> hierarchies) {
+	private List<CoreHierarchy> performInitialisationPass(List<CoreHierarchy> hierarchies) {
 
-		List<Hierarchy> updatedHierarchies = new ArrayList<Hierarchy>();
+		List<CoreHierarchy> updatedHierarchies = new ArrayList<CoreHierarchy>();
 
-		for (Hierarchy hierarchy : hierarchies) {
+		for (CoreHierarchy hierarchy : hierarchies) {
 
 			if (checkUpdateHierarchy(hierarchy)) {
 
@@ -234,7 +234,7 @@ class InitialAutoGenerator {
 		return updatedHierarchies;
 	}
 
-	private boolean checkUpdateHierarchy(Hierarchy hierarchy) {
+	private boolean checkUpdateHierarchy(CoreHierarchy hierarchy) {
 
 		boolean hierarchyUpdates = false;
 

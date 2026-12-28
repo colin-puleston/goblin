@@ -100,7 +100,8 @@ public class ModelSectionConfig extends LabelledConfigObject<ModelSectionConfig>
 
 	void addCoreAttributes(ModelSection createdSection) {
 
-		Iterator<Hierarchy> createdHierarchies = createdSection.getCoreHierarchies().iterator();
+		Iterator<CoreHierarchy> createdHierarchies
+			= createdSection.getCoreHierarchies().iterator();
 
 		for (CoreHierarchyConfig hierarchy : hierarchies.get()) {
 

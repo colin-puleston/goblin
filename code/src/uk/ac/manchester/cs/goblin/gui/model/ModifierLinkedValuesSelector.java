@@ -164,7 +164,7 @@ class ModifierLinkedValuesSelector extends GDialog {
 
 			for (ModelSection section : localHierarchy.getModel().getSections()) {
 
-				for (Hierarchy hierarchy : section.getCoreHierarchies()) {
+				for (CoreHierarchy hierarchy : section.getCoreHierarchies()) {
 
 					for (Modifier modifier : hierarchy.getModifiers()) {
 
@@ -224,7 +224,7 @@ class ModifierLinkedValuesSelector extends GDialog {
 
 		for (ModelSection section : localHierarchy.getModel().getSections()) {
 
-			for (Hierarchy hierarchy : section.getCoreHierarchies()) {
+			for (CoreHierarchy hierarchy : section.getCoreHierarchies()) {
 
 				if (hierarchy == localHierarchy) {
 

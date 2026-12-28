@@ -214,7 +214,7 @@ class ModifierCreatePanel extends JPanel {
 
 		private boolean existingModifiers() {
 
-			for (Hierarchy hierarchy : getHierarchy().getModel().getCoreHierarchies()) {
+			for (CoreHierarchy hierarchy : getHierarchy().getModel().getCoreHierarchies()) {
 
 				if (hierarchy.hasModifiers()) {
 

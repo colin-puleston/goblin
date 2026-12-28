@@ -669,7 +669,7 @@ class ModelLoader {
 
 	private void loadConcepts() {
 
-		for (Hierarchy hierarchy : model.getCoreHierarchies()) {
+		for (CoreHierarchy hierarchy : model.getCoreHierarchies()) {
 
 			Concept root = hierarchy.getRootConcept();
 
@@ -694,7 +694,7 @@ class ModelLoader {
 
 	private void loadModifiers() {
 
-		for (Hierarchy hierarchy : model.getCoreHierarchies()) {
+		for (CoreHierarchy hierarchy : model.getCoreHierarchies()) {
 
 			if (hierarchy.modifiersEnabled()) {
 
@@ -705,7 +705,7 @@ class ModelLoader {
 
 	private void loadConstraints() {
 
-		for (Hierarchy hierarchy : model.getCoreHierarchies()) {
+		for (CoreHierarchy hierarchy : model.getCoreHierarchies()) {
 
 			if (hierarchy.potentiallyHasAttributes()) {
 
