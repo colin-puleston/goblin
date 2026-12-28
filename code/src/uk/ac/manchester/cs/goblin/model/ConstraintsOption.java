@@ -75,6 +75,17 @@ public enum ConstraintsOption {
 					VALID_AND_SINGLE_IMPLIED_VALUES};
 	}
 
+	public String toString() {
+
+		String s = name();
+
+		s = s.replaceAll("_AND_", "-VALUES + ");
+		s = s.replaceAll("_ONLY", "");
+		s = s.replaceAll("_", "-");
+
+		return s;
+	}
+
 	public boolean autoGenOption() {
 
 		return !multiImpliedValues();
