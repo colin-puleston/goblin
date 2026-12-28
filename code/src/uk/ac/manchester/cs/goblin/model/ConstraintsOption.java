@@ -65,22 +65,7 @@ public enum ConstraintsOption {
 
 			return true;
 		}
-	},
-
-	NONE {
-
-		public ConstraintsOption toAutoGenOption() {
-
-			throw new RuntimeException("Cannot convert NONE option to auto-gen option");
-		}
 	};
-
-	static public ConstraintsOption[] coreAttributeOptions() {
-
-		ConstraintsOption[] all = values();
-
-		return Arrays.copyOfRange(all, 0, all.length - 1);
-	}
 
 	static public ConstraintsOption[] autoGenOptions() {
 
@@ -92,7 +77,7 @@ public enum ConstraintsOption {
 
 	public boolean autoGenOption() {
 
-		return this != NONE && !multiImpliedValues();
+		return !multiImpliedValues();
 	}
 
 	public ConstraintsOption toAutoGenOption() {

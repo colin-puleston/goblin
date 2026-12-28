@@ -86,26 +86,17 @@ public abstract class PropertyAttributeConfig extends CoreAttributeConfig {
 
 	private void checkValidConstraintsOption() {
 
-		ConstraintsOption option = constraintsOption.get();
+		if (autoGenSpec.get().autoGenEnabled()) {
 
-		if (option == ConstraintsOption.NONE) {
+			ConstraintsOption option = constraintsOption.get();
 
-			createConstraintsOptionException(option, "");
+			if (!option.autoGenOption()) {
+
+				throw new RuntimeException(
+							" Cannot set constraints option: " + option
+							+ " for attribute \"" + getLabel() + "\""
+							+ ": Incompatible with enabled auto-generation");
+			}
 		}
-
-		if (autoGenSpec.get().autoGenEnabled() && !option.autoGenOption()) {
-
-			createConstraintsOptionException(
-				option,
-				": Incompatible with enabled auto-generation");
-		}
-	}
-
-	private void createConstraintsOptionException(ConstraintsOption option, String extraMsg) {
-
-		throw new RuntimeException(
-					" Cannot set constraints option: " + option
-					+ " for attribute \"" + getLabel() + "\""
-					+ extraMsg);
 	}
 }

@@ -202,7 +202,7 @@ class AttributeConfigValuesPanel extends ConfigObjectValuesPanel {
 					return ConstraintsOption.autoGenOptions();
 				}
 
-				return ConstraintsOption.coreAttributeOptions();
+				return ConstraintsOption.values();
 			}
 		}
 
