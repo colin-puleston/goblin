@@ -16,9 +16,19 @@ public class Model extends CoreHierarchyContainer {
 	private ConceptTracking conceptTracking = new ConceptTracking();
 	private ConflictResolver conflictResolver = new ConflictResolver();
 
-	public void addSection(ModelSection section) {
+	public Model(ModelSpec spec) {
 
-		sections.add(section);
+		List<? extends ModelSectionSpec> sectionSpecs = spec.getSections();
+
+		for (ModelSectionSpec sectionSpec : sectionSpecs) {
+
+			sections.add(new ModelSection(this, sectionSpec));
+		}
+
+		for (int i = 0 ; i < sections.size() ; i++) {
+
+			sections.get(i).addCoreAttributes(sectionSpecs.get(i));
+		}
 	}
 
 	public void setConfirmations(Confirmations confirmations) {

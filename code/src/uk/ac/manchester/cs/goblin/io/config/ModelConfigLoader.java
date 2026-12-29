@@ -34,7 +34,7 @@ class ModelConfigLoader extends ConfigFileVocab {
 
 		void loadAll(ModelSectionConfig section, XNode node) {
 
-			Iterator<CoreHierarchyConfig> hierarchies = section.getHierarchies().iterator();
+			Iterator<CoreHierarchyConfig> hierarchies = section.getCoreHierarchies().iterator();
 
 			for (XNode hierarchyNode : node.getChildren(HIERARCHY_TAG)) {
 
@@ -441,7 +441,7 @@ class ModelConfigLoader extends ConfigFileVocab {
 
 	private void loadHierarchy(ModelSectionConfig section, XNode node) {
 
-		CoreHierarchyConfig hierarchy = section.addHierarchy(
+		CoreHierarchyConfig hierarchy = section.addCoreHierarchy(
 											getRootConceptId(node),
 											getHierarchyExtensibility(node),
 											modifiersEnabled(node));

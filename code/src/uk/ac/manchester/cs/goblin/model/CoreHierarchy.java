@@ -15,28 +15,6 @@ public class CoreHierarchy extends Hierarchy {
 
 	private List<HierarchyListener> listeners = new ArrayList<HierarchyListener>();
 
-	public CoreHierarchy(Model model, EntityId rootConceptId, String label) {
-
-		super(model, rootConceptId, label);
-	}
-
-	public void setExtensibility(Extensibility value) {
-
-		extensibility = value;
-	}
-
-	public void setModifiersEnabled(boolean value) {
-
-		modifiersEnabled = value;
-	}
-
-	public void addCoreAttribute(Attribute attribute) {
-
-		coreAttributes.add(attribute);
-
-		attribute.initialiseAsCoreAttribute();
-	}
-
 	public void addListener(HierarchyListener listener) {
 
 		listeners.add(listener);
@@ -114,6 +92,22 @@ public class CoreHierarchy extends Hierarchy {
 		return Collections.emptyList();
 	}
 
+	CoreHierarchy(Model model, CoreHierarchySpec spec) {
+
+		super(model, spec.getRootConceptId(), spec.getLabel());
+
+		extensibility = spec.getExtensibility();
+		modifiersEnabled = spec.modifiersEnabled();
+	}
+
+	void addCoreAttributes(CoreHierarchySpec spec) {
+
+		for (CoreAttributeSpec attributeSpec : spec.getCoreAttributes()) {
+
+			addCoreAttribute(attributeSpec.createAttribute(getModel()));
+		}
+	}
+
 	RootConcept createRootConcept(EntityId rootConceptId) {
 
 		return new RootCoreConcept(this, rootConceptId);
@@ -161,6 +155,13 @@ public class CoreHierarchy extends Hierarchy {
 		return autoGenSource()
 				? new HierarchyAutoGenerator()
 				: HierarchyActionExtender.NON_EXTENDER;
+	}
+
+	private void addCoreAttribute(Attribute attribute) {
+
+		coreAttributes.add(attribute);
+
+		attribute.initialiseAsCoreAttribute();
 	}
 
 	private List<HierarchyListener> copyListeners() {

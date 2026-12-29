@@ -7,7 +7,7 @@ import uk.ac.manchester.cs.goblin.model.*;
 /**
  * @author Colin Puleston
  */
-public class ModelConfig extends ConfigObject<ModelConfig> {
+public class ModelConfig extends ConfigObject<ModelConfig> implements ModelSpec {
 
 	static private final String SINGLE_SECTION_MODEL_LABEL = "SINGLE SECTION MODEL";
 
@@ -100,7 +100,7 @@ public class ModelConfig extends ConfigObject<ModelConfig> {
 
 		for (ModelSectionConfig section : sections.get()) {
 
-			hierarchies.addAll(section.getHierarchies());
+			hierarchies.addAll(section.getCoreHierarchies());
 		}
 
 		return hierarchies;
@@ -126,21 +126,7 @@ public class ModelConfig extends ConfigObject<ModelConfig> {
 
 	public Model createModel() {
 
-		Model createdModel = new Model();
-
-		for (ModelSectionConfig section : sections.get()) {
-
-			createdModel.addSection(section.createSection(createdModel));
-		}
-
-		Iterator<ModelSection> createdSections = createdModel.getSections().iterator();
-
-		for (ModelSectionConfig section : sections.get()) {
-
-			section.addCoreAttributes(createdSections.next());
-		}
-
-		return createdModel;
+		return new Model(this);
 	}
 
 	ConfigEditLocation createEditLocation() {

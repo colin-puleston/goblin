@@ -8,28 +8,29 @@ import uk.ac.manchester.cs.goblin.model.*;
 /**
  * @author Colin Puleston
  */
-public class ModelSectionConfig extends LabelledConfigObject<ModelSectionConfig> {
+public class ModelSectionConfig
+				extends LabelledConfigObject<ModelSectionConfig>
+				implements ModelSectionSpec {
 
 	private ModelConfig model;
 	private DataArray<CoreHierarchyConfig> hierarchies;
 
-	public CoreHierarchyConfig addHierarchy(
+	public CoreHierarchyConfig addCoreHierarchy(
 									EntityId rootConceptId,
 									Extensibility extensibility,
 									boolean modifiersEnabled) {
 
-		CoreHierarchyConfig hierarchy = new CoreHierarchyConfig(
-												this,
-												rootConceptId,
-												extensibility,
-												modifiersEnabled);
-
-		hierarchies.add(hierarchy);
-
-		return hierarchy;
+		return addCoreHierarchy(
+					new CoreHierarchyConfig(
+						this,
+						rootConceptId,
+						extensibility,
+						modifiersEnabled));
 	}
 
-	public void grabHierarchy(ModelSectionConfig fromSection, CoreHierarchyConfig hierarchy) {
+	public void grabHierarchy(
+					ModelSectionConfig fromSection,
+					CoreHierarchyConfig hierarchy) {
 
 		CompoundEditAction compoundAction = new CompoundEditAction();
 
@@ -68,7 +69,7 @@ public class ModelSectionConfig extends LabelledConfigObject<ModelSectionConfig>
 		return hierarchies.contains(hierarchy);
 	}
 
-	public List<CoreHierarchyConfig> getHierarchies() {
+	public List<CoreHierarchyConfig> getCoreHierarchies() {
 
 		return hierarchies.copy();
 	}
@@ -78,35 +79,15 @@ public class ModelSectionConfig extends LabelledConfigObject<ModelSectionConfig>
 		this(model, label, new ArrayList<CoreHierarchyConfig>());
 	}
 
-	ModelSectionConfig(ModelConfig model, String label, List<CoreHierarchyConfig> hierarchies) {
+	ModelSectionConfig(
+		ModelConfig model,
+		String label,
+		List<CoreHierarchyConfig> hierarchies) {
 
 		super(label);
 
 		this.model = model;
 		this.hierarchies = new DataArray<CoreHierarchyConfig>(hierarchies);
-	}
-
-	ModelSection createSection(Model createdModel) {
-
-		ModelSection createdSection = new ModelSection(createdModel, getLabel());
-
-		for (CoreHierarchyConfig hierarchy : hierarchies.get()) {
-
-			createdSection.addCoreHierarchy(hierarchy.createHierarchy(createdModel));
-		}
-
-		return createdSection;
-	}
-
-	void addCoreAttributes(ModelSection createdSection) {
-
-		Iterator<CoreHierarchy> createdHierarchies
-			= createdSection.getCoreHierarchies().iterator();
-
-		for (CoreHierarchyConfig hierarchy : hierarchies.get()) {
-
-			hierarchy.addCoreAttributes(createdHierarchies.next());
-		}
 	}
 
 	ConfigEditActions getEditActions() {
@@ -117,6 +98,13 @@ public class ModelSectionConfig extends LabelledConfigObject<ModelSectionConfig>
 	ConfigEditLocation createEditLocation() {
 
 		return new ConfigEditLocation(this);
+	}
+
+	private CoreHierarchyConfig addCoreHierarchy(CoreHierarchyConfig hierarchy) {
+
+		hierarchies.add(hierarchy);
+
+		return hierarchy;
 	}
 
 	private void checkTargetHierarchyRemoved(CoreHierarchyConfig removedHierarchy) {

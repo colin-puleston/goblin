@@ -46,7 +46,7 @@ public abstract class CoreHierarchyContainer {
 		return null;
 	}
 
-	void addHierarchy(CoreHierarchy hierarchy) {
+	void addCoreHierarchy(CoreHierarchy hierarchy) {
 
 		hierarchies.add(hierarchy);
 	}

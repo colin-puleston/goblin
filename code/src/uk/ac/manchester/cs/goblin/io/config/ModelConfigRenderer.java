@@ -136,7 +136,7 @@ class ModelConfigRenderer extends ConfigFileVocab {
 
 		renderLabel(node, section.getLabel());
 
-		for (CoreHierarchyConfig hierarchy : section.getHierarchies()) {
+		for (CoreHierarchyConfig hierarchy : section.getCoreHierarchies()) {
 
 			renderHierarchy(hierarchy, node.addChild(HIERARCHY_TAG));
 		}

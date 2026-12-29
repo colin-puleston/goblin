@@ -26,7 +26,7 @@ import uk.ac.manchester.cs.goblin.model.*;
 			AttributeVisitor.this.visit(attribute, config);
 		}
 
-		CoreAttributeVisitInvoker(CoreAttribute attribute) {
+		CoreAttributeVisitInvoker(ConfigCoreAttribute attribute) {
 
 			this.attribute = attribute;
 
@@ -36,9 +36,9 @@ import uk.ac.manchester.cs.goblin.model.*;
 
 	public void visit(Attribute attribute) {
 
-		if (attribute instanceof CoreAttribute) {
+		if (attribute instanceof ConfigCoreAttribute) {
 
-			new CoreAttributeVisitInvoker((CoreAttribute)attribute);
+			new CoreAttributeVisitInvoker((ConfigCoreAttribute)attribute);
 		}
 		else if (attribute instanceof Modifier) {
 

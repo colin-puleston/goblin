@@ -33,6 +33,16 @@ public class HierarchicalAttributeConfig extends CoreAttributeConfig {
 		return linksOption.get();
 	}
 
+	public ConstraintsOption getConstraintsOption() {
+
+		return linksOption.get().toConstraintsOption();
+	}
+
+	public AutoGenSpec getAutoGenSpec() {
+
+		return AutoGenSpec.NO_AUTOGEN;
+	}
+
 	HierarchicalAttributeConfig(
 		CoreHierarchyConfig sourceHierarchy,
 		EntityId rootTargetConceptId,
@@ -46,16 +56,6 @@ public class HierarchicalAttributeConfig extends CoreAttributeConfig {
 		checkValidRootConceptCombo();
 
 		this.linksOption = new DataField<HierarchicalLinksOption>(linksOption);
-	}
-
-	AutoGenSpec getAutoGenSpec() {
-
-		return AutoGenSpec.NO_AUTOGEN;
-	}
-
-	ConstraintsOption getConstraintsOption() {
-
-		return linksOption.get().toConstraintsOption();
 	}
 
 	void accept(CoreAttributeConfigVisitor visitor) {

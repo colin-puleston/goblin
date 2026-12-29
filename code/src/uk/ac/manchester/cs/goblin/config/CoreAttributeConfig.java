@@ -5,7 +5,9 @@ import uk.ac.manchester.cs.goblin.model.*;
 /**
  * @author Colin Puleston
  */
-public abstract class CoreAttributeConfig extends LabelledConfigObject<CoreAttributeConfig> {
+public abstract class CoreAttributeConfig
+						extends LabelledConfigObject<CoreAttributeConfig>
+						implements CoreAttributeSpec {
 
 	private CoreHierarchyConfig sourceHierarchy;
 	private DataField<EntityId> rootTargetConceptId;
@@ -38,6 +40,15 @@ public abstract class CoreAttributeConfig extends LabelledConfigObject<CoreAttri
 	public EntityId getRootTargetConceptId() {
 
 		return rootTargetConceptId.get();
+	}
+
+	public abstract ConstraintsOption getConstraintsOption();
+
+	public abstract AutoGenSpec getAutoGenSpec();
+
+	public CoreAttribute createAttribute(Model model) {
+
+		return new ConfigCoreAttribute(model, this);
 	}
 
 	CoreAttributeConfig(
@@ -75,10 +86,6 @@ public abstract class CoreAttributeConfig extends LabelledConfigObject<CoreAttri
 
 		return getAutoGenSpec().autoGenEnabled();
 	}
-
-	abstract AutoGenSpec getAutoGenSpec();
-
-	abstract ConstraintsOption getConstraintsOption();
 
 	abstract void accept(CoreAttributeConfigVisitor visitor);
 }

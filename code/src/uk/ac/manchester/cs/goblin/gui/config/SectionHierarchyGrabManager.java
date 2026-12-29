@@ -90,7 +90,7 @@ class SectionHierarchyGrabManager {
 
 		boolean process(ModelSectionConfig section) {
 
-			grabbables.addAll(section.getHierarchies());
+			grabbables.addAll(section.getCoreHierarchies());
 
 			return false;
 		}

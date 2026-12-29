@@ -92,7 +92,7 @@ class ModelSectionConfigPanel extends ConfigArrayPanel<CoreHierarchyConfig> {
 
 	protected List<CoreHierarchyConfig> getSources() {
 
-		return section.getHierarchies();
+		return section.getCoreHierarchies();
 	}
 
 	protected String getTitle(CoreHierarchyConfig hierarchy) {

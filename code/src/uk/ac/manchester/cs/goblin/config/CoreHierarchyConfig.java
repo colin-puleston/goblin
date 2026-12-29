@@ -8,7 +8,9 @@ import uk.ac.manchester.cs.goblin.model.*;
 /**
  * @author Colin Puleston
  */
-public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfig> {
+public class CoreHierarchyConfig
+				extends LabelledConfigObject<CoreHierarchyConfig>
+				implements CoreHierarchySpec {
 
 	private DataField<ModelSectionConfig> section;
 
@@ -139,26 +141,6 @@ public class CoreHierarchyConfig extends LabelledConfigObject<CoreHierarchyConfi
 		this.modifiersEnabled = new DataField<Boolean>(modifiersEnabled);
 
 		checkValidExtensibility(extensibility);
-	}
-
-	CoreHierarchy createHierarchy(Model model) {
-
-		CoreHierarchy hierarchy = new CoreHierarchy(model, rootConceptId.get(), getLabel());
-
-		hierarchy.setExtensibility(extensibility.get());
-		hierarchy.setModifiersEnabled(modifiersEnabled.get());
-
-		return hierarchy;
-	}
-
-	void addCoreAttributes(CoreHierarchy createdHierarchy) {
-
-		Model createdModel = createdHierarchy.getModel();
-
-		for (CoreAttributeConfig attribute : coreAttributes.get()) {
-
-			createdHierarchy.addCoreAttribute(new CoreAttribute(createdModel, attribute));
-		}
 	}
 
 	void includeSectionSetAction(CompoundEditAction compoundAction, ModelSectionConfig newSection) {
