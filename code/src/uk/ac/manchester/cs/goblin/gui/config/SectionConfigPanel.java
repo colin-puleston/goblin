@@ -36,14 +36,14 @@ import uk.ac.manchester.cs.goblin.gui.util.*;
 /**
  * @author Colin Puleston
  */
-class ModelSectionConfigPanel extends ConfigArrayPanel<CoreHierarchyConfig> {
+class SectionConfigPanel extends ConfigArrayPanel<CoreHierarchyConfig> {
 
 	static private final long serialVersionUID = -1;
 
 	static private final String ATTRIBUTES_TITLE = "Hierarchy attributes";
 
 	private EditManager editManager;
-	private ModelSectionConfig section;
+	private SectionConfig section;
 
 	private HierarchyEditor hierarchyEditor;
 	private SectionHierarchyGrabManager hierarchyGrabManager;
@@ -140,7 +140,7 @@ class ModelSectionConfigPanel extends ConfigArrayPanel<CoreHierarchyConfig> {
 		return "hierarchy";
 	}
 
-	ModelSectionConfigPanel(EditManager editManager, ModelSectionConfig section) {
+	SectionConfigPanel(EditManager editManager, SectionConfig section) {
 
 		super(section, JTabbedPane.LEFT);
 

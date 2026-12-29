@@ -8,9 +8,9 @@ import uk.ac.manchester.cs.goblin.model.*;
 /**
  * @author Colin Puleston
  */
-public class ModelSectionConfig
-				extends LabelledConfigObject<ModelSectionConfig>
-				implements ModelSectionSpec {
+public class SectionConfig
+				extends LabelledConfigObject<SectionConfig>
+				implements SectionSpec {
 
 	private ModelConfig model;
 	private DataArray<CoreHierarchyConfig> hierarchies;
@@ -28,9 +28,7 @@ public class ModelSectionConfig
 						modifiersEnabled));
 	}
 
-	public void grabHierarchy(
-					ModelSectionConfig fromSection,
-					CoreHierarchyConfig hierarchy) {
+	public void grabHierarchy(SectionConfig fromSection, CoreHierarchyConfig hierarchy) {
 
 		CompoundEditAction compoundAction = new CompoundEditAction();
 
@@ -74,12 +72,12 @@ public class ModelSectionConfig
 		return hierarchies.copy();
 	}
 
-	ModelSectionConfig(ModelConfig model, String label) {
+	SectionConfig(ModelConfig model, String label) {
 
 		this(model, label, new ArrayList<CoreHierarchyConfig>());
 	}
 
-	ModelSectionConfig(
+	SectionConfig(
 		ModelConfig model,
 		String label,
 		List<CoreHierarchyConfig> hierarchies) {

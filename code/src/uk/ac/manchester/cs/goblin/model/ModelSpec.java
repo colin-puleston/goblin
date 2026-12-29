@@ -7,5 +7,5 @@ import java.util.*;
  */
 public interface ModelSpec {
 
-	public List<? extends ModelSectionSpec> getSections();
+	public List<? extends SectionSpec> getSections();
 }

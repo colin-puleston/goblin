@@ -5,7 +5,7 @@ import java.util.*;
 /**
  * @author Colin Puleston
  */
-public interface ModelSectionSpec {
+public interface SectionSpec {
 
 	public String getLabel();
 

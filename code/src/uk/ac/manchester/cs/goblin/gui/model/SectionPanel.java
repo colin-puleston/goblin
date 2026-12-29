@@ -34,11 +34,11 @@ import uk.ac.manchester.cs.goblin.gui.util.*;
 /**
  * @author Colin Puleston
  */
-class ModelSectionPanel extends ArrayPanel<CoreHierarchy> {
+class SectionPanel extends ArrayPanel<CoreHierarchy> {
 
 	static private final long serialVersionUID = -1;
 
-	private ModelSection section;
+	private Section section;
 
 	private List<CoreHierarchyPanel> coreHierarchyPanels = new ArrayList<CoreHierarchyPanel>();
 
@@ -112,7 +112,7 @@ class ModelSectionPanel extends ArrayPanel<CoreHierarchy> {
 		return panel;
 	}
 
-	ModelSectionPanel(ModelSection section) {
+	SectionPanel(Section section) {
 
 		super(JTabbedPane.LEFT);
 

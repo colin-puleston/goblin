@@ -12,7 +12,7 @@ public class CoreHierarchyConfig
 				extends LabelledConfigObject<CoreHierarchyConfig>
 				implements CoreHierarchySpec {
 
-	private DataField<ModelSectionConfig> section;
+	private DataField<SectionConfig> section;
 
 	private DataField<EntityId> rootConceptId;
 	private DataField<Extensibility> extensibility;
@@ -92,7 +92,7 @@ public class CoreHierarchyConfig
 		coreAttributes.reorder(reorderedAttributes);
 	}
 
-	public ModelSectionConfig getSection() {
+	public SectionConfig getSection() {
 
 		return section.get();
 	}
@@ -128,14 +128,14 @@ public class CoreHierarchyConfig
 	}
 
 	CoreHierarchyConfig(
-		ModelSectionConfig section,
+		SectionConfig section,
 		EntityId rootConceptId,
 		Extensibility extensibility,
 		boolean modifiersEnabled) {
 
 		super(rootConceptId.getLabel());
 
-		this.section = new DataField<ModelSectionConfig>(section);
+		this.section = new DataField<SectionConfig>(section);
 		this.rootConceptId = new DataField<EntityId>(rootConceptId);
 		this.extensibility = new DataField<Extensibility>(extensibility);
 		this.modifiersEnabled = new DataField<Boolean>(modifiersEnabled);
@@ -143,7 +143,7 @@ public class CoreHierarchyConfig
 		checkValidExtensibility(extensibility);
 	}
 
-	void includeSectionSetAction(CompoundEditAction compoundAction, ModelSectionConfig newSection) {
+	void includeSectionSetAction(CompoundEditAction compoundAction, SectionConfig newSection) {
 
 		section.includeSetAction(compoundAction, newSection);
 	}

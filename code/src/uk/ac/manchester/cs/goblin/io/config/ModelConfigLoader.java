@@ -32,7 +32,7 @@ class ModelConfigLoader extends ConfigFileVocab {
 
 	private abstract class CoreAttributesLoader {
 
-		void loadAll(ModelSectionConfig section, XNode node) {
+		void loadAll(SectionConfig section, XNode node) {
 
 			Iterator<CoreHierarchyConfig> hierarchies = section.getCoreHierarchies().iterator();
 
@@ -175,7 +175,7 @@ class ModelConfigLoader extends ConfigFileVocab {
 
 	private class SimpleAttributesLoader extends PropertyAttributesLoader {
 
-		SimpleAttributesLoader(ModelSectionConfig section, XNode node) {
+		SimpleAttributesLoader(SectionConfig section, XNode node) {
 
 			loadAll(section, node);
 		}
@@ -204,7 +204,7 @@ class ModelConfigLoader extends ConfigFileVocab {
 
 	private class AnchoredAttributesLoader extends PropertyAttributesLoader {
 
-		AnchoredAttributesLoader(ModelSectionConfig section, XNode node) {
+		AnchoredAttributesLoader(SectionConfig section, XNode node) {
 
 			loadAll(section, node);
 		}
@@ -357,7 +357,7 @@ class ModelConfigLoader extends ConfigFileVocab {
 			}
 		}
 
-		HierarchicalAttributesLoader(ModelSectionConfig section, XNode node) {
+		HierarchicalAttributesLoader(SectionConfig section, XNode node) {
 
 			loadAll(section, node);
 
@@ -431,7 +431,7 @@ class ModelConfigLoader extends ConfigFileVocab {
 		}
 	}
 
-	private void loadHierarchies(ModelSectionConfig section, XNode node) {
+	private void loadHierarchies(SectionConfig section, XNode node) {
 
 		for (XNode hierarchyNode : node.getChildren(HIERARCHY_TAG)) {
 
@@ -439,7 +439,7 @@ class ModelConfigLoader extends ConfigFileVocab {
 		}
 	}
 
-	private void loadHierarchy(ModelSectionConfig section, XNode node) {
+	private void loadHierarchy(SectionConfig section, XNode node) {
 
 		CoreHierarchyConfig hierarchy = section.addCoreHierarchy(
 											getRootConceptId(node),
@@ -456,11 +456,11 @@ class ModelConfigLoader extends ConfigFileVocab {
 
 	private void loadAttributes(XNode rootNode) {
 
-		Iterator<ModelSectionConfig> sections = model.getSections().iterator();
+		Iterator<SectionConfig> sections = model.getSections().iterator();
 
 		for (XNode sectionNode : rootNode.getChildren(SECTION_TAG)) {
 
-			ModelSectionConfig section = sections.next();
+			SectionConfig section = sections.next();
 
 			new SimpleAttributesLoader(section, sectionNode);
 			new AnchoredAttributesLoader(section, sectionNode);
@@ -468,7 +468,7 @@ class ModelConfigLoader extends ConfigFileVocab {
 		}
 	}
 
-	private ModelSectionConfig addSection(XNode node) {
+	private SectionConfig addSection(XNode node) {
 
 		String label = getEntityLabelOrNull(node);
 

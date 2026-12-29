@@ -34,7 +34,7 @@ import uk.ac.manchester.cs.goblin.config.*;
 class SectionHierarchyGrabManager {
 
 	private ModelConfig modelConfig;
-	private ModelSectionConfig grabberSection;
+	private SectionConfig grabberSection;
 
 	private GrabEnabler grabEnabler = new GrabEnabler();
 
@@ -57,7 +57,7 @@ class SectionHierarchyGrabManager {
 
 		boolean processAll() {
 
-			for (ModelSectionConfig section : modelConfig.getSections()) {
+			for (SectionConfig section : modelConfig.getSections()) {
 
 				if (section != grabberSection && process(section)) {
 
@@ -68,12 +68,12 @@ class SectionHierarchyGrabManager {
 			return false;
 		}
 
-		abstract boolean process(ModelSectionConfig section);
+		abstract boolean process(SectionConfig section);
 	}
 
 	private class GrabEnabler extends GrabbableHierarchiesProcessor {
 
-		boolean process(ModelSectionConfig section) {
+		boolean process(SectionConfig section) {
 
 			return section.hasHierarchies();
 		}
@@ -88,7 +88,7 @@ class SectionHierarchyGrabManager {
 			processAll();
 		}
 
-		boolean process(ModelSectionConfig section) {
+		boolean process(SectionConfig section) {
 
 			grabbables.addAll(section.getCoreHierarchies());
 
@@ -98,7 +98,7 @@ class SectionHierarchyGrabManager {
 
 	private class GrabbableHierarchySectionFinder extends GrabbableHierarchiesProcessor {
 
-		private ModelSectionConfig section = null;
+		private SectionConfig section = null;
 		private CoreHierarchyConfig hierarchy;
 
 		GrabbableHierarchySectionFinder(CoreHierarchyConfig hierarchy) {
@@ -106,7 +106,7 @@ class SectionHierarchyGrabManager {
 			this.hierarchy = hierarchy;
 		}
 
-		ModelSectionConfig findSection() {
+		SectionConfig findSection() {
 
 			processAll();
 
@@ -118,7 +118,7 @@ class SectionHierarchyGrabManager {
 			throw new Error("Cannot find section for hierarchy: " + hierarchy.getRootConceptId());
 		}
 
-		boolean process(ModelSectionConfig section) {
+		boolean process(SectionConfig section) {
 
 			if (section.hasHierarchy(hierarchy)) {
 
@@ -131,7 +131,7 @@ class SectionHierarchyGrabManager {
 		}
 	}
 
-	SectionHierarchyGrabManager(ModelConfig modelConfig, ModelSectionConfig grabberSection) {
+	SectionHierarchyGrabManager(ModelConfig modelConfig, SectionConfig grabberSection) {
 
 		this.modelConfig = modelConfig;
 		this.grabberSection = grabberSection;
@@ -166,7 +166,7 @@ class SectionHierarchyGrabManager {
 		return new GrabbableHierarchiesFinder().grabbables;
 	}
 
-	private ModelSectionConfig getHierarchySection(CoreHierarchyConfig hierarchy) {
+	private SectionConfig getHierarchySection(CoreHierarchyConfig hierarchy) {
 
 		return new GrabbableHierarchySectionFinder(hierarchy).findSection();
 	}

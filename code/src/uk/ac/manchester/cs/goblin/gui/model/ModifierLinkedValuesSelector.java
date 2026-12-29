@@ -45,7 +45,7 @@ class ModifierLinkedValuesSelector extends GDialog {
 
 	static private final Dimension WINDOW_SIZE = new Dimension(600, 400);
 
-	private ModelSection localSection;
+	private Section localSection;
 	private Hierarchy localHierarchy;
 
 	private Hierarchy selectedValuesHierarchy = null;
@@ -53,7 +53,7 @@ class ModifierLinkedValuesSelector extends GDialog {
 	private class Option implements Comparable<Option> {
 
 		private Modifier modifier;
-		private ModelSection sourceSection;
+		private Section sourceSection;
 		private Hierarchy sourceHierarchy;
 
 		private String label;
@@ -65,7 +65,7 @@ class ModifierLinkedValuesSelector extends GDialog {
 			return lc != 0 ? lc : label.compareTo(other.label);
 		}
 
-		Option(Modifier modifier, ModelSection sourceSection, Hierarchy sourceHierarchy) {
+		Option(Modifier modifier, Section sourceSection, Hierarchy sourceHierarchy) {
 
 			this.modifier = modifier;
 			this.sourceSection = sourceSection;
@@ -162,7 +162,7 @@ class ModifierLinkedValuesSelector extends GDialog {
 
 			SortedSet<Option> sorter = new TreeSet<Option>();
 
-			for (ModelSection section : localHierarchy.getModel().getSections()) {
+			for (Section section : localHierarchy.getModel().getSections()) {
 
 				for (CoreHierarchy hierarchy : section.getCoreHierarchies()) {
 
@@ -220,9 +220,9 @@ class ModifierLinkedValuesSelector extends GDialog {
 		return panel;
 	}
 
-	private ModelSection findLocalSection() {
+	private Section findLocalSection() {
 
-		for (ModelSection section : localHierarchy.getModel().getSections()) {
+		for (Section section : localHierarchy.getModel().getSections()) {
 
 			for (CoreHierarchy hierarchy : section.getCoreHierarchies()) {
 

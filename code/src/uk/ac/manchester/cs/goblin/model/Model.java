@@ -10,7 +10,7 @@ import uk.ac.manchester.cs.goblin.edit.*;
  */
 public class Model extends CoreHierarchyContainer {
 
-	private List<ModelSection> sections = new ArrayList<ModelSection>();
+	private List<Section> sections = new ArrayList<Section>();
 
 	private ModelEditActions editActions = new ModelEditActions();
 	private ConceptTracking conceptTracking = new ConceptTracking();
@@ -18,11 +18,11 @@ public class Model extends CoreHierarchyContainer {
 
 	public Model(ModelSpec spec) {
 
-		List<? extends ModelSectionSpec> sectionSpecs = spec.getSections();
+		List<? extends SectionSpec> sectionSpecs = spec.getSections();
 
-		for (ModelSectionSpec sectionSpec : sectionSpecs) {
+		for (SectionSpec sectionSpec : sectionSpecs) {
 
-			sections.add(new ModelSection(this, sectionSpec));
+			sections.add(new Section(this, sectionSpec));
 		}
 
 		for (int i = 0 ; i < sections.size() ; i++) {
@@ -53,9 +53,9 @@ public class Model extends CoreHierarchyContainer {
 		return new ModifierValueHierarchy(this, rootConceptId);
 	}
 
-	public List<ModelSection> getSections() {
+	public List<Section> getSections() {
 
-		return new ArrayList<ModelSection>(sections);
+		return new ArrayList<Section>(sections);
 	}
 
 	public ModelEditActions getEditActions() {

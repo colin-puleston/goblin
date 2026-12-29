@@ -50,24 +50,24 @@ class ModelConfigPanel extends JPanel {
 
 	private MultiSectionPanel multiSectionPanel = null;
 
-	private Map<ModelSectionConfig, ModelSectionConfigPanel> sectionPanels
-					= new HashMap<ModelSectionConfig, ModelSectionConfigPanel>();
+	private Map<SectionConfig, SectionConfigPanel> sectionPanels
+					= new HashMap<SectionConfig, SectionConfigPanel>();
 
-	private class MultiSectionPanel extends ConfigArrayPanel<ModelSectionConfig> {
+	private class MultiSectionPanel extends ConfigArrayPanel<SectionConfig> {
 
 		static private final long serialVersionUID = -1;
 
-		protected List<ModelSectionConfig> getSources() {
+		protected List<SectionConfig> getSources() {
 
 			return getSections();
 		}
 
-		protected String getTitle(ModelSectionConfig section) {
+		protected String getTitle(SectionConfig section) {
 
 			return section.getLabel();
 		}
 
-		protected JComponent createDataComponent(ModelSectionConfig section) {
+		protected JComponent createDataComponent(SectionConfig section) {
 
 			return createSectionComponent(section);
 		}
@@ -100,12 +100,12 @@ class ModelConfigPanel extends JPanel {
 			return !singleSection();
 		}
 
-		void deleteSource(ModelSectionConfig section) {
+		void deleteSource(SectionConfig section) {
 
 			modelConfig.removeSection(section);
 		}
 
-		void reorderSources(List<ModelSectionConfig> reorderedSections) {
+		void reorderSources(List<SectionConfig> reorderedSections) {
 
 			modelConfig.reorderSections(reorderedSections);
 		}
@@ -154,7 +154,7 @@ class ModelConfigPanel extends JPanel {
 
 	void checkMakeEditVisible(ConfigEditLocation editLocation) {
 
-		ModelSectionConfig section = editLocation.getEditedSectionOrNull();
+		SectionConfig section = editLocation.getEditedSectionOrNull();
 
 		if (section != null) {
 
@@ -167,7 +167,7 @@ class ModelConfigPanel extends JPanel {
 
 			if (hierarchy != null) {
 
-				ModelSectionConfigPanel sectionPanel = sectionPanels.get(section);
+				SectionConfigPanel sectionPanel = sectionPanels.get(section);
 
 				sectionPanel.makeSourceVisible(hierarchy);
 
@@ -218,14 +218,14 @@ class ModelConfigPanel extends JPanel {
 		return multiSectionPanel.createFullEditComponent(SECTIONS_TITLE);
 	}
 
-	private JComponent createSectionComponent(ModelSectionConfig section) {
+	private JComponent createSectionComponent(SectionConfig section) {
 
 		return createSectionPanel(section).createFullEditComponent(HIERARCHIES_TITLE);
 	}
 
-	private ModelSectionConfigPanel createSectionPanel(ModelSectionConfig section) {
+	private SectionConfigPanel createSectionPanel(SectionConfig section) {
 
-		ModelSectionConfigPanel panel = new ModelSectionConfigPanel(editManager, section);
+		SectionConfigPanel panel = new SectionConfigPanel(editManager, section);
 
 		sectionPanels.put(section, panel);
 
@@ -274,7 +274,7 @@ class ModelConfigPanel extends JPanel {
 		return getSections().size() == 1;
 	}
 
-	private List<ModelSectionConfig> getSections() {
+	private List<SectionConfig> getSections() {
 
 		return modelConfig.getSections();
 	}

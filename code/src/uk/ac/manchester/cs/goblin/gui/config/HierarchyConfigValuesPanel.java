@@ -158,7 +158,7 @@ class HierarchyConfigValuesPanel extends ConfigObjectValuesPanel {
 		populate(new HierarchyValuesInitialiser(hierarchy));
 	}
 
-	void createHierarchy(ModelSectionConfig section) {
+	void createHierarchy(SectionConfig section) {
 
 		section.addCoreHierarchy(
 			rootConceptId.get(),

@@ -11,7 +11,7 @@ public class ModelConfig extends ConfigObject<ModelConfig> implements ModelSpec 
 
 	static private final String SINGLE_SECTION_MODEL_LABEL = "SINGLE SECTION MODEL";
 
-	private DataArray<ModelSectionConfig> sections = new DataArray<ModelSectionConfig>();
+	private DataArray<SectionConfig> sections = new DataArray<SectionConfig>();
 
 	private ConfigEditActions editActions = new ConfigEditActions();
 
@@ -40,10 +40,10 @@ public class ModelConfig extends ConfigObject<ModelConfig> implements ModelSpec 
 		replaceSingleSection(initialSectionLabel);
 	}
 
-	public ModelSectionConfig addSection(String label) {
+	public SectionConfig addSection(String label) {
 
-		ModelSectionConfig section = new ModelSectionConfig(this, label);
-		ModelSectionConfig ssmSection = getSingleSectionModeSectionOrNull();
+		SectionConfig section = new SectionConfig(this, label);
+		SectionConfig ssmSection = getSingleSectionModeSectionOrNull();
 
 		if (ssmSection != null) {
 
@@ -62,12 +62,12 @@ public class ModelConfig extends ConfigObject<ModelConfig> implements ModelSpec 
 		return section;
 	}
 
-	public void removeSection(ModelSectionConfig section) {
+	public void removeSection(SectionConfig section) {
 
 		sections.remove(section);
 	}
 
-	public void reorderSections(List<ModelSectionConfig> reorderedSections) {
+	public void reorderSections(List<SectionConfig> reorderedSections) {
 
 		sections.reorder(reorderedSections);
 	}
@@ -77,14 +77,14 @@ public class ModelConfig extends ConfigObject<ModelConfig> implements ModelSpec 
 		return getSingleSectionModeSectionOrNull() != null;
 	}
 
-	public List<ModelSectionConfig> getSections() {
+	public List<SectionConfig> getSections() {
 
 		return sections.copy();
 	}
 
-	public ModelSectionConfig getSingleSectionModeSection() {
+	public SectionConfig getSingleSectionModeSection() {
 
-		ModelSectionConfig section = getSingleSectionModeSectionOrNull();
+		SectionConfig section = getSingleSectionModeSectionOrNull();
 
 		if (section != null) {
 
@@ -98,7 +98,7 @@ public class ModelConfig extends ConfigObject<ModelConfig> implements ModelSpec 
 
 		List<CoreHierarchyConfig> hierarchies = new ArrayList<CoreHierarchyConfig>();
 
-		for (ModelSectionConfig section : sections.get()) {
+		for (SectionConfig section : sections.get()) {
 
 			hierarchies.addAll(section.getCoreHierarchies());
 		}
@@ -154,14 +154,14 @@ public class ModelConfig extends ConfigObject<ModelConfig> implements ModelSpec 
 
 	private void replaceSingleSection(String newSectionLabel) {
 
-		sections.replace(new ModelSectionConfig(this, newSectionLabel, getHierarchies()));
+		sections.replace(new SectionConfig(this, newSectionLabel, getHierarchies()));
 	}
 
-	private ModelSectionConfig getSingleSectionModeSectionOrNull() {
+	private SectionConfig getSingleSectionModeSectionOrNull() {
 
 		if (sections.size() == 1) {
 
-			ModelSectionConfig section = sections.get(0);
+			SectionConfig section = sections.get(0);
 
 			if (section.getLabel().equals(SINGLE_SECTION_MODEL_LABEL)) {
 

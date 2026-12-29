@@ -6,7 +6,7 @@ package uk.ac.manchester.cs.goblin.io.config;
 class ConfigFileVocab {
 
 	static final String ROOT_NODE_TAG = "GoblinConfiguration";
-	static final String SECTION_TAG = "ModelSection";
+	static final String SECTION_TAG = "Section";
 	static final String HIERARCHY_TAG = "Hierarchy";
 
 	static final String SIMPLE_ATTRIBUTE_TAG = "SimpleAttribute";

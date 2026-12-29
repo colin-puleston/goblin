@@ -5,7 +5,7 @@ import java.util.*;
 /**
  * @author Colin Puleston
  */
-public class ModelSection extends CoreHierarchyContainer {
+public class Section extends CoreHierarchyContainer {
 
 	private Model model;
 	private String label;
@@ -15,7 +15,7 @@ public class ModelSection extends CoreHierarchyContainer {
 		return label;
 	}
 
-	ModelSection(Model model, ModelSectionSpec spec) {
+	Section(Model model, SectionSpec spec) {
 
 		this.model = model;
 
@@ -27,7 +27,7 @@ public class ModelSection extends CoreHierarchyContainer {
 		}
 	}
 
-	void addCoreAttributes(ModelSectionSpec spec) {
+	void addCoreAttributes(SectionSpec spec) {
 
 		List<CoreHierarchy> hierarchies = getCoreHierarchies();
 		List<? extends CoreHierarchySpec> hierarchySpecs = spec.getCoreHierarchies();

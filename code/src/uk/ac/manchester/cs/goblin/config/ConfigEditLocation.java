@@ -7,11 +7,11 @@ import uk.ac.manchester.cs.goblin.edit.*;
  */
 public class ConfigEditLocation extends EditLocation {
 
-	private ModelSectionConfig section = null;
+	private SectionConfig section = null;
 	private CoreHierarchyConfig hierarchy = null;
 	private CoreAttributeConfig attribute = null;
 
-	public ModelSectionConfig getEditedSectionOrNull() {
+	public SectionConfig getEditedSectionOrNull() {
 
 		return section;
 	}
@@ -29,7 +29,7 @@ public class ConfigEditLocation extends EditLocation {
 	ConfigEditLocation() {
 	}
 
-	ConfigEditLocation(ModelSectionConfig editedObject) {
+	ConfigEditLocation(SectionConfig editedObject) {
 
 		this();
 

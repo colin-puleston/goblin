@@ -126,13 +126,13 @@ class ModelConfigRenderer extends ConfigFileVocab {
 
 	void render(ModelConfig model) {
 
-		for (ModelSectionConfig section : model.getSections()) {
+		for (SectionConfig section : model.getSections()) {
 
 			renderSection(section, rootNode.addChild(SECTION_TAG));
 		}
 	}
 
-	private void renderSection(ModelSectionConfig section, XNode node) {
+	private void renderSection(SectionConfig section, XNode node) {
 
 		renderLabel(node, section.getLabel());
 

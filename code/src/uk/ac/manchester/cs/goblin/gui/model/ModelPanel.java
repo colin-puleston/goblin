@@ -44,24 +44,23 @@ class ModelPanel extends JPanel {
 	private Model model;
 	private MultiSectionPanel multiSectionPanel;
 
-	private Map<ModelSection, ModelSectionPanel> sectionPanels
-					= new HashMap<ModelSection, ModelSectionPanel>();
+	private Map<Section, SectionPanel> sectionPanels = new HashMap<Section, SectionPanel>();
 
-	private class MultiSectionPanel extends ArrayPanel<ModelSection> {
+	private class MultiSectionPanel extends ArrayPanel<Section> {
 
 		static private final long serialVersionUID = -1;
 
-		protected List<ModelSection> getSources() {
+		protected List<Section> getSources() {
 
 			return ModelPanel.this.model.getSections();
 		}
 
-		protected String getTitle(ModelSection section) {
+		protected String getTitle(Section section) {
 
 			return section.getLabel();
 		}
 
-		protected JComponent createComponent(ModelSection section) {
+		protected JComponent createComponent(Section section) {
 
 			return createSectionPanel(section);
 		}
@@ -87,9 +86,9 @@ class ModelPanel extends JPanel {
 
 	void makeEditVisible(ModelEditLocation location) {
 
-		for (ModelSection section : model.getSections()) {
+		for (Section section : model.getSections()) {
 
-			ModelSectionPanel panel = sectionPanels.get(section);
+			SectionPanel panel = sectionPanels.get(section);
 
 			if (panel.checkMakeEditVisible(location)) {
 
@@ -105,7 +104,7 @@ class ModelPanel extends JPanel {
 
 	private JComponent createMainPanel() {
 
-		List<ModelSection> sections = model.getSections();
+		List<Section> sections = model.getSections();
 
 		if (sections.size() == 1) {
 
@@ -117,9 +116,9 @@ class ModelPanel extends JPanel {
 		return multiSectionPanel;
 	}
 
-	protected ModelSectionPanel createSectionPanel(ModelSection section) {
+	protected SectionPanel createSectionPanel(Section section) {
 
-		ModelSectionPanel panel = new ModelSectionPanel(section);
+		SectionPanel panel = new SectionPanel(section);
 
 		sectionPanels.put(section, panel);
 
