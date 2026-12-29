@@ -127,6 +127,18 @@ public class CoreHierarchyConfig
 		return coreAttributes.copy();
 	}
 
+	public List<Attribute> createModelCoreAttributes(Model model) {
+
+		List<Attribute> modelAttributes = new ArrayList<Attribute>();
+
+		for (CoreAttributeConfig attributeCfg : coreAttributes.get()) {
+
+			modelAttributes.add(new CoreAttribute(model, attributeCfg));
+		}
+
+		return modelAttributes;
+	}
+
 	CoreHierarchyConfig(
 		SectionConfig section,
 		EntityId rootConceptId,

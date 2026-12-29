@@ -28,12 +28,12 @@ class DynamicModelRenderer {
 		private OWLClass source;
 		private Set<OWLClass> targets;
 
-		public void visit(CoreAttribute attribute, SimpleAttributeConfig config) {
+		public void visit(Attribute attribute, SimpleAttributeConfig config) {
 
 			renderLinkingPropertyConstraint(config.getLinkingPropertyId());
 		}
 
-		public void visit(CoreAttribute attribute, AnchoredAttributeConfig config) {
+		public void visit(Attribute attribute, AnchoredAttributeConfig config) {
 
 			OWLClass anchor = getCls(config.getAnchorConceptId());
 			OWLClass anchorSub = addClass(anchor, createAnchorSubIRI(config));
@@ -45,7 +45,7 @@ class DynamicModelRenderer {
 			addConsequenceAxiom(anchorSub, tgtProp, targets);
 		}
 
-		public void visit(CoreAttribute attribute, HierarchicalAttributeConfig config) {
+		public void visit(Attribute attribute, HierarchicalAttributeConfig config) {
 
 			for (OWLClass target : targets) {
 

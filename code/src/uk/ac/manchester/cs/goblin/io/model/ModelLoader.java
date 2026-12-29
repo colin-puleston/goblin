@@ -320,7 +320,7 @@ class ModelLoader {
 
 	private class AttributeConstraintLoader extends AttributeVisitor {
 
-		public void visit(CoreAttribute attribute, SimpleAttributeConfig config) {
+		public void visit(Attribute attribute, SimpleAttributeConfig config) {
 
 			OWLClass rootSource = getCoreClass(attribute.getRootSourceConcept());
 			OWLObjectProperty linkingProp = getCoreObjectProperty(config.getLinkingPropertyId());
@@ -328,7 +328,7 @@ class ModelLoader {
 			loadLinkingPropertyConstraints(attribute, rootSource, linkingProp);
 		}
 
-		public void visit(CoreAttribute attribute, AnchoredAttributeConfig config) {
+		public void visit(Attribute attribute, AnchoredAttributeConfig config) {
 
 			OWLClass anchor = getCoreClass(config.getAnchorConceptId());
 			OWLObjectProperty sourceProp = getCoreObjectProperty(config.getSourcePropertyId());
@@ -340,7 +340,7 @@ class ModelLoader {
 			}
 		}
 
-		public void visit(CoreAttribute attribute, HierarchicalAttributeConfig config) {
+		public void visit(Attribute attribute, HierarchicalAttributeConfig config) {
 
 			OWLClass rootSource = getCoreClass(attribute.getRootSourceConcept());
 

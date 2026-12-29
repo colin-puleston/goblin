@@ -5,9 +5,7 @@ import uk.ac.manchester.cs.goblin.model.*;
 /**
  * @author Colin Puleston
  */
-public abstract class CoreAttributeConfig
-						extends LabelledConfigObject<CoreAttributeConfig>
-						implements CoreAttributeSpec {
+public abstract class CoreAttributeConfig extends LabelledConfigObject<CoreAttributeConfig> {
 
 	private CoreHierarchyConfig sourceHierarchy;
 	private DataField<EntityId> rootTargetConceptId;
@@ -45,11 +43,6 @@ public abstract class CoreAttributeConfig
 	public abstract ConstraintsOption getConstraintsOption();
 
 	public abstract AutoGenSpec getAutoGenSpec();
-
-	public CoreAttribute createAttribute(Model model) {
-
-		return new ConfigCoreAttribute(model, this);
-	}
 
 	CoreAttributeConfig(
 		String label,

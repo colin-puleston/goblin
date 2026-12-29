@@ -15,5 +15,5 @@ public interface CoreHierarchySpec {
 
 	public boolean modifiersEnabled();
 
-	public List<? extends CoreAttributeSpec> getCoreAttributes();
+	public List<Attribute> createModelCoreAttributes(Model model);
 }

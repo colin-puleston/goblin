@@ -102,9 +102,11 @@ public class CoreHierarchy extends Hierarchy {
 
 	void addCoreAttributes(CoreHierarchySpec spec) {
 
-		for (CoreAttributeSpec attributeSpec : spec.getCoreAttributes()) {
+		for (Attribute attribute : spec.createModelCoreAttributes(getModel())) {
 
-			addCoreAttribute(attributeSpec.createAttribute(getModel()));
+			coreAttributes.add(attribute);
+
+			attribute.initialiseAsCoreAttribute();
 		}
 	}
 
@@ -155,13 +157,6 @@ public class CoreHierarchy extends Hierarchy {
 		return autoGenSource()
 				? new HierarchyAutoGenerator()
 				: HierarchyActionExtender.NON_EXTENDER;
-	}
-
-	private void addCoreAttribute(Attribute attribute) {
-
-		coreAttributes.add(attribute);
-
-		attribute.initialiseAsCoreAttribute();
 	}
 
 	private List<HierarchyListener> copyListeners() {
