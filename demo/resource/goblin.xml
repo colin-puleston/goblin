@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GoblinConfiguration coreFilename="demo-core.owl"
     dynamicFilename="demo-dynamic.owl" projectName="Goblin Demo Project">
-    <ModelSection label="Hobby">
+    <Section label="Hobby">
         <Hierarchy
             modifiersEnabled="TRUE"
             extensibility="ANY" label="Activity" rootConcept="http://goblin/demo-core.owl#Activity">
@@ -18,8 +18,8 @@
         </Hierarchy>
         <Hierarchy modifiersEnabled="FALSE"
             extensibility="ANY" label="Role" rootConcept="http://goblin/demo-core.owl#Role"/>
-    </ModelSection>
-    <ModelSection label="Venue">
+    </Section>
+    <Section label="Venue">
         <Hierarchy modifiersEnabled="TRUE"
             extensibility="ANY" label="Venue by type" rootConcept="http://goblin/demo-core.owl#VenueByType">
             <HierarchicalAttribute label="venue location"
@@ -27,5 +27,5 @@
         </Hierarchy>
         <Hierarchy modifiersEnabled="FALSE"
             extensibility="NONE" label="Venue by location" rootConcept="http://goblin/demo-core.owl#VenueByLocation"/>
-    </ModelSection>
+    </Section>
 </GoblinConfiguration>
