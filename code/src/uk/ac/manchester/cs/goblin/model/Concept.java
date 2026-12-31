@@ -176,6 +176,16 @@ public abstract class Concept {
 		}
 	}
 
+	public void addListener(ConceptListener listener) {
+
+		listeners.add(listener);
+	}
+
+	public void removeListener(ConceptListener listener) {
+
+		listeners.remove(listener);
+	}
+
 	public boolean resetConceptId(EntityId newId) {
 
 		checkCanPerformOperation(canResetId());
@@ -200,16 +210,6 @@ public abstract class Concept {
 		}
 
 		return true;
-	}
-
-	public void addListener(ConceptListener listener) {
-
-		listeners.add(listener);
-	}
-
-	public void removeListener(ConceptListener listener) {
-
-		listeners.remove(listener);
 	}
 
 	public boolean move(Concept newParent) {
